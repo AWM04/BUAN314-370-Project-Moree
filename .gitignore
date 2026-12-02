@@ -1,0 +1,28 @@
+# Quick trials
+scratch/
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Operating-system clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Passwords and keys
+.env
+.Renviron
+*.key
+*.pem
+credentials*
+
+# Temporary files
+*.tmp
+*~
+*.log
+*.aux
+
+# Files over 50 MB are checked by Claude Code before each commit (see CLAUDE.md)

@@ -1,0 +1,19 @@
+# Prompt log
+
+| Date | My prompt, as I wrote it | What the assistant did | Files changed |
+| --- | --- | --- | --- |
+| 2026-12-02 | It should live in the folder i have connected | Looked through the project folder read-only and reported data, docs, scripts, git and R status | none |
+| 2026-12-02 | https://github.com/AWM04/BAUN-314-Final-Project | Set up git in the project folder, linked it to the GitHub repository, made the first commit and pushed | documentation/prompt_log.md, README.md (replaces the one-line GitHub placeholder) |
+
+## Loops back from Part 2
+
+| Date | Tried | Why it failed | What I changed |
+| --- | --- | --- | --- |
+| 2026-11-16 | NBA 2K player ratings vs. real performance | 2K does not publish ratings as a dataset; available files are fan-site scrapes that fail provenance | Moved away from the topic |
+| 2026-11-16 | NFL fourth-down attempts (nflverse, 2021-24) | Numeric target (yards gained) correlated at most 0.13 with anything known before the play | Tried other sports data |
+| 2026-11-16 | NFL Combine (nflverse, 2010 on) | Correlations passed only within positions; data republished from Pro-Football-Reference; topic did not appeal | Left sports entirely |
+| 2026-11-16 | San Diego Airbnb (Inside Airbnb) | Not screened; data scraped from Airbnb, a provenance concern | Chose federal data instead |
+| 2026-11-16 | HMDA mortgage applications, San Diego County 2024 | Passed size, variable mix and correlation | Current topic |
+
+## Earlier chat-assistant work (Parts 1 and 2)
+[ADD: the Part 1 and Part 2 prompts from my chat sessions, with dates]
