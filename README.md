@@ -1,6 +1,6 @@
 # Mortgage Approvals and Pricing in San Diego County
 
-Austin [LAST NAME] · BUAN 314-370 · University of San Diego
+Austin Moree · BUAN 314-370 · University of San Diego
 
 | Deliverable | Link |
 | --- | --- |

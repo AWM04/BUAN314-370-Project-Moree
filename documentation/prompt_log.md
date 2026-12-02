@@ -4,6 +4,7 @@
 | --- | --- | --- | --- |
 | 2026-12-02 | It should live in the folder i have connected | Looked through the project folder read-only and reported data, docs, scripts, git and R status | none |
 | 2026-12-02 | https://github.com/AWM04/BAUN-314-Final-Project | Set up git in the project folder, linked it to the GitHub repository, made the first commit and pushed | documentation/prompt_log.md, README.md (replaces the one-line GitHub placeholder) |
+| 2026-12-02 | It takes one minute to fix: 1. On GitHub, open the repository, go to Settings, change Repository name to `buan314-370-project-moree`, and click Rename. 2. In the Code tab, paste: "I renamed my GitHub repository to buan314-370-project-moree. Update this folder's link to it, push, and confirm GitHub has my latest commit." Also replace `[LAST NAME]` with Moree in `README.md` and `documentation/proposal.md`. I changed the name but i havent changed the things in the code tab can you do that? | Pointed the folder at the renamed GitHub repository, replaced [LAST NAME] with Moree, committed and pushed | README.md, documentation/proposal.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 

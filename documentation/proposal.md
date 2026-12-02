@@ -1,6 +1,6 @@
 # Proposal: Mortgage Approvals and Pricing in San Diego County
 
-Austin [LAST NAME] · BUAN 314-370 · Milestone 1
+Austin Moree · BUAN 314-370 · Milestone 1
 
 ## Problem statements
 
