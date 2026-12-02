@@ -31,7 +31,7 @@ This project carries out the descriptive statement in full and makes a first pas
 | Criterion | Score | Evidence | What resolves a concern |
 | --- | --- | --- | --- |
 | Access | Pass | Downloaded the file myself; no payment or sign-in | |
-| License | Pass | Data.gov lists the dataset as intended for public access and use; no formal license is stated. File is under 50 MB | Note "no license stated" in the provenance record |
+| License | Pass | Data.gov lists the dataset's access level as public; no license is stated. File is under 50 MB | Note "no license stated" in the provenance record |
 | Relevance | Pass | Contains approval (action taken), interest rate, and every driver in my statements | |
 | Granularity | Concern | One row is one application, but there is no unique identifier and 101 rows are exact duplicates | Decide in Part 5 whether the duplicates are true repeats |
 | Size | Pass | 92,854 rows; 66,815 decided applications; 46,668 originated loans with an interest rate | |
@@ -46,7 +46,7 @@ This project carries out the descriptive statement in full and makes a first pas
 
 - Provenance: "The published data contain loan-level information filed by financial institutions and modified to protect consumer privacy." https://www.consumerfinance.gov/about-us/newsroom/2024-hmda-data-on-mortgage-lending-now-available/
 - Provenance: "HMDA data are collected, processed, and published by the CFPB on behalf of the Federal Reserve System, the Federal Deposit Insurance Corporation, the National Credit Union Administration, the Office of the Comptroller of the Currency, and the Department of Housing and Urban Development." https://www.consumerfinance.gov/about-us/blog/cfpb-publishes-beginners-guide-to-accessing-and-using-home-mortgage-disclosure-act-data
-- License: "Public: This dataset is intended for public access and use. License: No license information was provided." https://catalog.data.gov/dataset/hmda-public-data-starting-in-2017
+- License: "Access Level: public" (the page has no license field; checked 2026-12-02). https://catalog.data.gov/dataset/hmda-public-data-starting-in-2017
 
 ## Targets and candidate predictors
 
