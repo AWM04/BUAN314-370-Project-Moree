@@ -12,6 +12,7 @@
 | 2026-12-04 | what is this? / yes (confirming the One-Year Dataset) | The [ASK AUSTIN] placeholder in the screenshot was from the first version of the file and was already replaced on 2026-12-02; checked that no placeholders remain, named the edition "One-Year Dataset" and removed the leftover note about UNKNOWN items | documentation/data_provenance.md, documentation/prompt_log.md |
 | 2026-12-04 | is this happening correctly? (with screenshots of the Part 3 Checkpoint and Gotchas) | Checked the repo read-only: all four Checkpoint items pass; repo is public and the first commit (made on GitHub) shows a personal email address; nothing over 50 MiB | none at the time |
 | 2026-12-04 | this should answer everything you need. PLease add the information where required (with my Proposal Notes PDF) | Filled the Parts 1 and 2 section of the prompt log from the PDF (exact prompt wording is UNDOCUMENTED there) and added the PDF's remaining details to the proposal: target counts, excluded variables, prescriptive assumptions, Room to grow data plan, and instructor items | documentation/prompt_log.md, documentation/proposal.md |
+| 2026-12-04 | here are the prompts and please continue to keep a log as we go on (with my chat-assistant prompt log PDF) | Replaced the Parts 1 and 2 section of the prompt log with my 46 chat-assistant prompts, copied exactly as written, with dates, course steps and what the assistant did | documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
@@ -25,16 +26,53 @@
 
 ## Earlier chat-assistant work (Parts 1 and 2)
 
-Source: my Proposal Notes (PDF, dated Nov 30, 2026). The notes record what each course prompt produced and when, but not the exact words I typed, so the prompt text is UNDOCUMENTED.
+Prompts I sent the chat assistant (not Claude Code), in order, copied exactly as I typed them from my document "BUAN 314 Prompt Log: Chat Assistant Prompts" (Dec 4, 2026). Long pasted templates are shortened in brackets. The list runs past Part 2 into setup, because the same chat continued.
 
-| Date | Course prompt | My prompt, as I wrote it | What came out of it |
-| --- | --- | --- | --- |
-| 2026-11-16 | Part 2 topic loops | UNDOCUMENTED | Tried five topics (see Loops back from Part 2); chose HMDA mortgage applications, San Diego County 2024 |
-| 2026-11-16 | Instructor check-in | Not a chat prompt | Dr. Levkoff: mortgage idea is a good start; keep columns with correlation above 0.1 in magnitude. I chose one year of data (2024) |
-| UNDOCUMENTED (on or before 2026-11-30) | Prompt 1.4, descriptive statement | UNDOCUMENTED | Checked my wording: 8 problems, then 3, then 0 |
-| UNDOCUMENTED (on or before 2026-11-30) | Prompt 1.4, predictive statement | UNDOCUMENTED | Checked my wording: 4 problems, then 3, then 0 |
-| UNDOCUMENTED (on or before 2026-11-30) | Prompt 1.4, prescriptive statement | UNDOCUMENTED | Checked my wording with chosen definitions: 7 problems, then 0 |
-| UNDOCUMENTED (on or before 2026-11-30) | Prompt 2.4, viability scorecard | UNDOCUMENTED | No fails, two concerns (granularity, room to grow) with resolutions. Recommendation: go |
-| UNDOCUMENTED (on or before 2026-11-30) | Correlation screen | UNDOCUMENTED | Read-only screen of both targets, run in Python; results in the proposal's predictors table |
-| UNDOCUMENTED (on or before 2026-11-30) | Publisher pages | Not a chat prompt | I opened the three quoted pages myself: CFPB 2024 release, CFPB Beginner's Guide, Data.gov entry |
-| 2026-11-30 | Instructor check-in | Not a chat prompt | Dr. Levkoff: sex and race may be used with a disclosure; race may be used below the 0.1 cutoff, noted wherever used |
+| # | Date | My prompt, as I wrote it | Course step | What the assistant did |
+| --- | --- | --- | --- | --- |
+| 1 | 2026-11-16 | I am looking to revist the project compnent of this class. I now have the concrete details which i have uploaded through the attached HTML. [attached the project instructions] | Part 1 | Read the instructions, summarized the requirements, and checked how the NBA 2K idea fit; flagged that 2K ratings are not published as a dataset |
+| 2 | 2026-11-16 | im looking to lean away from this topic. What else could you recommend? | 1.1 | Suggested four topics: San Diego Airbnb, HMDA mortgages, NFL fourth downs, San Diego service requests |
+| 3 | 2026-11-16 | I am liking number 1 and number 3 | 2.1–2.3 | Checked both sources; downloaded four seasons of NFL play-by-play and screened them: yards gained failed the 0.2 correlation bar |
+| 4 | 2026-11-16 | if we are failing to find correlations I think I should pivot to a different direction | 2.3 | Downloaded NFL Combine data and screened it; correlations passed only within positions |
+| 5 | 2026-11-16 | I don't like the combine one. I think we should lean away from sports it does not seem to be panning out | 1.1 | Compared three non-sports options; recommended HMDA mortgage data |
+| 6 | 2026-11-16 | lets try the mortgage | 2.1 | Gave the steps to download San Diego County data from the HMDA Data Browser |
+| 7 | 2026-11-16 | should I take more than 1 year or only 1 year? | 2.1 | Recommended one year (2024) |
+| 8 | 2026-11-16 | Here is the csv file. Run the checks but remeber that I will at some point need to run and create my own checks and craft a codebook and things using R [attached county_06073.csv] | 2.2–2.3 | Read-only screen in Python: 92,854 rows, 99 columns; both targets passed the correlation check |
+| 9 | 2026-11-16 | I want you to return info and description about this idea to show my professor to get his feedback if this is a good idea | — | Started a write-up of the idea for Dr. Levkoff |
+| 10 | 2026-11-16 | no please make this a quick 10 bullet points i can show him. | — | Cut it to 10 numbered points |
+| 11 | 2026-11-16 | okay he said this is a good start. He recommended that you build out a correlation matrix looking at these variables and I should only keep columns that return correlations greater than a magnitude of .1. I really want to make sure that there are correlations between at least one varibale that is numeric and one varibale that is categorical for the predictive part of the project later. Also make sure some are y variables for a regression plot. | 2.3 | Built the correlation matrix and screened every column against both targets; sent two CSV files |
+| 12 | 2026-11-16 | okay earmark this info for now. I want to know which variables i will be targeting and what i will be trying to predict for analysis later | 1.3 | Saved the screen to the class project; listed both targets and candidate predictors |
+| 13 | 2026-11-30 | okay what should i start doing now | — | Laid out the remaining Milestone 1 steps |
+| 14 | 2026-11-30 | so i shoul;d be working on 1.3? | 1.3 | Drafted the three statements with a five-part table and flagged gaps |
+| 15 | 2026-11-30 | my professor says that I could use sex and race as predictive but to discose that I am not using this in a professional setting | — | Showed sex clears the 0.1 cutoff and race does not; drafted a disclosure |
+| 16 | 2026-11-30 | can we move to 1.4 and hit these checkpoints [pasted the five Part 1 checkpoints] | 1.4 | Asked for my own statements; gave a fill-in frame and the check criteria |
+| 17 | 2026-11-30 | Descriptive- Credit manager, approval rates, loan purpose, loan type, lien position, loan amount across San Diego county, learning which applications get approved | 1.4 | Listed 8 problems |
+| 18 | 2026-11-30 | when will you start creating the codebook? | — | Explained the codebook comes after cleaning (Prompt 5.4) |
+| 19 | 2026-11-30 | Descriptive- The credit manager of San Diego County mortgage lender wants to see how approval rates(% of decided applicants) and interest rates (percent) differed by loan type, loan purpose, lien position, loan amount, an debt-to-income ratio across county's 2024 mortgage applications. This is done to achieve how they are priced and which applications get approved | 1.4 | Listed 3 problems |
+| 20 | 2026-11-30 | lets add to mine that they would use this data to change their pricing and fix the achieve | 1.4 | Applied my two changes and the wording fixes; 0 problems |
+| 21 | 2026-11-30 | yes lets add it | 1.4 | Added approval guidelines to the value sentence |
+| 22 | 2026-11-30 | Can you start creating the proposal notes for me and add everything I will need intoit as we keep going | — | Created the proposal notes doc |
+| 23 | 2026-11-30 | Predictive- When an application is turned in, the credit manager wants two estimates from what the application states, 1. interest rate the loan carries in percent, 2. if the application will be approved. | 1.4 | Listed 4 problems |
+| 24 | 2026-11-30 | Predictive- Based on the San Diego county mortgage applications using 2024 data when an application is turned in, the credit manager wants two estimates from what the application states, 1. interest rate the loan would carry in percent, 2. whether the application will be approved. They would use this to quote rates up front or flag applications likely to be denied. | 1.4 | Listed 3 problems |
+| 25 | 2026-11-30 | please fix these | 1.4 | Applied the three fixes; 0 problems; added to notes |
+| 26 | 2026-11-30 | Prescirptive- Given those predictions, what is the max debt-to-income and loan-to-value ratios should the lender acccept to maximize expected interest income from approved loans while keeping the share of high risk approvals under a set limit | 1.4 | Listed 7 problems |
+| 27 | 2026-11-30 | can you fix these. Answer to its question: i like number 1 but do you think 50% is the correct amount? | 1.4 | Asked me to choose the risk definition; kept the 50% line, set a 10% cap by default; 0 problems |
+| 28 | 2026-11-30 | [pasted Prompt 2.4] did you address this for this problem? | 2.4 | Scored all 11 criteria and quoted the publisher's pages for license and provenance; recommended go |
+| 29 | 2026-11-30 | For the room to grow I want you to note that because of this missing data would cannot solve here. However, I want to come up with a plan of what data we could collect to be able to asnwer this question. Note this is the proposal and keep in mind that a later part of this project asks a questions concerning things we found we coukld not solve | 2.4 | Wrote the room-to-grow section: why it cannot be solved and a data plan |
+| 30 | 2026-11-30 | please note everything required for milestone 1 and group it together so it is easy to see in the proposal notes | — | Added the Milestone 1 checklist |
+| 31 | 2026-11-30 | we can use race just make sure to note that it doesnt meet the cutoff | — | Noted the exception in three places in the notes |
+| 32 | 2026-11-30 | awesome looks good lets move on to the next | Part 3 | Outlined Part 3 and asked about my setup |
+| 33 | 2026-11-30 | okay now lets move on | 3.1 | Built a starter kit: folder layout, CLAUDE.md set to R, proposal.md, README, documentation templates |
+| 34 | 2026-11-30 | [pasted the course CLAUDE.md template] | 3.1 | Explained how the kit's CLAUDE.md differs from the template |
+| 35 | 2026-11-30 | no i just want you to keep these rules in mind. Can you now help me set up the github repositiotory so i can be ready as i move forward | 3.2 | Gave the steps and a filled-in Prompt 3.2 for Claude Code |
+| 36 | 2026-12-02 | how to install what i need | 0.1 | Gave Mac install steps for R, RStudio, Git and Claude Code |
+| 37 | 2026-12-02 | Error: object 'xcode' not found i got this | 0.1 | Explained the command was typed into R, not Terminal |
+| 38 | 2026-12-02 | still getting this [screenshot] | 0.1 | Gave a way to run it from R with system() |
+| 39 | 2026-12-02 | i got this [screenshot] | 0.1 | Confirmed the Command Line Tools were already installed |
+| 40 | 2026-12-02 | i am using the rstudio interface and got git version 2.39.2 | 0.1 | Confirmed R, RStudio and Git were ready |
+| 41 | 2026-12-02 | where do i find starter folder | 3.1 | Pointed to the zip file and offered to place it |
+| 42 | 2026-12-02 | yes | 3.1 | Copied the project folder and the HMDA file into my Documents folder |
+| 43 | 2026-12-02 | github user is AWM04, what do you mean code tab? | 3.2 | Explained Claude Code's Code tab; filled Prompt 3.2 with my username |
+| 44 | 2026-12-02 | okay i got it setup what should ib start with first | 4.2 | Confirmed the repository and prompt log were working; flagged the repository name; gave Prompt 4.2 |
+| 45 | 2026-12-04 | i need this proposal notes page we have in a pdf | — | Exported the proposal notes to PDF |
+| 46 | 2026-12-04 | please retunrn to me a document with my prompts | — | Made the prompt-log document used to fill this section |
