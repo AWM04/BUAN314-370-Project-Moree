@@ -9,12 +9,22 @@
 #   - If data/raw already has the file, the script only compares the two
 #     checksums and reports whether they match. data/raw stays as it is.
 #
-# How to run: open this project folder in RStudio and run
+# How to run: in RStudio choose File > Open Project, open
+# buan314-370-project-moree.Rproj, then run
 #   source("scripts/00_download_raw_files.R")
 # or from a terminal in the project folder:
 #   Rscript scripts/00_download_raw_files.R
 #
 # Packages used: digest, jsonlite (both already installed). Needs internet.
+
+# Stop with a plain message if R is not working in the project folder,
+# because every path below starts from the project folder.
+if (!file.exists("CLAUDE.md") || !dir.exists("scripts")) {
+  stop("R is not working in the project folder (it is in ", getwd(), ").\n",
+       "Fix: in RStudio choose File > Open Project and open ",
+       "buan314-370-project-moree.Rproj in the project folder, then run this again.",
+       call. = FALSE)
+}
 
 library(digest)
 library(jsonlite)
