@@ -9,6 +9,7 @@
 | 2026-12-02 | I downloaded it November 18th, 2026 and one year | Filled in the download date and dataset edition in the provenance record | documentation/data_provenance.md, documentation/prompt_log.md |
 | 2026-12-02 | where do i see the code you ran? I would like to run it so i ccan see as well and please also update the data.gov quote | Saved the provenance checks (size, checksum, rows, columns, coverage, column names vs. dictionary) as a read-only R script, ran it to confirm the same numbers, and updated the Data.gov quote to match the current page | scripts/01_check_raw_files.R (new), documentation/proposal.md, documentation/data_provenance.md, documentation/prompt_log.md |
 | 2026-12-04 | i see that you never added the date I access the data and how it was one year can you9 add these now? | The date and edition were already in the provenance record (rows Address and date, Version); made them easier to find by adding them to the top of the provenance file, its How obtained row, and the proposal's Data source table | documentation/data_provenance.md, documentation/proposal.md, documentation/prompt_log.md |
+| 2026-12-04 | what is this? / yes (confirming the One-Year Dataset) | The [ASK AUSTIN] placeholder in the screenshot was from the first version of the file and was already replaced on 2026-12-02; checked that no placeholders remain, named the edition "One-Year Dataset" and removed the leftover note about UNKNOWN items | documentation/data_provenance.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
