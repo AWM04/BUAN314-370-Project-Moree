@@ -15,6 +15,7 @@
 | 2026-12-04 | here are the prompts and please continue to keep a log as we go on (with my chat-assistant prompt log PDF) | Replaced the Parts 1 and 2 section of the prompt log with my 46 chat-assistant prompts, copied exactly as written, with dates, course steps and what the assistant did | documentation/prompt_log.md |
 | 2026-12-04 | yes lets dot those things (yes to: merge today's changes into main, and change the download date from Nov 18 to Nov 16) | Changed the download date to November 16, 2026 in the provenance record and proposal (the Dec 2 prompt above keeps my original words), merged the branch into main and pushed | documentation/data_provenance.md, documentation/proposal.md, documentation/prompt_log.md |
 | 2026-12-04 | have we completed step 4 already? | Checked Part 4 read-only against its checkpoint: no unknown fields, citation drafted, checksum recorded; still missing a download script (or numbered click steps) and the publisher's own row count to compare against | documentation/prompt_log.md |
+| 2026-12-04 | yes (to: write the download script and look up the publisher's row count) | Wrote and ran a download script that re-downloads the data and dictionary to a temporary folder and compares checksums (both identical; data/raw untouched), and recorded the publisher's count of 92,854 records, which matches our file code by code | scripts/00_download_raw_files.R (new), documentation/data_provenance.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
