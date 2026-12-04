@@ -10,6 +10,8 @@ Austin Moree · BUAN 314-370 · Milestone 1
 
 **Prescriptive.** Given those predictions, what maximum debt-to-income and loan-to-value ratios should the credit manager accept on San Diego County mortgage applications, to maximize expected interest income (in dollars) from approved loans while keeping the share of high-risk approvals (those the model gives under a 50% chance of approval) under 10% of all approvals? This would give underwriters clear, consistent approval guidelines and raise interest income while keeping risk controlled.
 
+Assumptions to confirm (from my Proposal Notes, Nov 30, 2026): the 10% cap and the value sentence were set by default, not chosen yet. The 50% line matches the Part 8 classification cutoff; revisit it after fitting if few predictions fall below it.
+
 This project carries out the descriptive statement in full and makes a first pass at the predictive statement with linear regression. The prescriptive statement stays a proposal (see Room to grow).
 
 ## Data source
@@ -24,8 +26,9 @@ This project carries out the descriptive statement in full and makes a first pas
 | One row | One mortgage application or loan record reported by a lender |
 | Coverage | San Diego County (county code 06073), calendar year 2024, 705 lenders |
 | How obtained | Manual download from the HMDA Data Browser: year 2024, California, San Diego County, all public fields, CSV |
-| Date accessed | November 18, 2026 |
+| Date accessed | November 16, 2026 |
 | Edition | One-year dataset for activity year 2024 |
+| Personal identifiers | None; the publisher modifies the public file to protect privacy |
 | Data dictionary | https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields/ |
 
 ## Viability scorecard
@@ -52,7 +55,11 @@ This project carries out the descriptive statement in full and makes a first pas
 
 ## Targets and candidate predictors
 
-Correlations from a first read-only screen; to be rebuilt in R in Part 6. Categorical variables with more than two categories use the correlation ratio (0 to 1, unsigned).
+- **Regression target:** interest rate (percent), originated loans only, 46,668 rows.
+- **Classification target:** approved, coded 1 = originated or approved but not accepted (action taken 1 or 2), 0 = denied (action taken 3). 50,300 of 66,815 decided applications approved (75.3%).
+- **Second numeric y for plots:** loan amount (0.60 with property value, 0.48 with income).
+
+Correlations from a first read-only screen, run in Python before the project folder existed; to be rebuilt in R in Part 6. Categorical variables with more than two categories use the correlation ratio (0 to 1, unsigned).
 
 | Variable | Type | With interest rate | With approved |
 | --- | --- | --- | --- |
@@ -71,6 +78,8 @@ Correlations from a first read-only screen; to be rebuilt in R in Part 6. Catego
 | Has a co-applicant | Categorical | 0.12 | 0.12 |
 | Race (approved exception, below the 0.1 cutoff) | Categorical | 0.08 | 0.06 |
 
+Below 0.1 for both targets: income, property value, race (0.08), ethnicity (0.08), and all census-tract columns. Race stays a candidate predictor with Dr. Levkoff's approval although it does not meet the cutoff; this is noted wherever race is used. Excluded because they are recorded at or after the decision: rate spread, HOEPA status, purchaser type, loan costs, discount points, denial reason.
+
 **Disclosure (draft, to rewrite in my words).** This analysis includes applicant sex and race to describe patterns in public data for a course project. It is not a lending tool. U.S. fair-lending law prohibits lenders from using these characteristics in credit decisions, and any differences shown here are associations that may reflect variables the data do not contain, such as credit score.
 
 ## Room to grow
@@ -79,7 +88,26 @@ The prescriptive question cannot be answered with HMDA alone. Expected income pe
 
 E[income] = (1 - PD) x r x L - PD x LGD x L
 
-where PD is the probability of default, r the interest rate, L the loan amount and LGD the share lost if the loan defaults. HMDA gives r and L but not PD or LGD.
+where PD is the probability of default, r the interest rate, L the loan amount and LGD the share lost if the loan defaults. HMDA gives r and L but not PD or LGD. Example with made-up PD and LGD: L = $500,000, r = 6.5%, PD = 2%, LGD = 25% gives 0.98 x 0.065 x 500,000 - 0.02 x 0.25 x 500,000 = $31,850 - $2,500 = $29,350.
+
+| Missing piece | Why the model needs it | Where it could come from | Access | Link to HMDA |
+| --- | --- | --- | --- | --- |
+| Default or delinquency outcome | PD in the objective; a real definition of high risk | Freddie Mac Single-Family Loan-Level Dataset; Fannie Mae Single-Family Loan Performance Data | Free, registration required; redistribution restricted | No shared loan ID. Match by bands of debt-to-income, loan-to-value, loan purpose and year |
+| Loss when a loan defaults | LGD in the objective | Freddie Mac dataset's actual loss data | Same | Same banding |
+| Credit score | Strongest known risk driver, absent from public HMDA | Both GSE datasets above | Same | Same banding |
+| Lender's cost of funds and servicing cost | Turns interest income into profit | The lender's own records | Private | Lender's loan ID |
+| Performance of jumbo, second-lien and open-end loans | GSE data cover only loans they bought | The lender's own portfolio | Private | Lender's loan ID |
+
+**Plan if the data were collected**
+
+1. Register for the Freddie Mac or Fannie Mae dataset and download loans originated in California, 2018-2023, with at least two years of performance history.
+2. Compute the default rate and average loss for each band of debt-to-income x loan-to-value.
+3. Attach those rates to the 2024 HMDA applications by the same bands.
+4. Test each pair of cutoffs and choose the pair with the highest expected income whose high-risk share stays under 10%.
+
+**Limits of the plan:** the GSE data cover conforming, fixed-rate first mortgages only, so the answer would not extend to jumbo loans, second liens or credit lines. Registration means the source would score a concern on Access, and its terms mean the repository would carry a download script, not the file.
+
+**Where this comes back later:** the Part 6 and Part 8 "Think about it" questions on what description and in-sample fit cannot support; report section 7 (Limitations) and section 8 (Next steps); and the closing 3 minutes of the presentation.
 
 Data that could fill the gap: the Freddie Mac Single-Family Loan-Level Dataset or Fannie Mae Single-Family Loan Performance Data (free with registration; loan-level performance and loss data), joined to HMDA by bands of debt-to-income, loan-to-value, loan purpose and year; plus the lender's own cost and portfolio records. These cover only conforming fixed-rate first mortgages.
 
@@ -89,3 +117,6 @@ Data that could fill the gap: the Freddie Mac Single-Family Loan-Level Dataset o
 | --- | --- |
 | Nov 30, 2026 | Sex and race may be used as predictors, with a disclosure that this is not a professional lending setting. Race may be used although it is below the 0.1 cutoff, and that must be noted |
 | Nov 16, 2026 | The mortgage idea is a good start. Build a correlation matrix and keep only columns with a correlation above 0.1 in magnitude |
+| Nov 16, 2026 | Use one year of data (2024), not several, to keep rates comparable (my choice, not the instructor's) |
+
+Still to confirm with Dr. Levkoff: whether the 0.1 rule is measured against the two targets only (income and property value drop out) or against any variable (they stay).
