@@ -8,6 +8,7 @@
 | 2026-12-02 | okay now i believe I should work on the province part | Filled in the data provenance record from the proposal and the publisher's pages, checked the quoted sentences, counted rows/columns and took checksums, and saved a copy of the publisher's data dictionary in data/raw | documentation/data_provenance.md, data/raw/hmda_lar_data_fields_saved_2026-12-02.html (new), documentation/prompt_log.md |
 | 2026-12-02 | I downloaded it November 18th, 2026 and one year | Filled in the download date and dataset edition in the provenance record | documentation/data_provenance.md, documentation/prompt_log.md |
 | 2026-12-02 | where do i see the code you ran? I would like to run it so i ccan see as well and please also update the data.gov quote | Saved the provenance checks (size, checksum, rows, columns, coverage, column names vs. dictionary) as a read-only R script, ran it to confirm the same numbers, and updated the Data.gov quote to match the current page | scripts/01_check_raw_files.R (new), documentation/proposal.md, documentation/data_provenance.md, documentation/prompt_log.md |
+| 2026-12-04 | i see that you never added the date I access the data and how it was one year can you9 add these now? | The date and edition were already in the provenance record (rows Address and date, Version); made them easier to find by adding them to the top of the provenance file, its How obtained row, and the proposal's Data source table | documentation/data_provenance.md, documentation/proposal.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
