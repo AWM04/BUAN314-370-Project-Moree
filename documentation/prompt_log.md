@@ -13,6 +13,7 @@
 | 2026-12-04 | is this happening correctly? (with screenshots of the Part 3 Checkpoint and Gotchas) | Checked the repo read-only: all four Checkpoint items pass; repo is public and the first commit (made on GitHub) shows a personal email address; nothing over 50 MiB | none at the time |
 | 2026-12-04 | this should answer everything you need. PLease add the information where required (with my Proposal Notes PDF) | Filled the Parts 1 and 2 section of the prompt log from the PDF (exact prompt wording is UNDOCUMENTED there) and added the PDF's remaining details to the proposal: target counts, excluded variables, prescriptive assumptions, Room to grow data plan, and instructor items | documentation/prompt_log.md, documentation/proposal.md |
 | 2026-12-04 | here are the prompts and please continue to keep a log as we go on (with my chat-assistant prompt log PDF) | Replaced the Parts 1 and 2 section of the prompt log with my 46 chat-assistant prompts, copied exactly as written, with dates, course steps and what the assistant did | documentation/prompt_log.md |
+| 2026-12-04 | yes lets dot those things (yes to: merge today's changes into main, and change the download date from Nov 18 to Nov 16) | Changed the download date to November 16, 2026 in the provenance record and proposal (the Dec 2 prompt above keeps my original words), merged the branch into main and pushed | documentation/data_provenance.md, documentation/proposal.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 

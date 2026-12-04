@@ -26,7 +26,7 @@ This project carries out the descriptive statement in full and makes a first pas
 | One row | One mortgage application or loan record reported by a lender |
 | Coverage | San Diego County (county code 06073), calendar year 2024, 705 lenders |
 | How obtained | Manual download from the HMDA Data Browser: year 2024, California, San Diego County, all public fields, CSV |
-| Date accessed | November 18, 2026 |
+| Date accessed | November 16, 2026 |
 | Edition | One-year dataset for activity year 2024 |
 | Personal identifiers | None; the publisher modifies the public file to protect privacy |
 | Data dictionary | https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields/ |
