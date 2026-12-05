@@ -26,6 +26,7 @@
 | 2026-12-05 | okay lets do A with the complete case flag | Recorded step 21 as A plus a complete_case flag for the models | documentation/cleaning_plan.md, documentation/prompt_log.md |
 | 2026-12-05 | lets do your recomendation but again i will need reasons for each decsion we made logged | Recorded step 12 as B and added a Decision log to the cleaning plan: every decision so far with what will be done, the reason, and my own words | documentation/cleaning_plan.md, documentation/prompt_log.md |
 | 2026-12-05 | okay lets do A | Recorded step 18 as A, with its reason, in the cleaning plan and its decision log | documentation/cleaning_plan.md, documentation/prompt_log.md |
+| 2026-12-05 | lets go with your recomendation for 19, do you think the 15 to 65 is our best options? | Recorded step 19 (approved, originated, has_coapplicant by rule C) with reasons; explained the choice of values for the open-ended DTI groups | documentation/cleaning_plan.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
