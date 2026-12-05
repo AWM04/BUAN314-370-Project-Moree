@@ -7,7 +7,8 @@
 # the number the plan predicted, and stops with a message if they differ.
 # It writes:
 #   data/processed/hmda_clean.rds   the processed data with R types (numbers, categories)
-#   data/processed/hmda_clean.csv   the same data as plain text
+#   data/processed/hmda_clean.csv   the same data as plain text (about 139 MB; not on GitHub)
+#   data/processed/hmda_clean_preview.csv   the first 300 rows, small enough to read on GitHub
 #   documentation/cleaning_report.csv   one line per step (used for the wrangling log)
 #
 # How to run: open buan314-370-project-moree.Rproj in RStudio, then
@@ -231,4 +232,6 @@ dir.create("data/processed", showWarnings = FALSE)
 saveRDS(d, out_rds)
 fwrite(d, out_csv)
 fwrite(rbindlist(report), report_file)
+# Small preview (first 300 rows, all columns; GitHub shows tables only for files under about 512 KB) that GitHub can show as a table in the browser.
+fwrite(head(d, 300), "data/processed/hmda_clean_preview.csv")
 cat("Wrote", out_rds, "(", fmt(file.size(out_rds)), "bytes ) and", out_csv, "(", fmt(file.size(out_csv)), "bytes )\n")
