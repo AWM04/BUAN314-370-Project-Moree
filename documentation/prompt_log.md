@@ -24,6 +24,7 @@
 | 2026-12-05 | 1A, 2A, 3A, 4A, 5A, 6A, 7a, 8b, 9b, 10a, 11a, lets come back to 12, 13a, 14a, 15ab, 16a, 17A, 18 come back to, 19come back to, 20A, 21 lets talk about it | Recorded the decisions in the cleaning plan's My decision column; 12, 18, 19 and 21 marked pending, plus the open-end values for step 15. Nothing carried out | documentation/cleaning_plan.md, documentation/prompt_log.md |
 | 2026-12-05 | I am leaning toward C, espcially since the % change is so low what do you think about that? | Showed that option C drops rows unevenly (VA 33.6%, refinancing 38.4%, business purpose 49.8%) though the mean rate barely moves; suggested A with a complete_case flag | none |
 | 2026-12-05 | okay lets do A with the complete case flag | Recorded step 21 as A plus a complete_case flag for the models | documentation/cleaning_plan.md, documentation/prompt_log.md |
+| 2026-12-05 | lets do your recomendation but again i will need reasons for each decsion we made logged | Recorded step 12 as B and added a Decision log to the cleaning plan: every decision so far with what will be done, the reason, and my own words | documentation/cleaning_plan.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
