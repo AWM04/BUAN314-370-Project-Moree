@@ -1,0 +1,560 @@
+column,value_in_file,label
+conforming_loan_limit,C,Conforming
+conforming_loan_limit,NC,Nonconforming
+conforming_loan_limit,U,Undetermined
+conforming_loan_limit,NA,Not Applicable
+derived_loan_product_type,Conventional:First Lien,Conventional:First Lien
+derived_loan_product_type,FHA:First Lien,FHA:First Lien
+derived_loan_product_type,VA:First Lien,VA:First Lien
+derived_loan_product_type,FSA/RHS:First Lien,FSA/RHS:First Lien
+derived_loan_product_type,Conventional:Subordinate Lien,Conventional:Subordinate Lien
+derived_loan_product_type,FHA:Subordinate Lien,FHA:Subordinate Lien
+derived_loan_product_type,VA:Subordinate Lien,VA:Subordinate Lien
+derived_loan_product_type,FSA/RHS:Subordinate Lien,FSA/RHS:Subordinate Lien
+derived_dwelling_category,Single Family (1-4 Units):Site-Built,Single Family (1-4 Units):Site-Built
+derived_dwelling_category,Multifamily:Site-Built (5+ Units),Multifamily:Site-Built (5+ Units)
+derived_dwelling_category,Single Family (1-4 Units):Manufactured,Single Family (1-4 Units):Manufactured
+derived_dwelling_category,Multifamily:Manufactured (5+ Units),Multifamily:Manufactured (5+ Units)
+derived_dwelling_category,Multifamily:Manufactured,Multifamily:Manufactured
+derived_dwelling_category,Multifamily:Site-Built,Multifamily:Site-Built
+derived_ethnicity,Hispanic or Latino,Hispanic or Latino
+derived_ethnicity,Not Hispanic or Latino,Not Hispanic or Latino
+derived_ethnicity,Joint,Joint
+derived_ethnicity,Ethnicity Not Available,Ethnicity Not Available
+derived_ethnicity,Free Form Text Only,Free Form Text Only
+derived_race,American Indian or Alaska Native,American Indian or Alaska Native
+derived_race,Asian,Asian
+derived_race,Black or African American,Black or African American
+derived_race,Native Hawaiian or Other Pacific Islander,Native Hawaiian or Other Pacific Islander
+derived_race,White,White
+derived_race,2 or more minority races,2 or more minority races
+derived_race,Joint,Joint
+derived_race,Free Form Text Only,Free Form Text Only
+derived_race,Race Not Available,Race Not Available
+derived_sex,Male,Male
+derived_sex,Female,Female
+derived_sex,Joint,Joint
+derived_sex,Sex Not Available,Sex Not Available
+action_taken,1,Loan originated
+action_taken,2,Application approved but not accepted
+action_taken,3,Application denied
+action_taken,4,Application withdrawn by applicant
+action_taken,5,File closed for incompleteness
+action_taken,6,Purchased loan
+action_taken,7,Preapproval request denied
+action_taken,8,Preapproval request approved but not accepted
+purchaser_type,0,Not applicable
+purchaser_type,1,Fannie Mae
+purchaser_type,2,Ginnie Mae
+purchaser_type,3,Freddie Mac
+purchaser_type,4,Farmer Mac
+purchaser_type,5,Private securitizer
+purchaser_type,6,"Commercial bank, savings bank, or savings association"
+purchaser_type,71,"Credit union, mortgage company, or finance company"
+purchaser_type,72,Life insurance company
+purchaser_type,8,Affiliate institution
+purchaser_type,9,Other type of purchaser
+preapproval,1,Preapproval requested
+preapproval,2,Preapproval not requested
+loan_type,1,"Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)"
+loan_type,2,Federal Housing Administration insured (FHA)
+loan_type,3,Veterans Affairs guaranteed (VA)
+loan_type,4,USDA Rural Housing Service or Farm Service Agency guaranteed (RHS or FSA)
+loan_purpose,1,Home purchase
+loan_purpose,2,Home improvement
+loan_purpose,31,Refinancing
+loan_purpose,32,Cash-out refinancing
+loan_purpose,4,Other purpose
+loan_purpose,5,Not applicable
+lien_status,1,Secured by a first lien
+lien_status,2,Secured by a subordinate lien
+reverse_mortgage,1,Reverse mortgage
+reverse_mortgage,2,Not a reverse mortgage
+reverse_mortgage,1111,Exempt
+open-end_line_of_credit,1,Open-end line of credit
+open-end_line_of_credit,2,Not an open-end line of credit
+open-end_line_of_credit,1111,Exempt
+business_or_commercial_purpose,1,Primarily for a business or commercial purpose
+business_or_commercial_purpose,2,Not primarily for a business or commercial purpose
+business_or_commercial_purpose,1111,Exempt
+hoepa_status,1,High-cost mortgage
+hoepa_status,2,Not a high-cost mortgage
+hoepa_status,3,Not applicable
+negative_amortization,1,Negative amortization
+negative_amortization,2,No negative amortization
+negative_amortization,1111,Exempt
+interest_only_payment,1,Interest-only payments
+interest_only_payment,2,No interest-only payments
+interest_only_payment,1111,Exempt
+balloon_payment,1,Balloon payment
+balloon_payment,2,No balloon payment
+balloon_payment,1111,Exempt
+other_nonamortizing_features,1,Other non-fully amortizing features
+other_nonamortizing_features,2,No other non-fully amortizing features
+other_nonamortizing_features,1111,Exempt
+construction_method,1,Site-built
+construction_method,2,Manufactured home
+occupancy_type,1,Principal residence
+occupancy_type,2,Second residence
+occupancy_type,3,Investment property
+manufactured_home_secured_property_type,1,Manufactured home and land
+manufactured_home_secured_property_type,2,Manufactured home and not land
+manufactured_home_secured_property_type,3,Not applicable
+manufactured_home_secured_property_type,1111,Exempt
+manufactured_home_land_property_interest,1,Direct ownership
+manufactured_home_land_property_interest,2,Indirect ownership
+manufactured_home_land_property_interest,3,Paid leasehold
+manufactured_home_land_property_interest,4,Unpaid leasehold
+manufactured_home_land_property_interest,5,Not applicable
+manufactured_home_land_property_interest,1111,Exempt
+total_units,1,1
+total_units,2,2
+total_units,3,3
+total_units,4,4
+total_units,5-24,5-24
+total_units,25-49,25-49
+total_units,50-99,50-99
+total_units,100-149,100-149
+total_units,>149,>149
+debt_to_income_ratio,<20%,<20%
+debt_to_income_ratio,20%-<30%,20%-<30%
+debt_to_income_ratio,30%-<36%,30%-<36%
+debt_to_income_ratio,36,36
+debt_to_income_ratio,37,37
+debt_to_income_ratio,38,38
+debt_to_income_ratio,39,39
+debt_to_income_ratio,40,40
+debt_to_income_ratio,41,41
+debt_to_income_ratio,42,42
+debt_to_income_ratio,43,43
+debt_to_income_ratio,44,44
+debt_to_income_ratio,45,45
+debt_to_income_ratio,46,46
+debt_to_income_ratio,47,47
+debt_to_income_ratio,48,48
+debt_to_income_ratio,49,49
+debt_to_income_ratio,50%-60%,50%-60%
+debt_to_income_ratio,>60%,>60%
+debt_to_income_ratio,NA,NA
+debt_to_income_ratio,Exempt,Exempt
+applicant_credit_score_type,1,Equifax Beacon 5.0
+applicant_credit_score_type,2,Experian Fair Isaac
+applicant_credit_score_type,3,FICO Risk Score Classic 04
+applicant_credit_score_type,4,FICO Risk Score Classic 98
+applicant_credit_score_type,5,VantageScore 2.0
+applicant_credit_score_type,6,VantageScore 3.0
+applicant_credit_score_type,7,More than one credit scoring model
+applicant_credit_score_type,8,Other credit scoring model
+applicant_credit_score_type,9,Not applicable
+applicant_credit_score_type,1111,Exempt
+applicant_credit_score_type,11,FICO Score 9
+applicant_credit_score_type,12,FICO Score 8
+applicant_credit_score_type,13,FICO Score 10
+applicant_credit_score_type,14,FICO Score 10T
+applicant_credit_score_type,15,VantageScore 4.0
+co-applicant_credit_score_type,1,Equifax Beacon 5.0
+co-applicant_credit_score_type,2,Experian Fair Isaac
+co-applicant_credit_score_type,3,FICO Risk Score Classic 04
+co-applicant_credit_score_type,4,FICO Risk Score Classic 98
+co-applicant_credit_score_type,5,VantageScore 2.0
+co-applicant_credit_score_type,6,VantageScore 3.0
+co-applicant_credit_score_type,7,More than one credit scoring model
+co-applicant_credit_score_type,8,Other credit scoring model
+co-applicant_credit_score_type,9,Not applicable
+co-applicant_credit_score_type,10,No co-applicant
+co-applicant_credit_score_type,11,FICO Score 9
+co-applicant_credit_score_type,12,FICO Score 8
+co-applicant_credit_score_type,13,FICO Score 10
+co-applicant_credit_score_type,14,FICO Score 10T
+co-applicant_credit_score_type,15,VantageScore 4.0
+co-applicant_credit_score_type,1111,Exempt
+applicant_ethnicity-1,1,Hispanic or Latino
+applicant_ethnicity-1,11,Mexican
+applicant_ethnicity-1,12,Puerto Rican
+applicant_ethnicity-1,13,Cuban
+applicant_ethnicity-1,14,Other Hispanic or Latino
+applicant_ethnicity-1,2,Not Hispanic or Latino
+applicant_ethnicity-1,3,"Information not provided by applicant in mail, internet, or telephone application"
+applicant_ethnicity-1,4,Not applicable
+applicant_ethnicity-1,"",(blank)
+applicant_ethnicity-2,1,Hispanic or Latino
+applicant_ethnicity-2,11,Mexican
+applicant_ethnicity-2,12,Puerto Rican
+applicant_ethnicity-2,13,Cuban
+applicant_ethnicity-2,14,Other Hispanic or Latino
+applicant_ethnicity-2,2,Not Hispanic or Latino
+applicant_ethnicity-2,"",(blank)
+applicant_ethnicity-3,1,Hispanic or Latino
+applicant_ethnicity-3,11,Mexican
+applicant_ethnicity-3,12,Puerto Rican
+applicant_ethnicity-3,13,Cuban
+applicant_ethnicity-3,14,Other Hispanic or Latino
+applicant_ethnicity-3,2,Not Hispanic or Latino
+applicant_ethnicity-3,"",(blank)
+applicant_ethnicity-4,1,Hispanic or Latino
+applicant_ethnicity-4,11,Mexican
+applicant_ethnicity-4,12,Puerto Rican
+applicant_ethnicity-4,13,Cuban
+applicant_ethnicity-4,14,Other Hispanic or Latino
+applicant_ethnicity-4,2,Not Hispanic or Latino
+applicant_ethnicity-4,"",(blank)
+applicant_ethnicity-5,1,Hispanic or Latino
+applicant_ethnicity-5,11,Mexican
+applicant_ethnicity-5,12,Puerto Rican
+applicant_ethnicity-5,13,Cuban
+applicant_ethnicity-5,14,Other Hispanic or Latino
+applicant_ethnicity-5,2,Not Hispanic or Latino
+applicant_ethnicity-5,"",(blank)
+co-applicant_ethnicity-1,1,Hispanic or Latino
+co-applicant_ethnicity-1,11,Mexican
+co-applicant_ethnicity-1,12,Puerto Rican
+co-applicant_ethnicity-1,13,Cuban
+co-applicant_ethnicity-1,14,Other Hispanic or Latino
+co-applicant_ethnicity-1,2,Not Hispanic or Latino
+co-applicant_ethnicity-1,3,"Information not provided by applicant in mail, internet, or telephone application"
+co-applicant_ethnicity-1,4,Not applicable
+co-applicant_ethnicity-1,5,No co-applicant
+co-applicant_ethnicity-1,"",(blank)
+co-applicant_ethnicity-2,1,Hispanic or Latino
+co-applicant_ethnicity-2,11,Mexican
+co-applicant_ethnicity-2,12,Puerto Rican
+co-applicant_ethnicity-2,13,Cuban
+co-applicant_ethnicity-2,14,Other Hispanic or Latino
+co-applicant_ethnicity-2,2,Not Hispanic or Latino
+co-applicant_ethnicity-2,"",(blank)
+co-applicant_ethnicity-3,1,Hispanic or Latino
+co-applicant_ethnicity-3,11,Mexican
+co-applicant_ethnicity-3,12,Puerto Rican
+co-applicant_ethnicity-3,13,Cuban
+co-applicant_ethnicity-3,14,Other Hispanic or Latino
+co-applicant_ethnicity-3,2,Not Hispanic or Latino
+co-applicant_ethnicity-3,"",(blank)
+co-applicant_ethnicity-4,1,Hispanic or Latino
+co-applicant_ethnicity-4,11,Mexican
+co-applicant_ethnicity-4,12,Puerto Rican
+co-applicant_ethnicity-4,13,Cuban
+co-applicant_ethnicity-4,14,Other Hispanic or Latino
+co-applicant_ethnicity-4,2,Not Hispanic or Latino
+co-applicant_ethnicity-4,"",(blank)
+co-applicant_ethnicity-5,1,Hispanic or Latino
+co-applicant_ethnicity-5,11,Mexican
+co-applicant_ethnicity-5,12,Puerto Rican
+co-applicant_ethnicity-5,13,Cuban
+co-applicant_ethnicity-5,14,Other Hispanic or Latino
+co-applicant_ethnicity-5,2,Not Hispanic or Latino
+co-applicant_ethnicity-5,"",(blank)
+applicant_ethnicity_observed,1,Collected on the basis of visual observation or surname
+applicant_ethnicity_observed,2,Not collected on the basis of visual observation or surname
+applicant_ethnicity_observed,3,Not applicable
+co-applicant_ethnicity_observed,1,Collected on the basis of visual observation or surname
+co-applicant_ethnicity_observed,2,Not collected on the basis of visual observation or surname
+co-applicant_ethnicity_observed,3,Not applicable
+co-applicant_ethnicity_observed,4,No co-applicant
+applicant_race-1,1,American Indian or Alaska Native
+applicant_race-1,2,Asian
+applicant_race-1,21,Asian Indian
+applicant_race-1,22,Chinese
+applicant_race-1,23,Filipino
+applicant_race-1,24,Japanese
+applicant_race-1,25,Korean
+applicant_race-1,26,Vietnamese
+applicant_race-1,27,Other Asian
+applicant_race-1,3,Black or African American
+applicant_race-1,4,Native Hawaiian or Other Pacific Islander
+applicant_race-1,41,Native Hawaiian
+applicant_race-1,42,Guamanian or Chamorro
+applicant_race-1,43,Samoan
+applicant_race-1,44,Other Pacific Islander
+applicant_race-1,5,White
+applicant_race-1,6,"Information not provided by applicant in mail, internet, or telephone application"
+applicant_race-1,7,Not applicable
+applicant_race-1,"",(blank)
+applicant_race-2,1,American Indian or Alaska Native
+applicant_race-2,2,Asian
+applicant_race-2,21,Asian Indian
+applicant_race-2,22,Chinese
+applicant_race-2,23,Filipino
+applicant_race-2,24,Japanese
+applicant_race-2,25,Korean
+applicant_race-2,26,Vietnamese
+applicant_race-2,27,Other Asian
+applicant_race-2,3,Black or African American
+applicant_race-2,4,Native Hawaiian or Other Pacific Islander
+applicant_race-2,41,Native Hawaiian
+applicant_race-2,42,Guamanian or Chamorro
+applicant_race-2,43,Samoan
+applicant_race-2,44,Other Pacific Islander
+applicant_race-2,5,White
+applicant_race-2,"",(blank)
+applicant_race-3,1,American Indian or Alaska Native
+applicant_race-3,2,Asian
+applicant_race-3,21,Asian Indian
+applicant_race-3,22,Chinese
+applicant_race-3,23,Filipino
+applicant_race-3,24,Japanese
+applicant_race-3,25,Korean
+applicant_race-3,26,Vietnamese
+applicant_race-3,27,Other Asian
+applicant_race-3,3,Black or African American
+applicant_race-3,4,Native Hawaiian or Other Pacific Islander
+applicant_race-3,41,Native Hawaiian
+applicant_race-3,42,Guamanian or Chamorro
+applicant_race-3,43,Samoan
+applicant_race-3,44,Other Pacific Islander
+applicant_race-3,5,White
+applicant_race-3,"",(blank)
+applicant_race-4,1,American Indian or Alaska Native
+applicant_race-4,2,Asian
+applicant_race-4,21,Asian Indian
+applicant_race-4,22,Chinese
+applicant_race-4,23,Filipino
+applicant_race-4,24,Japanese
+applicant_race-4,25,Korean
+applicant_race-4,26,Vietnamese
+applicant_race-4,27,Other Asian
+applicant_race-4,3,Black or African American
+applicant_race-4,4,Native Hawaiian or Other Pacific Islander
+applicant_race-4,41,Native Hawaiian
+applicant_race-4,42,Guamanian or Chamorro
+applicant_race-4,43,Samoan
+applicant_race-4,44,Other Pacific Islander
+applicant_race-4,5,White
+applicant_race-4,"",(blank)
+applicant_race-5,1,American Indian or Alaska Native
+applicant_race-5,2,Asian
+applicant_race-5,21,Asian Indian
+applicant_race-5,22,Chinese
+applicant_race-5,23,Filipino
+applicant_race-5,24,Japanese
+applicant_race-5,25,Korean
+applicant_race-5,26,Vietnamese
+applicant_race-5,27,Other Asian
+applicant_race-5,3,Black or African American
+applicant_race-5,4,Native Hawaiian or Other Pacific Islander
+applicant_race-5,41,Native Hawaiian
+applicant_race-5,42,Guamanian or Chamorro
+applicant_race-5,43,Samoan
+applicant_race-5,44,Other Pacific Islander
+applicant_race-5,5,White
+applicant_race-5,"",(blank)
+co-applicant_race-1,1,American Indian or Alaska Native
+co-applicant_race-1,2,Asian
+co-applicant_race-1,21,Asian Indian
+co-applicant_race-1,22,Chinese
+co-applicant_race-1,23,Filipino
+co-applicant_race-1,24,Japanese
+co-applicant_race-1,25,Korean
+co-applicant_race-1,26,Vietnamese
+co-applicant_race-1,27,Other Asian
+co-applicant_race-1,3,Black or African American
+co-applicant_race-1,4,Native Hawaiian or Other Pacific Islander
+co-applicant_race-1,41,Native Hawaiian
+co-applicant_race-1,42,Guamanian or Chamorro
+co-applicant_race-1,43,Samoan
+co-applicant_race-1,44,Other Pacific Islander
+co-applicant_race-1,5,White
+co-applicant_race-1,6,"Information not provided by applicant in mail, internet, or telephone application"
+co-applicant_race-1,7,Not applicable
+co-applicant_race-1,8,No co-applicant
+co-applicant_race-1,"",(blank)
+co-applicant_race-2,1,American Indian or Alaska Native
+co-applicant_race-2,2,Asian
+co-applicant_race-2,21,Asian Indian
+co-applicant_race-2,22,Chinese
+co-applicant_race-2,23,Filipino
+co-applicant_race-2,24,Japanese
+co-applicant_race-2,25,Korean
+co-applicant_race-2,26,Vietnamese
+co-applicant_race-2,27,Other Asian
+co-applicant_race-2,3,Black or African American
+co-applicant_race-2,4,Native Hawaiian or Other Pacific Islander
+co-applicant_race-2,41,Native Hawaiian
+co-applicant_race-2,42,Guamanian or Chamorro
+co-applicant_race-2,43,Samoan
+co-applicant_race-2,44,Other Pacific Islander
+co-applicant_race-2,5,White
+co-applicant_race-2,"",(blank)
+co-applicant_race-3,1,American Indian or Alaska Native
+co-applicant_race-3,2,Asian
+co-applicant_race-3,21,Asian Indian
+co-applicant_race-3,22,Chinese
+co-applicant_race-3,23,Filipino
+co-applicant_race-3,24,Japanese
+co-applicant_race-3,25,Korean
+co-applicant_race-3,26,Vietnamese
+co-applicant_race-3,27,Other Asian
+co-applicant_race-3,3,Black or African American
+co-applicant_race-3,4,Native Hawaiian or Other Pacific Islander
+co-applicant_race-3,41,Native Hawaiian
+co-applicant_race-3,42,Guamanian or Chamorro
+co-applicant_race-3,43,Samoan
+co-applicant_race-3,44,Other Pacific Islander
+co-applicant_race-3,5,White
+co-applicant_race-3,"",(blank)
+co-applicant_race-4,1,American Indian or Alaska Native
+co-applicant_race-4,2,Asian
+co-applicant_race-4,21,Asian Indian
+co-applicant_race-4,22,Chinese
+co-applicant_race-4,23,Filipino
+co-applicant_race-4,24,Japanese
+co-applicant_race-4,25,Korean
+co-applicant_race-4,26,Vietnamese
+co-applicant_race-4,27,Other Asian
+co-applicant_race-4,3,Black or African American
+co-applicant_race-4,4,Native Hawaiian or Other Pacific Islander
+co-applicant_race-4,41,Native Hawaiian
+co-applicant_race-4,42,Guamanian or Chamorro
+co-applicant_race-4,43,Samoan
+co-applicant_race-4,44,Other Pacific Islander
+co-applicant_race-4,5,White
+co-applicant_race-4,"",(blank)
+co-applicant_race-5,1,American Indian or Alaska Native
+co-applicant_race-5,2,Asian
+co-applicant_race-5,21,Asian Indian
+co-applicant_race-5,22,Chinese
+co-applicant_race-5,23,Filipino
+co-applicant_race-5,24,Japanese
+co-applicant_race-5,25,Korean
+co-applicant_race-5,26,Vietnamese
+co-applicant_race-5,27,Other Asian
+co-applicant_race-5,3,Black or African American
+co-applicant_race-5,4,Native Hawaiian or Other Pacific Islander
+co-applicant_race-5,41,Native Hawaiian
+co-applicant_race-5,42,Guamanian or Chamorro
+co-applicant_race-5,43,Samoan
+co-applicant_race-5,44,Other Pacific Islander
+co-applicant_race-5,5,White
+co-applicant_race-5,"",(blank)
+applicant_race_observed,1,Collected on the basis of visual observation or surname
+applicant_race_observed,2,Not collected on the basis of visual observation or surname
+applicant_race_observed,3,Not applicable
+co-applicant_race_observed,1,Collected on the basis of visual observation or surname
+co-applicant_race_observed,2,Not collected on the basis of visual observation or surname
+co-applicant_race_observed,3,Not applicable
+co-applicant_race_observed,4,No co-applicant
+applicant_sex,1,Male
+applicant_sex,2,Female
+applicant_sex,3,"Information not provided by applicant in mail, internet, or telephone application"
+applicant_sex,4,Not applicable
+applicant_sex,6,Applicant selected both male and female
+co-applicant_sex,1,Male
+co-applicant_sex,2,Female
+co-applicant_sex,3,"Information not provided by applicant in mail, internet, or telephone application"
+co-applicant_sex,4,Not applicable
+co-applicant_sex,5,No co-applicant
+co-applicant_sex,6,Co-applicant selected both male and female
+applicant_sex_observed,1,Collected on the basis of visual observation or surname
+applicant_sex_observed,2,Not collected on the basis of visual observation or surname
+applicant_sex_observed,3,Not applicable
+co-applicant_sex_observed,1,Collected on the basis of visual observation or surname
+co-applicant_sex_observed,2,Not collected on the basis of visual observation or surname
+co-applicant_sex_observed,3,Not applicable
+co-applicant_sex_observed,4,No co-applicant
+applicant_age,<25,<25
+applicant_age,25-34,25-34
+applicant_age,35-44,35-44
+applicant_age,45-54,45-54
+applicant_age,55-64,55-64
+applicant_age,65-74,65-74
+applicant_age,>74,>74
+applicant_age,8888,Not applicable
+co-applicant_age,<25,<25
+co-applicant_age,25-34,25-34
+co-applicant_age,35-44,35-44
+co-applicant_age,45-54,45-54
+co-applicant_age,55-64,55-64
+co-applicant_age,65-74,65-74
+co-applicant_age,>74,>74
+co-applicant_age,8888,Not applicable
+co-applicant_age,9999,No co-applicant
+applicant_age_above_62,Yes,Yes
+applicant_age_above_62,No,No
+applicant_age_above_62,NA,NA
+co-applicant_age_above_62,Yes,Yes
+co-applicant_age_above_62,No,No
+co-applicant_age_above_62,NA,NA
+submission_of_application,1,Submitted directly to your institution
+submission_of_application,2,Not submitted directly to your institution
+submission_of_application,3,Not applicable
+submission_of_application,1111,Exempt
+initially_payable_to_institution,1,Initially payable to your institution
+initially_payable_to_institution,2,Not initially payable to your institution
+initially_payable_to_institution,3,Not applicable
+initially_payable_to_institution,1111,Exempt
+aus-1,1,Desktop Underwriter (DU)
+aus-1,2,Loan Prospector (LP) or Loan Product Advisor
+aus-1,3,Technology Open to Approved Lenders (TOTAL) Scorecard
+aus-1,4,Guaranteed Underwriting System (GUS)
+aus-1,5,Other
+aus-1,6,Not applicable
+aus-1,7,Internal Proprietary System
+aus-1,1111,Exempt
+aus-2,1,Desktop Underwriter (DU)
+aus-2,2,Loan Prospector (LP) or Loan Product Advisor
+aus-2,3,Technology Open to Approved Lenders (TOTAL) Scorecard
+aus-2,4,Guaranteed Underwriting System (GUS)
+aus-2,5,Other
+aus-2,7,Internal Proprietary System
+aus-2,"",(blank)
+aus-3,1,Desktop Underwriter (DU)
+aus-3,2,Loan Prospector (LP) or Loan Product Advisor
+aus-3,3,Technology Open to Approved Lenders (TOTAL) Scorecard
+aus-3,4,Guaranteed Underwriting System (GUS)
+aus-3,7,Internal Proprietary System
+aus-3,5,Other
+aus-3,"",(blank)
+aus-4,1,Desktop Underwriter (DU)
+aus-4,2,Loan Prospector (LP) or Loan Product Advisor
+aus-4,3,Technology Open to Approved Lenders (TOTAL) Scorecard
+aus-4,4,Guaranteed Underwriting System (GUS)
+aus-4,7,Internal Proprietary System
+aus-4,5,Other
+aus-4,"",(blank)
+aus-5,1,Desktop Underwriter (DU)
+aus-5,2,Loan Prospector (LP) or Loan Product Advisor
+aus-5,3,Technology Open to Approved Lenders (TOTAL) Scorecard
+aus-5,4,Guaranteed Underwriting System (GUS)
+aus-5,7,Internal Proprietary System
+aus-5,5,Other
+aus-5,"",(blank)
+denial_reason-1,1,Debt-to-income ratio
+denial_reason-1,2,Employment history
+denial_reason-1,3,Credit history
+denial_reason-1,4,Collateral
+denial_reason-1,5,"Insufficient cash (downpayment, closing costs)"
+denial_reason-1,6,Unverifiable information
+denial_reason-1,7,Credit application incomplete
+denial_reason-1,8,Mortgage insurance denied
+denial_reason-1,9,Other
+denial_reason-1,10,Not applicable
+denial_reason-1,1111,Exempt
+denial_reason-2,1,Debt-to-income ratio
+denial_reason-2,2,Employment history
+denial_reason-2,3,Credit history
+denial_reason-2,4,Collateral
+denial_reason-2,5,"Insufficient cash (downpayment, closing costs)"
+denial_reason-2,6,Unverifiable information
+denial_reason-2,7,Credit application incomplete
+denial_reason-2,8,Mortgage insurance denied
+denial_reason-2,9,Other
+denial_reason-2,"",(blank)
+denial_reason-3,1,Debt-to-income ratio
+denial_reason-3,2,Employment history
+denial_reason-3,3,Credit history
+denial_reason-3,4,Collateral
+denial_reason-3,5,"Insufficient cash (downpayment, closing costs)"
+denial_reason-3,6,Unverifiable information
+denial_reason-3,7,Credit application incomplete
+denial_reason-3,8,Mortgage insurance denied
+denial_reason-3,9,Other
+denial_reason-3,"",(blank)
+denial_reason-4,1,Debt-to-income ratio
+denial_reason-4,2,Employment history
+denial_reason-4,3,Credit history
+denial_reason-4,4,Collateral
+denial_reason-4,5,"Insufficient cash (downpayment, closing costs)"
+denial_reason-4,6,Unverifiable information
+denial_reason-4,7,Credit application incomplete
+denial_reason-4,8,Mortgage insurance denied
+denial_reason-4,9,Other
+denial_reason-4,"",(blank)

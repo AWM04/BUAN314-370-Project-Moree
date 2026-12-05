@@ -26,3 +26,6 @@ credentials*
 *.aux
 
 # Files over 50 MB are checked by Claude Code before each commit (see CLAUDE.md)
+
+# Processed CSV copy is about 139 MB, over the 50 MB limit; rebuild it with scripts/05_clean_data.R
+data/processed/hmda_clean.csv

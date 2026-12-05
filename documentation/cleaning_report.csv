@@ -1,0 +1,33 @@
+step,what,affected,rows_before,rows_after,cols_before,cols_after
+1,Rows kept (none removed),"92,854",92854,92854,99,99
+2,Extra copies of identical rows flagged in duplicate_row,101,92854,92854,99,100
+3,Column names changed from - to _,38,92854,92854,100,100
+5,Rows flagged in exempt_reporter,231,92854,92854,100,101
+5,Exempt cells set to missing,"2,573",92854,92854,101,101
+7,Blank discount_points set to 0,"20,041",92854,92854,101,101
+7,Blank lender_credits set to 0,"23,147",92854,92854,101,101
+4,Columns converted to numbers,22,92854,92854,101,101
+4,Text NA cells in those columns now missing,"710,459",92854,92854,101,101
+8,loan_to_value_ratio above 150 set to missing and flagged,52,92854,92854,101,102
+9,income at or below 0 set to missing and flagged,"1,915",92854,92854,102,103
+10,"property_value 2,147,483,647 set to missing",1,92854,92854,103,103
+11,"Loans above $10,000,000 flagged in loan_over_10m",57,92854,92854,103,104
+12,interest_rate of 0 set to missing,76,92854,92854,104,104
+13,Rows with unknown tract: 6 tract columns set to missing,141,92854,92854,104,104
+14,state_code unchanged (rows with NA),46,92854,92854,104,104
+15,debt_to_income_ratio made an ordered category; dti_num added (rows with a value),"60,158",92854,92854,104,105
+16,applicant_age 8888 now 'Not applicable',"8,198",92854,92854,105,105
+16,co_applicant_age 9999 now 'No co-applicant',"45,522",92854,92854,105,105
+16,co_applicant_age 8888 now 'Not applicable',"7,018",92854,92854,105,105
+6,Rows with code 1111 now labelled 'Exempt',190,92854,92854,105,105
+17,Coded columns turned into labelled categories,69,92854,92854,105,105
+18,"Values left in the file's spelling (Multifamily labels, <25 and >74)","2,772",92854,92854,105,105
+19,approved = 1,"50,300",92854,92854,105,108
+19,approved = 0,"16,515",92854,92854,105,108
+19,approved missing (no lender decision),"26,039",92854,92854,105,108
+19,originated = 1,"46,847",92854,92854,105,108
+19,has_coapplicant = 0,"45,319",92854,92854,105,108
+19,has_coapplicant = 1,"47,276",92854,92854,105,108
+19,has_coapplicant missing (columns conflict),259,92854,92854,108,108
+20,Original columns kept,99,92854,92854,108,108
+21,"Decided applications flagged complete_case (plan: fewer than 56,837)","56,042",92854,92854,108,109

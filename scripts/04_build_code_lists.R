@@ -150,6 +150,7 @@ out <- c("<!-- CODE LISTS START -->",
 coded <- names(fig)
 coded <- coded[order(match(coded, names(hmda)))]
 summary_rows <- list()
+label_rows <- list()   # machine-readable labels for the cleaning script (documentation/code_labels.csv)
 for (col in coded) {
   e <- entry(col)
   vals <- if (length(e$vals)) do.call(rbind, lapply(e$vals, split_val)) else matrix(character(0), ncol = 2)
@@ -168,6 +169,13 @@ for (col in coded) {
   mean_txt <- ifelse(vals[, 1] == vals[, 2], mapply(bare_meaning, col, vals[, 1]), vals[, 2])
   tab <- data.table(Code = vals[, 1], Meaning = paste0(mean_txt, shown_as),
                     Source = src, Rows = as.integer(n_rows))
+  # short labels, matched to the value as it is written in the file
+  file_val <- sapply(key, function(k) { m <- names(obs)[norm(names(obs)) == k]; if (length(m)) m[1] else NA_character_ })
+  short <- ifelse(vals[, 1] != vals[, 2], sub(" \\(FIG.*$", "", vals[, 2]),
+                  ifelse(grepl("age$", col) & vals[, 1] == "8888", "Not applicable",
+                  ifelse(grepl("age$", col) & vals[, 1] == "9999", "No co-applicant",
+                  ifelse(is.na(file_val), vals[, 1], file_val))))   # bare values keep the file's spelling (step 18)
+  lab <- data.table(column = col, value_in_file = ifelse(is.na(file_val), vals[, 1], file_val), label = short)
   # values in the file that match nothing in the list
   left <- setdiff(names(obs), names(obs)[norm(names(obs)) %in% key])
   for (v in left) {
@@ -177,7 +185,9 @@ for (col in coded) {
     } else if (v == "") { m <- blank_note(col); s <- if (grepl("UNDOCUMENTED", m)) "-" else "FIG" }
     else { m <- "**not in the dictionary's list** (meaning UNDOCUMENTED)"; s <- "-" }
     tab <- rbind(tab, data.table(Code = if (v == "") "(blank)" else v, Meaning = m, Source = s, Rows = as.integer(obs[which(names(obs) == v)])))
+    lab <- rbind(lab, data.table(column = col, value_in_file = v, label = if (v == "") "(blank)" else v))
   }
+  label_rows[[col]] <- lab
   if (sum(tab$Rows) != nrow(hmda)) { print(col); print(tab); stop("row counts do not add up for ", col) }   # every row is accounted for in each column
   undocumented <- sum(tab$Rows[grepl("UNDOCUMENTED", tab$Meaning)])
   summary_rows[[col]] <- data.table(Column = col, Codes = nrow(tab), `Rows with an undocumented value` = undocumented)
@@ -206,5 +216,7 @@ if (length(s) && length(f)) {
   cb <- if (length(at)) c(cb[seq_len(at - 1)], out, "", cb[at:length(cb)]) else c(cb, "", out)
 }
 writeLines(cb, codebook)
+fwrite(rbindlist(label_rows), "documentation/code_labels.csv")
+cat("Wrote documentation/code_labels.csv (one row per column and value, with its label)\n")
 cat("Wrote code lists for", nrow(summ), "coded columns into", codebook, "\n")
 print(summ[`Rows with an undocumented value` > 0])

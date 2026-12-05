@@ -3,6 +3,43 @@
 | Name | Label | Type | Units | Allowed values | Missing | From | Transformation | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
+## Variables created or changed by cleaning (2026-12-05)
+
+Made by `scripts/05_clean_data.R` from the decisions in `documentation/cleaning_plan.md`. The full one-row-per-variable table above is filled in at Prompt 5.4. Counts are rows of `data/processed/hmda_clean.rds` (92,854 rows).
+
+**New variables** (all UNDOCUMENTED in the publisher's dictionary because they are created here; the definition is ours):
+
+| Name | Definition | Values (rows) | From | Plan step |
+| --- | --- | --- | --- | --- |
+| duplicate_row | 1 if the row is an exact copy of an earlier row (all 99 raw columns identical) | 1 (101), 0 (92,753) | all raw columns | 2 |
+| exempt_reporter | 1 if any numeric column or debt_to_income_ratio said "Exempt" in the raw file | 1 (231), 0 (92,623) | 22 numeric columns, debt_to_income_ratio | 5 |
+| ltv_implausible | 1 if raw loan_to_value_ratio was above 150 (value now missing) | 1 (52) | loan_to_value_ratio | 8 |
+| income_nonpositive | 1 if raw income was at or below 0 (value now missing) | 1 (1,915) | income | 9 |
+| loan_over_10m | 1 if loan_amount is above $10,000,000 | 1 (57) | loan_amount | 11 |
+| dti_num | Debt-to-income ratio as a number, percent: the exact value for 36 to 49; 15 for <20%, 25 for 20%-<30%, 33 for 30%-<36%, 55 for 50%-60%, 65 for >60% (15 and 65 chosen by Austin) | 15 to 65; missing where the ratio is NA or Exempt (32,696) | debt_to_income_ratio | 15 |
+| approved | Classification target: 1 if action_taken is 1 or 2, 0 if 3, missing otherwise | 1 (50,300), 0 (16,515), missing (26,039) | action_taken | 19 |
+| originated | 1 if action_taken is 1 (loan originated); marks the rows for the interest-rate target | 1 (46,847), 0 (46,007) | action_taken | 19 |
+| has_coapplicant | 0 if co-applicant sex is 5, age 9999, ethnicity-1 5 and race-1 8 (all say no co-applicant); 1 if none of them do; missing if they conflict | 0 (45,319), 1 (47,276), missing (259) | co_applicant_sex, co_applicant_age, co_applicant_ethnicity_1, co_applicant_race_1 | 19 |
+| complete_case | 1 if the row is a decided application (approved not missing) and loan_amount, loan_to_value_ratio, dti_num, income, property_value and loan_term are all present; used to fit the models | 1 (56,042), 0 (36,812) | approved and the six columns named | 21 |
+
+**Renamed:** 38 columns, "-" replaced by "_" (for example `open-end_line_of_credit` → `open_end_line_of_credit`, `aus-1` → `aus_1`). Step 3.
+
+**Recoded or changed in the existing columns:**
+- 22 amount columns are stored as numbers. The text NA is now missing (step 4), and "Exempt" is now missing (step 5).
+- discount_points and lender_credits: blank is now 0 (step 7).
+- These values are now missing:
+  - loan_to_value_ratio above 150 (52 values, step 8)
+  - income at or below 0 (1,915, step 9)
+  - property_value of 2,147,483,647 (1, step 10)
+  - interest_rate of 0 (76, step 12)
+  - the 6 tract_ columns on the 141 rows where census_tract is NA (step 13)
+- debt_to_income_ratio is an ordered category with 19 levels: <20%, 20%-<30%, 30%-<36%, 36 to 49, 50%-60%, >60%. NA and Exempt are now missing (step 15).
+- 69 coded columns are now categories labelled with the publisher's words, listed under "Code lists" below. Two codes are labelled by meaning rather than as numbers:
+  - 1111 is labelled "Exempt" (step 6).
+  - Ages 8888 and 9999 are labelled "Not applicable" and "No co-applicant" (step 16).
+- Blank cells in coded columns are kept as the level "(blank)".
+- total_units, census_tract, county_code, lei and state_code stay as text.
+
 <!-- CODE LISTS START -->
 ## Code lists for every coded column
 
