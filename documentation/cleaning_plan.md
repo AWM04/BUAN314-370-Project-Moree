@@ -65,5 +65,5 @@ Each decision Austin made, with the reason for it. The reasons are the ones give
 
 **Still open:** none. Every step has a decision (2026-12-05).
 
-**Correction to step 13 (2026-12-05, found while carrying out the plan):** the plan said all 7 census columns are 0 on the 141 rows with census_tract NA. In fact 6 are (the tract_ columns). The seventh, ffiec_msa_md_median_family_income, is the area's median family income, 119,500 on every row including these, so it is not a placeholder. The cleaning script blanks only the 6 columns that are 0. The rows affected (141) match the plan. Austin to confirm.
+**Correction to step 13 (2026-12-05, found while carrying out the plan):** the plan said all 7 census columns are 0 on the 141 rows with census_tract NA. In fact 6 are (the tract_ columns). The seventh, ffiec_msa_md_median_family_income, is the area's median family income, 119,500 on every row including these, so it is not a placeholder. The cleaning script blanks only the 6 columns that are 0. The rows affected (141) match the plan. Confirmed by Austin on 2026-12-05 ("yes, merge", in reply to the request to confirm this fix and merge).
 
