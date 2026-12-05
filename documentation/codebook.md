@@ -3,6 +3,1148 @@
 | Name | Label | Type | Units | Allowed values | Missing | From | Transformation | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
+<!-- CODE LISTS START -->
+## Code lists for every coded column
+
+Made by `scripts/04_build_code_lists.R` from the raw file (re-run it to rebuild this section). For each coded column: every code, its meaning and the number of raw-file rows that carry it (out of 92,854).
+
+- **Meaning** comes from the publisher's data dictionary saved in `data/raw/hmda_lar_data_fields_saved_2026-12-02.html`, unless the row says FIG.
+- **FIG** is the *Filing Instructions Guide for HMDA data collected in 2024*, `documentation/sources/2024-hmda-fig.pdf`. Page numbers are PDF pages; the printed page number is one lower. "Public file only" means the field is added to the public file by the publisher and does not appear in the FIG.
+- A code listed with 0 rows is allowed but does not occur in San Diego County 2024. A value marked **not in the dictionary's list** appears in the file but not in that column's list on the dictionary page.
+- Number columns (amounts, rates, terms, census figures) have no code list; their special values (NA, Exempt, blank) are explained in the section "Code meanings in the raw data" below.
+
+### conforming_loan_limit
+
+*Indicates whether the reported loan amount exceeds the GSE (government sponsored enterprise) conforming loan limit*  
+FIG: public file only
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| C | Conforming | dictionary | 84,141 |
+| NC | Nonconforming | dictionary | 8,343 |
+| U | Undetermined | dictionary | 0 |
+| NA | Not Applicable | dictionary | 370 |
+
+### derived_loan_product_type
+
+*Derived loan product type from Loan Type and Lien Status fields for easier querying of specific records*  
+FIG: public file only (built from loan_type and lien_status)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| Conventional:First Lien | Conventional:First Lien | dictionary | 44,291 |
+| FHA:First Lien | FHA:First Lien | dictionary | 6,781 |
+| VA:First Lien | VA:First Lien | dictionary | 9,584 |
+| FSA/RHS:First Lien | FSA/RHS:First Lien | dictionary | 18 |
+| Conventional:Subordinate Lien | Conventional:Subordinate Lien | dictionary | 32,159 |
+| FHA:Subordinate Lien | FHA:Subordinate Lien | dictionary | 4 |
+| VA:Subordinate Lien | VA:Subordinate Lien | dictionary | 0 |
+| FSA/RHS:Subordinate Lien | FSA/RHS:Subordinate Lien | dictionary | 17 |
+
+### derived_dwelling_category
+
+*Derived dwelling type from Construction Method and Total Units fields for easier querying of specific records*  
+FIG: public file only (built from construction_method and total_units)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| Single Family (1-4 Units):Site-Built | Single Family (1-4 Units):Site-Built | dictionary | 90,013 |
+| Multifamily:Site-Built (5+ Units) | Multifamily:Site-Built (5+ Units) | dictionary | 0 |
+| Single Family (1-4 Units):Manufactured | Single Family (1-4 Units):Manufactured | dictionary | 2,471 |
+| Multifamily:Manufactured (5+ Units) | Multifamily:Manufactured (5+ Units) | dictionary | 0 |
+| Multifamily:Manufactured | Same as "Multifamily:Manufactured (5+ Units)" in the dictionary; the file leaves off "(5+ Units)"; the publisher does not say why | dictionary | 6 |
+| Multifamily:Site-Built | Same as "Multifamily:Site-Built (5+ Units)" in the dictionary; the file leaves off "(5+ Units)"; the publisher does not say why | dictionary | 364 |
+
+### derived_ethnicity
+
+*Single aggregated ethnicity categorization  derived from applicant/borrower and co-applicant/co-borrower ethnicity fields*  
+FIG: public file only (built from the ethnicity fields)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| Hispanic or Latino | Hispanic or Latino | dictionary | 15,125 |
+| Not Hispanic or Latino | Not Hispanic or Latino | dictionary | 47,815 |
+| Joint | Joint | dictionary | 4,144 |
+| Ethnicity Not Available | Ethnicity Not Available | dictionary | 25,744 |
+| Free Form Text Only | Free Form Text Only | dictionary | 26 |
+
+### derived_race
+
+*Single aggregated race categorization derived from applicant/borrower and co-applicant/co-borrower race fields*  
+FIG: public file only (built from the race fields)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| American Indian or Alaska Native | American Indian or Alaska Native | dictionary | 702 |
+| Asian | Asian | dictionary | 11,325 |
+| Black or African American | Black or African American | dictionary | 2,714 |
+| Native Hawaiian or Other Pacific Islander | Native Hawaiian or Other Pacific Islander | dictionary | 398 |
+| White | White | dictionary | 45,185 |
+| 2 or more minority races | 2 or more minority races | dictionary | 271 |
+| Joint | Joint | dictionary | 3,534 |
+| Free Form Text Only | Free Form Text Only | dictionary | 15 |
+| Race Not Available | Race Not Available | dictionary | 28,710 |
+
+### derived_sex
+
+*Single aggregated sex categorization derived from applicant/borrower and co-applicant/co-borrower sex fields*  
+FIG: public file only (built from the sex fields)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| Male | Male | dictionary | 28,455 |
+| Female | Female | dictionary | 15,871 |
+| Joint | Joint | dictionary | 32,978 |
+| Sex Not Available | Sex Not Available | dictionary | 15,550 |
+
+### action_taken
+
+*The action taken on the covered loan or application*  
+FIG: p. 61
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Loan originated | dictionary | 46,847 |
+| 2 | Application approved but not accepted | dictionary | 3,453 |
+| 3 | Application denied | dictionary | 16,515 |
+| 4 | Application withdrawn by applicant | dictionary | 13,709 |
+| 5 | File closed for incompleteness | dictionary | 4,888 |
+| 6 | Purchased loan | dictionary | 7,184 |
+| 7 | Preapproval request denied | dictionary | 71 |
+| 8 | Preapproval request approved but not accepted | dictionary | 187 |
+
+### purchaser_type
+
+*Type of entity purchasing a covered loan from the institution*  
+FIG: pp. 72-73
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 0 | Not applicable | dictionary | 58,491 |
+| 1 | Fannie Mae | dictionary | 6,163 |
+| 2 | Ginnie Mae | dictionary | 7,101 |
+| 3 | Freddie Mac | dictionary | 5,723 |
+| 4 | Farmer Mac | dictionary | 1 |
+| 5 | Private securitizer | dictionary | 4,281 |
+| 6 | Commercial bank, savings bank, or savings association | dictionary | 2,425 |
+| 71 | Credit union, mortgage company, or finance company | dictionary | 6,283 |
+| 72 | Life insurance company | dictionary | 322 |
+| 8 | Affiliate institution | dictionary | 808 |
+| 9 | Other type of purchaser | dictionary | 1,256 |
+
+### preapproval
+
+*Whether the covered loan or application involved a request for a preapproval of a home purchase loan under a preapproval program*  
+FIG: p. 60
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Preapproval requested | dictionary | 1,518 |
+| 2 | Preapproval not requested | dictionary | 91,336 |
+
+### loan_type
+
+*The type of covered loan or application*  
+FIG: p. 59
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA) | dictionary | 76,450 |
+| 2 | Federal Housing Administration insured (FHA) | dictionary | 6,785 |
+| 3 | Veterans Affairs guaranteed (VA) | dictionary | 9,584 |
+| 4 | USDA Rural Housing Service or Farm Service Agency guaranteed (RHS or FSA) | dictionary | 35 |
+
+### loan_purpose
+
+*The purpose of covered loan or application*  
+FIG: pp. 59-60
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Home purchase | dictionary | 39,132 |
+| 2 | Home improvement | dictionary | 13,266 |
+| 31 | Refinancing | dictionary | 12,134 |
+| 32 | Cash-out refinancing | dictionary | 15,727 |
+| 4 | Other purpose | dictionary | 12,457 |
+| 5 | Not applicable | dictionary | 138 |
+
+### lien_status
+
+*Lien status of the property securing the covered loan, or in the case of an application, proposed to secure the covered loan*  
+FIG: p. 74
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Secured by a first lien | dictionary | 60,674 |
+| 2 | Secured by a subordinate lien | dictionary | 32,180 |
+
+### reverse_mortgage
+
+*Whether the covered loan or application is for a reverse mortgage*  
+FIG: p. 93
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Reverse mortgage | dictionary | 1,136 |
+| 2 | Not a reverse mortgage | dictionary | 91,536 |
+| 1111 | Exempt | dictionary | 182 |
+
+### open-end_line_of_credit
+
+*Whether the covered loan or application is for an open-end line of credit*  
+FIG: pp. 93-94
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Open-end line of credit | dictionary | 22,761 |
+| 2 | Not an open-end line of credit | dictionary | 69,911 |
+| 1111 | Exempt | dictionary | 182 |
+
+### business_or_commercial_purpose
+
+*Whether the covered loan or application is primarily for a business or commercial purpose*  
+FIG: p. 94
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Primarily for a business or commercial purpose | dictionary | 6,002 |
+| 2 | Not primarily for a business or commercial purpose | dictionary | 86,668 |
+| 1111 | Exempt | dictionary | 184 |
+
+### hoepa_status
+
+*Whether the covered loan is a high-cost mortgage*  
+FIG: p. 74
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | High-cost mortgage | dictionary | 36 |
+| 2 | Not a high-cost mortgage | dictionary | 46,504 |
+| 3 | Not applicable | dictionary | 46,314 |
+
+### negative_amortization
+
+*Whether the contractual terms include, or would have included, a term that would cause the covered loan to be a negative amortization loan*  
+FIG: p. 84
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Negative amortization | dictionary | 342 |
+| 2 | No negative amortization | dictionary | 92,330 |
+| 1111 | Exempt | dictionary | 182 |
+
+### interest_only_payment
+
+*Whether the contractual terms include, or would have included, interest-only payments*  
+FIG: p. 84
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Interest-only payments | dictionary | 11,965 |
+| 2 | No interest-only payments | dictionary | 80,707 |
+| 1111 | Exempt | dictionary | 182 |
+
+### balloon_payment
+
+*Whether the contractual terms include, or would have included, a balloon payment*  
+FIG: p. 84
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Balloon payment | dictionary | 1,975 |
+| 2 | No balloon payment | dictionary | 90,697 |
+| 1111 | Exempt | dictionary | 182 |
+
+### other_nonamortizing_features
+
+*Whether the contractual terms include, or would have included, any term, other than those described in Paragraphs 1003.4(a)(27)(i), (ii), and (iii) that would allow for payments other than fully amortizing payments during the loan term*  
+FIG: p. 85
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Other non-fully amortizing features | dictionary | 333 |
+| 2 | No other non-fully amortizing features | dictionary | 92,339 |
+| 1111 | Exempt | dictionary | 182 |
+
+### construction_method
+
+*Construction method for the dwelling*  
+FIG: p. 60
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Site-built | dictionary | 90,377 |
+| 2 | Manufactured home | dictionary | 2,477 |
+
+### occupancy_type
+
+*Occupancy type for the dwelling*  
+FIG: pp. 60-61
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Principal residence | dictionary | 83,112 |
+| 2 | Second residence | dictionary | 1,389 |
+| 3 | Investment property | dictionary | 8,353 |
+
+### manufactured_home_secured_property_type
+
+*Whether the covered loan or application is, or would have been, secured by a manufactured home and land, or by a manufactured home and not land*  
+FIG: p. 86
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Manufactured home and land | dictionary | 719 |
+| 2 | Manufactured home and not land | dictionary | 1,681 |
+| 3 | Not applicable | dictionary | 90,272 |
+| 1111 | Exempt | dictionary | 182 |
+
+### manufactured_home_land_property_interest
+
+*The applicant’s or borrower’s land property interest in the land on which a manufactured home is, or will be, located*  
+FIG: p. 86
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Direct ownership | dictionary | 738 |
+| 2 | Indirect ownership | dictionary | 37 |
+| 3 | Paid leasehold | dictionary | 1,574 |
+| 4 | Unpaid leasehold | dictionary | 50 |
+| 5 | Not applicable | dictionary | 90,273 |
+| 1111 | Exempt | dictionary | 182 |
+
+### total_units
+
+*The number of individual dwelling units related to the property securing the covered loan or, in the case of an application, proposed to secure the covered loan*  
+FIG: p. 87 (lenders report the number; the public file groups 5 and more into ranges)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Number of units: 1 | dictionary | 89,837 |
+| 2 | Number of units: 2 | dictionary | 1,705 |
+| 3 | Number of units: 3 | dictionary | 541 |
+| 4 | Number of units: 4 | dictionary | 401 |
+| 5-24 | Number of units: 5-24 | dictionary | 269 |
+| 25-49 | Number of units: 25-49 | dictionary | 35 |
+| 50-99 | Number of units: 50-99 | dictionary | 29 |
+| 100-149 | Number of units: 100-149 | dictionary | 15 |
+| >149 | Number of units: >149 | dictionary | 22 |
+
+### debt_to_income_ratio
+
+*The ratio, as a percentage, of the applicant’s or borrower’s total monthly debt to the total monthly income relied on in making the credit decision*  
+FIG: p. 82 (lenders report the number; the public file groups most values into ranges)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| <20% | Ratio in the range <20% | dictionary | 2,453 |
+| 20%-<30% | Ratio in the range 20%-<30% | dictionary | 5,475 |
+| 30%-<36% | Ratio in the range 30%-<36% | dictionary | 6,590 |
+| 36% | Exact ratio of 36% (written "36" in the file) | dictionary | 1,452 |
+| 37% | Exact ratio of 37% (written "37" in the file) | dictionary | 1,585 |
+| 38% | Exact ratio of 38% (written "38" in the file) | dictionary | 1,599 |
+| 39% | Exact ratio of 39% (written "39" in the file) | dictionary | 1,821 |
+| 40% | Exact ratio of 40% (written "40" in the file) | dictionary | 1,946 |
+| 41% | Exact ratio of 41% (written "41" in the file) | dictionary | 2,102 |
+| 42% | Exact ratio of 42% (written "42" in the file) | dictionary | 2,473 |
+| 43% | Exact ratio of 43% (written "43" in the file) | dictionary | 2,234 |
+| 44% | Exact ratio of 44% (written "44" in the file) | dictionary | 2,928 |
+| 45% | Exact ratio of 45% (written "45" in the file) | dictionary | 2,271 |
+| 46% | Exact ratio of 46% (written "46" in the file) | dictionary | 2,220 |
+| 47% | Exact ratio of 47% (written "47" in the file) | dictionary | 2,302 |
+| 48% | Exact ratio of 48% (written "48" in the file) | dictionary | 2,658 |
+| 49% | Exact ratio of 49% (written "49" in the file) | dictionary | 4,629 |
+| 50%-60% | Ratio in the range 50%-60% | dictionary | 7,230 |
+| >60% | Ratio in the range >60% | dictionary | 6,190 |
+| NA | Not applicable: the requirement to report does not apply (FIG p. 82, note a) | dictionary | 32,522 |
+| Exempt | Exempt: lender not reporting under the 2018 HMDA Rule (FIG p. 82, note b) | dictionary | 174 |
+
+### applicant_credit_score_type
+
+*The name and version of the credit scoring model used to generate the credit score, or scores, relied on in making the credit decision*  
+FIG: pp. 75-77
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Equifax Beacon 5.0 | dictionary | 17,614 |
+| 2 | Experian Fair Isaac | dictionary | 17,305 |
+| 3 | FICO Risk Score Classic 04 | dictionary | 12,351 |
+| 4 | FICO Risk Score Classic 98 | dictionary | 102 |
+| 5 | VantageScore 2.0 | dictionary | 1 |
+| 6 | VantageScore 3.0 | dictionary | 20 |
+| 7 | More than one credit scoring model | dictionary | 947 |
+| 8 | Other credit scoring model | dictionary | 2,923 |
+| 9 | Not applicable | dictionary | 34,900 |
+| 1111 | Exempt | dictionary | 174 |
+| 11 | FICO Score 9 (FIG p. 76; edit p. 120) | FIG | 5,145 |
+| 12 | FICO Score 8 (FIG p. 76; edit p. 120) | FIG | 1,033 |
+| 13 | FICO Score 10 (FIG p. 76; edit p. 120) | FIG | 1 |
+| 14 | FICO Score 10T (FIG p. 76; edit p. 120) | FIG | 252 |
+| 15 | VantageScore 4.0 (FIG p. 76; edit p. 120) | FIG | 86 |
+
+### co-applicant_credit_score_type
+
+*The name and version of the credit scoring model used to generate the credit score, or scores, relied on in making the credit decision*  
+FIG: pp. 75-77
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Equifax Beacon 5.0 | dictionary | 5,196 |
+| 2 | Experian Fair Isaac | dictionary | 4,485 |
+| 3 | FICO Risk Score Classic 04 | dictionary | 3,055 |
+| 4 | FICO Risk Score Classic 98 | dictionary | 39 |
+| 5 | VantageScore 2.0 | dictionary | 1 |
+| 6 | VantageScore 3.0 | dictionary | 3 |
+| 7 | More than one credit scoring model | dictionary | 348 |
+| 8 | Other credit scoring model | dictionary | 718 |
+| 9 | Not applicable | dictionary | 42,877 |
+| 10 | No co-applicant | dictionary | 34,177 |
+| 11 | FICO Score 9 | dictionary | 1,265 |
+| 12 | FICO Score 8 | dictionary | 377 |
+| 13 | FICO Score 10 | dictionary | 1 |
+| 14 | FICO Score 10T | dictionary | 114 |
+| 15 | VantageScore 4.0 | dictionary | 24 |
+| 1111 | Exempt | dictionary | 174 |
+
+### applicant_ethnicity-1
+
+*Ethnicity of the applicant or borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 15,169 |
+| 11 | Mexican | dictionary | 1,165 |
+| 12 | Puerto Rican | dictionary | 63 |
+| 13 | Cuban | dictionary | 13 |
+| 14 | Other Hispanic or Latino | dictionary | 566 |
+| 2 | Not Hispanic or Latino | dictionary | 50,108 |
+| 3 | Information not provided by applicant in mail, internet, or telephone application | dictionary | 17,800 |
+| 4 | Not applicable | dictionary | 7,944 |
+| (blank) | Blank (meaning UNDOCUMENTED) | - | 26 |
+
+### applicant_ethnicity-2
+
+*Ethnicity of the applicant or borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 220 |
+| 11 | Mexican | dictionary | 7,843 |
+| 12 | Puerto Rican | dictionary | 285 |
+| 13 | Cuban | dictionary | 113 |
+| 14 | Other Hispanic or Latino | dictionary | 1,215 |
+| 2 | Not Hispanic or Latino | dictionary | 87 |
+| (blank) | Left blank: no further ethnicity given (FIG p. 65, note e) | FIG | 83,091 |
+
+### applicant_ethnicity-3
+
+*Ethnicity of the applicant or borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 1 |
+| 11 | Mexican | dictionary | 19 |
+| 12 | Puerto Rican | dictionary | 34 |
+| 13 | Cuban | dictionary | 12 |
+| 14 | Other Hispanic or Latino | dictionary | 100 |
+| 2 | Not Hispanic or Latino | dictionary | 12 |
+| (blank) | Left blank: no further ethnicity given (FIG p. 65, note e) | FIG | 92,676 |
+
+### applicant_ethnicity-4
+
+*Ethnicity of the applicant or borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 0 |
+| 11 | Mexican | dictionary | 0 |
+| 12 | Puerto Rican | dictionary | 0 |
+| 13 | Cuban | dictionary | 3 |
+| 14 | Other Hispanic or Latino | dictionary | 2 |
+| 2 | Not Hispanic or Latino | dictionary | 0 |
+| (blank) | Left blank: no further ethnicity given (FIG p. 65, note e) | FIG | 92,849 |
+
+### applicant_ethnicity-5
+
+*Ethnicity of the applicant or borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 0 |
+| 11 | Mexican | dictionary | 0 |
+| 12 | Puerto Rican | dictionary | 0 |
+| 13 | Cuban | dictionary | 0 |
+| 14 | Other Hispanic or Latino | dictionary | 0 |
+| 2 | Not Hispanic or Latino | dictionary | 0 |
+| (blank) | Left blank: no further ethnicity given (FIG p. 65, note e) | FIG | 92,854 |
+
+### co-applicant_ethnicity-1
+
+*Ethnicity of the first co-applicant or co-borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 7,459 |
+| 11 | Mexican | dictionary | 562 |
+| 12 | Puerto Rican | dictionary | 28 |
+| 13 | Cuban | dictionary | 10 |
+| 14 | Other Hispanic or Latino | dictionary | 210 |
+| 2 | Not Hispanic or Latino | dictionary | 23,264 |
+| 3 | Information not provided by applicant in mail, internet, or telephone application | dictionary | 8,970 |
+| 4 | Not applicable | dictionary | 6,921 |
+| 5 | No co-applicant | dictionary | 45,423 |
+| (blank) | Blank (meaning UNDOCUMENTED) | - | 7 |
+
+### co-applicant_ethnicity-2
+
+*Ethnicity of the first co-applicant or co-borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 95 |
+| 11 | Mexican | dictionary | 4,078 |
+| 12 | Puerto Rican | dictionary | 110 |
+| 13 | Cuban | dictionary | 47 |
+| 14 | Other Hispanic or Latino | dictionary | 477 |
+| 2 | Not Hispanic or Latino | dictionary | 41 |
+| (blank) | Left blank: no further ethnicity given (FIG p. 65, note e) | FIG | 88,006 |
+
+### co-applicant_ethnicity-3
+
+*Ethnicity of the first co-applicant or co-borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 0 |
+| 11 | Mexican | dictionary | 7 |
+| 12 | Puerto Rican | dictionary | 14 |
+| 13 | Cuban | dictionary | 8 |
+| 14 | Other Hispanic or Latino | dictionary | 37 |
+| 2 | Not Hispanic or Latino | dictionary | 2 |
+| (blank) | Left blank: no further ethnicity given (FIG p. 65, note e) | FIG | 92,786 |
+
+### co-applicant_ethnicity-4
+
+*Ethnicity of the first co-applicant or co-borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 0 |
+| 11 | Mexican | dictionary | 0 |
+| 12 | Puerto Rican | dictionary | 0 |
+| 13 | Cuban | dictionary | 2 |
+| 14 | Other Hispanic or Latino | dictionary | 1 |
+| 2 | Not Hispanic or Latino | dictionary | 0 |
+| (blank) | Left blank: no further ethnicity given (FIG p. 65, note e) | FIG | 92,851 |
+
+### co-applicant_ethnicity-5
+
+*Ethnicity of the first co-applicant or co-borrower*  
+FIG: pp. 64-65
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Hispanic or Latino | dictionary | 0 |
+| 11 | Mexican | dictionary | 0 |
+| 12 | Puerto Rican | dictionary | 0 |
+| 13 | Cuban | dictionary | 0 |
+| 14 | Other Hispanic or Latino | dictionary | 0 |
+| 2 | Not Hispanic or Latino | dictionary | 0 |
+| (blank) | Left blank: no further ethnicity given (FIG p. 65, note e) | FIG | 92,854 |
+
+### applicant_ethnicity_observed
+
+*Whether the ethnicity of the applicant or borrower was collected on the basis of visual observation or surname*  
+FIG: p. 66
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Collected on the basis of visual observation or surname | dictionary | 1,335 |
+| 2 | Not collected on the basis of visual observation or surname | dictionary | 81,773 |
+| 3 | Not applicable | dictionary | 9,746 |
+
+### co-applicant_ethnicity_observed
+
+*Whether the ethnicity of the first co-applicant or co-borrower was collected on the basis of visual observation or surname*  
+FIG: p. 66
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Collected on the basis of visual observation or surname | dictionary | 571 |
+| 2 | Not collected on the basis of visual observation or surname | dictionary | 38,993 |
+| 3 | Not applicable | dictionary | 7,867 |
+| 4 | No co-applicant | dictionary | 45,423 |
+
+### applicant_race-1
+
+*Race of the applicant or borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 989 |
+| 2 | Asian | dictionary | 10,189 |
+| 21 | Asian Indian | dictionary | 588 |
+| 22 | Chinese | dictionary | 219 |
+| 23 | Filipino | dictionary | 815 |
+| 24 | Japanese | dictionary | 52 |
+| 25 | Korean | dictionary | 94 |
+| 26 | Vietnamese | dictionary | 184 |
+| 27 | Other Asian | dictionary | 232 |
+| 3 | Black or African American | dictionary | 3,108 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 396 |
+| 41 | Native Hawaiian | dictionary | 9 |
+| 42 | Guamanian or Chamorro | dictionary | 27 |
+| 43 | Samoan | dictionary | 17 |
+| 44 | Other Pacific Islander | dictionary | 36 |
+| 5 | White | dictionary | 47,174 |
+| 6 | Information not provided by applicant in mail, internet, or telephone application | dictionary | 20,761 |
+| 7 | Not applicable | dictionary | 7,949 |
+| (blank) | Blank (meaning UNDOCUMENTED) | - | 15 |
+
+### applicant_race-2
+
+*Race of the applicant or borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 7 |
+| 2 | Asian | dictionary | 60 |
+| 21 | Asian Indian | dictionary | 1,460 |
+| 22 | Chinese | dictionary | 1,443 |
+| 23 | Filipino | dictionary | 2,823 |
+| 24 | Japanese | dictionary | 220 |
+| 25 | Korean | dictionary | 457 |
+| 26 | Vietnamese | dictionary | 956 |
+| 27 | Other Asian | dictionary | 578 |
+| 3 | Black or African American | dictionary | 90 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 78 |
+| 41 | Native Hawaiian | dictionary | 47 |
+| 42 | Guamanian or Chamorro | dictionary | 78 |
+| 43 | Samoan | dictionary | 38 |
+| 44 | Other Pacific Islander | dictionary | 132 |
+| 5 | White | dictionary | 1,157 |
+| (blank) | Left blank: no further race given (FIG p. 68, note e) | FIG | 83,230 |
+
+### applicant_race-3
+
+*Race of the applicant or borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 0 |
+| 2 | Asian | dictionary | 1 |
+| 21 | Asian Indian | dictionary | 28 |
+| 22 | Chinese | dictionary | 71 |
+| 23 | Filipino | dictionary | 251 |
+| 24 | Japanese | dictionary | 109 |
+| 25 | Korean | dictionary | 49 |
+| 26 | Vietnamese | dictionary | 73 |
+| 27 | Other Asian | dictionary | 80 |
+| 3 | Black or African American | dictionary | 9 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 14 |
+| 41 | Native Hawaiian | dictionary | 21 |
+| 42 | Guamanian or Chamorro | dictionary | 17 |
+| 43 | Samoan | dictionary | 11 |
+| 44 | Other Pacific Islander | dictionary | 24 |
+| 5 | White | dictionary | 101 |
+| (blank) | Left blank: no further race given (FIG p. 68, note e) | FIG | 91,995 |
+
+### applicant_race-4
+
+*Race of the applicant or borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 0 |
+| 2 | Asian | dictionary | 0 |
+| 21 | Asian Indian | dictionary | 2 |
+| 22 | Chinese | dictionary | 6 |
+| 23 | Filipino | dictionary | 16 |
+| 24 | Japanese | dictionary | 11 |
+| 25 | Korean | dictionary | 5 |
+| 26 | Vietnamese | dictionary | 5 |
+| 27 | Other Asian | dictionary | 6 |
+| 3 | Black or African American | dictionary | 1 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 3 |
+| 41 | Native Hawaiian | dictionary | 14 |
+| 42 | Guamanian or Chamorro | dictionary | 13 |
+| 43 | Samoan | dictionary | 2 |
+| 44 | Other Pacific Islander | dictionary | 16 |
+| 5 | White | dictionary | 7 |
+| (blank) | Left blank: no further race given (FIG p. 68, note e) | FIG | 92,747 |
+
+### applicant_race-5
+
+*Race of the applicant or borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 0 |
+| 2 | Asian | dictionary | 0 |
+| 21 | Asian Indian | dictionary | 0 |
+| 22 | Chinese | dictionary | 1 |
+| 23 | Filipino | dictionary | 2 |
+| 24 | Japanese | dictionary | 4 |
+| 25 | Korean | dictionary | 3 |
+| 26 | Vietnamese | dictionary | 0 |
+| 27 | Other Asian | dictionary | 1 |
+| 3 | Black or African American | dictionary | 0 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 1 |
+| 41 | Native Hawaiian | dictionary | 7 |
+| 42 | Guamanian or Chamorro | dictionary | 1 |
+| 43 | Samoan | dictionary | 1 |
+| 44 | Other Pacific Islander | dictionary | 2 |
+| 5 | White | dictionary | 1 |
+| (blank) | Left blank: no further race given (FIG p. 68, note e) | FIG | 92,830 |
+
+### co-applicant_race-1
+
+*Race of the first co-applicant or co-borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 363 |
+| 2 | Asian | dictionary | 5,008 |
+| 21 | Asian Indian | dictionary | 277 |
+| 22 | Chinese | dictionary | 107 |
+| 23 | Filipino | dictionary | 486 |
+| 24 | Japanese | dictionary | 29 |
+| 25 | Korean | dictionary | 40 |
+| 26 | Vietnamese | dictionary | 111 |
+| 27 | Other Asian | dictionary | 111 |
+| 3 | Black or African American | dictionary | 1,040 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 192 |
+| 41 | Native Hawaiian | dictionary | 4 |
+| 42 | Guamanian or Chamorro | dictionary | 7 |
+| 43 | Samoan | dictionary | 5 |
+| 44 | Other Pacific Islander | dictionary | 26 |
+| 5 | White | dictionary | 22,109 |
+| 6 | Information not provided by applicant in mail, internet, or telephone application | dictionary | 10,711 |
+| 7 | Not applicable | dictionary | 6,863 |
+| 8 | No co-applicant | dictionary | 45,358 |
+| (blank) | Blank (meaning UNDOCUMENTED) | - | 7 |
+
+### co-applicant_race-2
+
+*Race of the first co-applicant or co-borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 1 |
+| 2 | Asian | dictionary | 73 |
+| 21 | Asian Indian | dictionary | 667 |
+| 22 | Chinese | dictionary | 615 |
+| 23 | Filipino | dictionary | 1,595 |
+| 24 | Japanese | dictionary | 134 |
+| 25 | Korean | dictionary | 202 |
+| 26 | Vietnamese | dictionary | 403 |
+| 27 | Other Asian | dictionary | 225 |
+| 3 | Black or African American | dictionary | 36 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 31 |
+| 41 | Native Hawaiian | dictionary | 25 |
+| 42 | Guamanian or Chamorro | dictionary | 41 |
+| 43 | Samoan | dictionary | 27 |
+| 44 | Other Pacific Islander | dictionary | 57 |
+| 5 | White | dictionary | 494 |
+| (blank) | Left blank: no further race given (FIG p. 68, note e) | FIG | 88,228 |
+
+### co-applicant_race-3
+
+*Race of the first co-applicant or co-borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 0 |
+| 2 | Asian | dictionary | 10 |
+| 21 | Asian Indian | dictionary | 11 |
+| 22 | Chinese | dictionary | 37 |
+| 23 | Filipino | dictionary | 118 |
+| 24 | Japanese | dictionary | 64 |
+| 25 | Korean | dictionary | 22 |
+| 26 | Vietnamese | dictionary | 35 |
+| 27 | Other Asian | dictionary | 21 |
+| 3 | Black or African American | dictionary | 1 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 1 |
+| 41 | Native Hawaiian | dictionary | 6 |
+| 42 | Guamanian or Chamorro | dictionary | 6 |
+| 43 | Samoan | dictionary | 6 |
+| 44 | Other Pacific Islander | dictionary | 13 |
+| 5 | White | dictionary | 29 |
+| (blank) | Left blank: no further race given (FIG p. 68, note e) | FIG | 92,474 |
+
+### co-applicant_race-4
+
+*Race of the first co-applicant or co-borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 0 |
+| 2 | Asian | dictionary | 1 |
+| 21 | Asian Indian | dictionary | 0 |
+| 22 | Chinese | dictionary | 1 |
+| 23 | Filipino | dictionary | 4 |
+| 24 | Japanese | dictionary | 4 |
+| 25 | Korean | dictionary | 4 |
+| 26 | Vietnamese | dictionary | 4 |
+| 27 | Other Asian | dictionary | 2 |
+| 3 | Black or African American | dictionary | 0 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 0 |
+| 41 | Native Hawaiian | dictionary | 2 |
+| 42 | Guamanian or Chamorro | dictionary | 1 |
+| 43 | Samoan | dictionary | 1 |
+| 44 | Other Pacific Islander | dictionary | 1 |
+| 5 | White | dictionary | 3 |
+| (blank) | Left blank: no further race given (FIG p. 68, note e) | FIG | 92,826 |
+
+### co-applicant_race-5
+
+*Race of the first co-applicant or co-borrower*  
+FIG: pp. 66-68
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | American Indian or Alaska Native | dictionary | 0 |
+| 2 | Asian | dictionary | 0 |
+| 21 | Asian Indian | dictionary | 0 |
+| 22 | Chinese | dictionary | 0 |
+| 23 | Filipino | dictionary | 0 |
+| 24 | Japanese | dictionary | 0 |
+| 25 | Korean | dictionary | 1 |
+| 26 | Vietnamese | dictionary | 1 |
+| 27 | Other Asian | dictionary | 0 |
+| 3 | Black or African American | dictionary | 0 |
+| 4 | Native Hawaiian or Other Pacific Islander | dictionary | 0 |
+| 41 | Native Hawaiian | dictionary | 2 |
+| 42 | Guamanian or Chamorro | dictionary | 0 |
+| 43 | Samoan | dictionary | 0 |
+| 44 | Other Pacific Islander | dictionary | 1 |
+| 5 | White | dictionary | 0 |
+| (blank) | Left blank: no further race given (FIG p. 68, note e) | FIG | 92,849 |
+
+### applicant_race_observed
+
+*Whether the race of the applicant or borrower was collected on the basis of visual observation or surname*  
+FIG: p. 69
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Collected on the basis of visual observation or surname | dictionary | 1,335 |
+| 2 | Not collected on the basis of visual observation or surname | dictionary | 81,751 |
+| 3 | Not applicable | dictionary | 9,768 |
+
+### co-applicant_race_observed
+
+*Whether the race of the first co-applicant or co-borrower was collected on the basis of visual observation or surname*  
+FIG: p. 69
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Collected on the basis of visual observation or surname | dictionary | 579 |
+| 2 | Not collected on the basis of visual observation or surname | dictionary | 39,039 |
+| 3 | Not applicable | dictionary | 7,878 |
+| 4 | No co-applicant | dictionary | 45,358 |
+
+### applicant_sex
+
+*Sex of the applicant or borrower*  
+FIG: pp. 70-71
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Male | dictionary | 52,000 |
+| 2 | Female | dictionary | 25,225 |
+| 3 | Information not provided by applicant in mail, internet, or telephone application | dictionary | 7,587 |
+| 4 | Not applicable | dictionary | 7,963 |
+| 6 | Applicant selected both male and female | dictionary | 79 |
+
+### co-applicant_sex
+
+*Sex of the first co-applicant or co-borrower*  
+FIG: pp. 70-71
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Male | dictionary | 11,464 |
+| 2 | Female | dictionary | 25,131 |
+| 3 | Information not provided by applicant in mail, internet, or telephone application | dictionary | 3,822 |
+| 4 | Not applicable | dictionary | 6,969 |
+| 5 | No co-applicant | dictionary | 45,416 |
+| 6 | Co-applicant selected both male and female | dictionary | 52 |
+
+### applicant_sex_observed
+
+*Whether the sex of the applicant or borrower was collected on the basis of visual observation or surname*  
+FIG: p. 70
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Collected on the basis of visual observation or surname | dictionary | 1,383 |
+| 2 | Not collected on the basis of visual observation or surname | dictionary | 81,622 |
+| 3 | Not applicable | dictionary | 9,849 |
+
+### co-applicant_sex_observed
+
+*Whether the sex of the first co-applicant or co-borrower was collected on the basis of visual observation or surname*  
+FIG: p. 70
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Collected on the basis of visual observation or surname | dictionary | 578 |
+| 2 | Not collected on the basis of visual observation or surname | dictionary | 38,945 |
+| 3 | Not applicable | dictionary | 7,915 |
+| 4 | No co-applicant | dictionary | 45,416 |
+
+### applicant_age
+
+*The age of the applicant*  
+FIG: p. 71 (lenders report age in years; the public file groups it into bands)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| <25 | Age band, in years: <25 | dictionary | 1,035 |
+| 25-34 | Age band, in years: 25-34 | dictionary | 14,405 |
+| 35-44 | Age band, in years: 35-44 | dictionary | 22,270 |
+| 45-54 | Age band, in years: 45-54 | dictionary | 18,981 |
+| 55-64 | Age band, in years: 55-64 | dictionary | 14,668 |
+| 65-74 | Age band, in years: 65-74 | dictionary | 8,793 |
+| >74 | Age band, in years: >74 | dictionary | 4,504 |
+| 8888 | Not applicable (FIG p. 71) | dictionary | 8,198 |
+
+### co-applicant_age
+
+*The age, in years, of the first co-applicant or co-borrower*  
+FIG: p. 71 (lenders report age in years; the public file groups it into bands)
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| < 25 | Age band, in years: < 25 (written "<25" in the file) | dictionary | 743 |
+| 25-34 | Age band, in years: 25-34 | dictionary | 8,565 |
+| 35-44 | Age band, in years: 35-44 | dictionary | 11,092 |
+| 45-54 | Age band, in years: 45-54 | dictionary | 7,887 |
+| 55-64 | Age band, in years: 55-64 | dictionary | 6,303 |
+| 65-74 | Age band, in years: 65-74 | dictionary | 4,065 |
+| > 74 | Age band, in years: > 74 (written ">74" in the file) | dictionary | 1,659 |
+| 8888 | Not applicable (FIG p. 71) | dictionary | 7,018 |
+| 9999 | No co-applicant (FIG p. 71) | dictionary | 45,522 |
+
+### applicant_age_above_62
+
+*Whether the applicant or borrower age is 62 or above*  
+FIG: public file only
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| Yes | Yes | dictionary | 17,085 |
+| No | No | dictionary | 67,571 |
+| NA | NA: listed without a meaning (UNDOCUMENTED). In this file it occurs on exactly the rows where the matching age is 8888 or 9999 | dictionary | 8,198 |
+
+### co-applicant_age_above_62
+
+*Whether the co-applicant or co-borrower age is 62 or above*  
+FIG: public file only
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| Yes | Yes | dictionary | 7,409 |
+| No | No | dictionary | 32,905 |
+| NA | NA: listed without a meaning (UNDOCUMENTED). In this file it occurs on exactly the rows where the matching age is 8888 or 9999 | dictionary | 52,540 |
+
+### submission_of_application
+
+*Whether the applicant or borrower submitted the application directly to the financial institution*  
+FIG: pp. 87-88
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Submitted directly to your institution | dictionary | 56,841 |
+| 2 | Not submitted directly to your institution | dictionary | 28,700 |
+| 3 | Not applicable | dictionary | 7,130 |
+| 1111 | Exempt | dictionary | 183 |
+
+### initially_payable_to_institution
+
+*Whether the obligation arising from the covered loan was, or, in the case of an application, would have been, initially payable to the financial institution*  
+FIG: p. 88
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Initially payable to your institution | dictionary | 75,614 |
+| 2 | Not initially payable to your institution | dictionary | 7,026 |
+| 3 | Not applicable | dictionary | 10,031 |
+| 1111 | Exempt | dictionary | 183 |
+
+### aus-1
+
+*The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application*  
+FIG: pp. 89-90
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Desktop Underwriter (DU) | dictionary | 24,669 |
+| 2 | Loan Prospector (LP) or Loan Product Advisor | dictionary | 7,951 |
+| 3 | Technology Open to Approved Lenders (TOTAL) Scorecard | dictionary | 1,930 |
+| 4 | Guaranteed Underwriting System (GUS) | dictionary | 12 |
+| 5 | Other | dictionary | 4,767 |
+| 6 | Not applicable | dictionary | 48,907 |
+| 7 | Internal Proprietary System | dictionary | 4,433 |
+| 1111 | Exempt | dictionary | 185 |
+
+### aus-2
+
+*The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application*  
+FIG: pp. 89-90
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Desktop Underwriter (DU) | dictionary | 2,639 |
+| 2 | Loan Prospector (LP) or Loan Product Advisor | dictionary | 4,409 |
+| 3 | Technology Open to Approved Lenders (TOTAL) Scorecard | dictionary | 94 |
+| 4 | Guaranteed Underwriting System (GUS) | dictionary | 0 |
+| 5 | Other | dictionary | 42 |
+| 7 | Internal Proprietary System | dictionary | 279 |
+| (blank) | Left blank: no further underwriting system used (FIG p. 89, note a) | FIG | 85,391 |
+
+### aus-3
+
+*The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application*  
+FIG: pp. 89-90
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Desktop Underwriter (DU) | dictionary | 647 |
+| 2 | Loan Prospector (LP) or Loan Product Advisor | dictionary | 335 |
+| 3 | Technology Open to Approved Lenders (TOTAL) Scorecard | dictionary | 55 |
+| 4 | Guaranteed Underwriting System (GUS) | dictionary | 0 |
+| 7 | Internal Proprietary System | dictionary | 236 |
+| 5 | Other (FIG p. 89; edit p. 135) | FIG | 766 |
+| (blank) | Left blank: no further underwriting system used (FIG p. 89, note a) | FIG | 90,815 |
+
+### aus-4
+
+*The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application*  
+FIG: pp. 89-90
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Desktop Underwriter (DU) | dictionary | 420 |
+| 2 | Loan Prospector (LP) or Loan Product Advisor | dictionary | 430 |
+| 3 | Technology Open to Approved Lenders (TOTAL) Scorecard | dictionary | 33 |
+| 4 | Guaranteed Underwriting System (GUS) | dictionary | 0 |
+| 7 | Internal Proprietary System | dictionary | 0 |
+| 5 | Other (FIG p. 89; edit p. 135) | FIG | 0 |
+| (blank) | Left blank: no further underwriting system used (FIG p. 89, note a) | FIG | 91,971 |
+
+### aus-5
+
+*The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application*  
+FIG: pp. 89-90
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Desktop Underwriter (DU) | dictionary | 507 |
+| 2 | Loan Prospector (LP) or Loan Product Advisor | dictionary | 201 |
+| 3 | Technology Open to Approved Lenders (TOTAL) Scorecard | dictionary | 33 |
+| 4 | Guaranteed Underwriting System (GUS) | dictionary | 0 |
+| 7 | Internal Proprietary System | dictionary | 0 |
+| 5 | Other (FIG p. 89; edit p. 135) | FIG | 0 |
+| (blank) | Left blank: no further underwriting system used (FIG p. 89, note a) | FIG | 92,113 |
+
+### denial_reason-1
+
+*The principal reason, or reasons, for denial*  
+FIG: pp. 77-78
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Debt-to-income ratio | dictionary | 6,591 |
+| 2 | Employment history | dictionary | 100 |
+| 3 | Credit history | dictionary | 2,237 |
+| 4 | Collateral | dictionary | 2,057 |
+| 5 | Insufficient cash (downpayment, closing costs) | dictionary | 473 |
+| 6 | Unverifiable information | dictionary | 560 |
+| 7 | Credit application incomplete | dictionary | 2,739 |
+| 8 | Mortgage insurance denied | dictionary | 4 |
+| 9 | Other | dictionary | 1,817 |
+| 10 | Not applicable | dictionary | 76,139 |
+| 1111 | Exempt (FIG p. 78) | FIG | 137 |
+
+### denial_reason-2
+
+*The principal reason, or reasons, for denial*  
+FIG: pp. 77-78
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Debt-to-income ratio | dictionary | 562 |
+| 2 | Employment history | dictionary | 105 |
+| 3 | Credit history | dictionary | 574 |
+| 4 | Collateral | dictionary | 466 |
+| 5 | Insufficient cash (downpayment, closing costs) | dictionary | 252 |
+| 6 | Unverifiable information | dictionary | 291 |
+| 7 | Credit application incomplete | dictionary | 168 |
+| 8 | Mortgage insurance denied | dictionary | 2 |
+| 9 | Other | dictionary | 652 |
+| (blank) | Left blank: fewer reasons, or not applicable / exempt in reason 1 (FIG p. 78, notes b-d) | FIG | 89,782 |
+
+### denial_reason-3
+
+*The principal reason, or reasons, for denial*  
+FIG: pp. 77-78
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Debt-to-income ratio | dictionary | 31 |
+| 2 | Employment history | dictionary | 13 |
+| 3 | Credit history | dictionary | 29 |
+| 4 | Collateral | dictionary | 79 |
+| 5 | Insufficient cash (downpayment, closing costs) | dictionary | 73 |
+| 6 | Unverifiable information | dictionary | 68 |
+| 7 | Credit application incomplete | dictionary | 36 |
+| 8 | Mortgage insurance denied | dictionary | 3 |
+| 9 | Other | dictionary | 166 |
+| (blank) | Left blank: fewer reasons, or not applicable / exempt in reason 1 (FIG p. 78, notes b-d) | FIG | 92,356 |
+
+### denial_reason-4
+
+*The principal reason, or reasons, for denial*  
+FIG: pp. 77-78
+
+| Code | Meaning | Source | Rows |
+| --- | --- | --- | --- |
+| 1 | Debt-to-income ratio | dictionary | 2 |
+| 2 | Employment history | dictionary | 1 |
+| 3 | Credit history | dictionary | 4 |
+| 4 | Collateral | dictionary | 2 |
+| 5 | Insufficient cash (downpayment, closing costs) | dictionary | 5 |
+| 6 | Unverifiable information | dictionary | 5 |
+| 7 | Credit application incomplete | dictionary | 3 |
+| 8 | Mortgage insurance denied | dictionary | 0 |
+| 9 | Other | dictionary | 55 |
+| (blank) | Left blank: fewer reasons, or not applicable / exempt in reason 1 (FIG p. 78, notes b-d) | FIG | 92,777 |
+
+### Check
+
+71 coded columns listed. In every one, the row counts add up to 92,854. 6 columns have values whose meaning is UNDOCUMENTED: applicant_ethnicity-1 (26 rows), co-applicant_ethnicity-1 (7 rows), applicant_race-1 (15 rows), co-applicant_race-1 (7 rows), applicant_age_above_62 (8,198 rows), co-applicant_age_above_62 (52,540 rows).
+<!-- CODE LISTS END -->
+
 ## Code meanings in the raw data (checked 2026-12-05)
 
 These are the special codes and unlisted values found in the Prompt 5.1 audit (problems 9, 10, 13, 14 and 18 in `documentation/data_audit.md`), looked up column by column. The variable rows above will be filled in at Prompt 5.4, from the processed file.
