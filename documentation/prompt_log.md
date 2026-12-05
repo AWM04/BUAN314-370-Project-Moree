@@ -33,6 +33,7 @@
 | 2026-12-05 | so anyone who goes to my github will be able to load this updated 109 column version? | Explained that anyone with R can download hmda_clean.rds from main and load it; it cannot be read in the browser | none |
 | 2026-12-05 | do i have a small preview csv? | Said no and offered to add one | none |
 | 2026-12-05 | yes lets add that | Added a step to the cleaning script that saves the first 300 rows (all 109 columns) as data/processed/hmda_clean_preview.csv, 413 KB, small enough for GitHub to show as a table (500 rows came to 682 KB, over GitHub's display limit); merged into main | scripts/05_clean_data.R, data/processed/hmda_clean_preview.csv (new), documentation/prompt_log.md |
+| 2026-12-05 | okay lets move to the next | Prompt 5.4: wrote and ran a script that builds the codebook's variable table from the processed file (109 rows = 109 columns): label from the dictionary with its source, type, units, allowed values, observed range, share missing, raw column, transformation and notes. 1 label left UNDOCUMENTED for me (loan_to_value_ratio); no values outside their stated range | scripts/06_build_codebook.R (new), documentation/codebook.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
