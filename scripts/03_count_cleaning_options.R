@@ -106,5 +106,9 @@ miss_any <- function(cols) Reduce(`|`, lapply(cols, function(cn) h[[cn]] %in% c(
 say("Rows with a blank/NA/Exempt in ANY of the 99 columns", sum(miss_any(names(h))))
 key <- c("interest_rate", "loan_amount", "loan_to_value_ratio", "debt_to_income_ratio", "income",
          "property_value", "loan_term")
-say("Decided rows missing any of: rate, amount, LTV, DTI, income, value, term",
+say("Decided rows missing any of: rate, amount, LTV, DTI, income, value, term (rate is blank on every denial)",
     sum(decided & miss_any(key)))
+key2 <- setdiff(key, "interest_rate")
+say("Decided rows missing any of: amount, LTV, DTI, income, value, term", sum(decided & miss_any(key2)))
+say("  of which denied", sum(decided & miss_any(key2) & h$action_taken == "3"))
+say("  of which approved", sum(decided & miss_any(key2) & h$action_taken != "3"))
