@@ -28,6 +28,7 @@
 | 2026-12-05 | okay lets do A | Recorded step 18 as A, with its reason, in the cleaning plan and its decision log | documentation/cleaning_plan.md, documentation/prompt_log.md |
 | 2026-12-05 | lets go with your recomendation for 19, do you think the 15 to 65 is our best options? | Recorded step 19 (approved, originated, has_coapplicant by rule C) with reasons; explained the choice of values for the open-ended DTI groups | documentation/cleaning_plan.md, documentation/prompt_log.md |
 | 2026-12-05 | okay lets say no to age | Recorded step 19c (no numeric age; keep bands) with its reason | documentation/cleaning_plan.md, documentation/prompt_log.md |
+| 2026-12-05 | yes that is good | Recorded 15 and 65 for the open-ended debt-to-income groups with the reason; every cleaning step now has a decision | documentation/cleaning_plan.md, documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
