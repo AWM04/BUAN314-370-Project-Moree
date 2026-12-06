@@ -33,7 +33,7 @@ One row per column of `data/processed/hmda_clean.rds` (92,854 rows, 109 columns)
 | open_end_line_of_credit | Whether the covered loan or application is for an open-end line of credit (dictionary) | category | none | Open-end line of credit; Not an open-end line of credit; Exempt | 3 of 3 values occur | 0.0% (0) | open-end_line_of_credit | Codes replaced by the publisher's labels (step 17); 1111 labelled Exempt (step 6); renamed from open-end_line_of_credit (step 3) |  |
 | business_or_commercial_purpose | Whether the covered loan or application is primarily for a business or commercial purpose (dictionary) | category | none | Primarily for a business or commercial purpose; Not primarily for a business or commercial purpose; Exempt | 3 of 3 values occur | 0.0% (0) | business_or_commercial_purpose | Codes replaced by the publisher's labels (step 17); 1111 labelled Exempt (step 6) |  |
 | loan_amount | The amount of the covered loan, or the amount applied for (dictionary) | number | US dollars | above 0 | 5,000 to 2,650,000,000 | 0.0% (0) | loan_amount | Stored as a number; text NA set to missing (step 4) |  |
-| loan_to_value_ratio | UNDOCUMENTED (for Austin to write). The dictionary has no field with this name; its nearest entry is combined_loan_to_value_ratio | number | percent | above 0; values above 150 removed in step 8 | 0.009 to 150 | 32.3% (29,979) | loan_to_value_ratio | Stored as a number; text NA set to missing (step 4); Exempt set to missing (step 5); values above 150 set to missing (step 8) |  |
+| loan_to_value_ratio | Combined loan-to-value ratio: total debt secured by the property as a percent of the property's value (assumed to be the dictionary's combined_loan_to_value_ratio; the publisher does not state this) (label chosen by Austin, 2026-12-06) | number | percent | above 0; values above 150 removed in step 8 | 0.009 to 150 | 32.3% (29,979) | loan_to_value_ratio | Stored as a number; text NA set to missing (step 4); Exempt set to missing (step 5); values above 150 set to missing (step 8) |  |
 | interest_rate | The interest rate for the covered loan or application (dictionary) | number | percent | above 0; zeros removed in step 12 | 1 to 17.125 | 38.2% (35,477) | interest_rate | Stored as a number; text NA set to missing (step 4); Exempt set to missing (step 5); 0 set to missing (step 12) |  |
 | rate_spread | The difference between the covered loan's annual percentage rate (APR) and the average prime offer rate (APOR) for a comparable transaction as of the date the interest rate is set (dictionary) | number | percentage points | any number (can be negative) | -8.22 to 9.616 | 52.0% (48,309) | rate_spread | Stored as a number; text NA set to missing (step 4); Exempt set to missing (step 5) | not a predictor: recorded at or after the decision |
 | hoepa_status | Whether the covered loan is a high-cost mortgage (dictionary) | category | none | High-cost mortgage; Not a high-cost mortgage; Not applicable | 3 of 3 values occur | 0.0% (0) | hoepa_status | Codes replaced by the publisher's labels (step 17) | not a predictor: recorded at or after the decision |
@@ -124,7 +124,7 @@ One row per column of `data/processed/hmda_clean.rds` (92,854 rows, 109 columns)
 ### Checks
 
 - Rows in this table: 109. Columns in the processed file: 109. They match.
-- Labels still UNDOCUMENTED: 1 (loan_to_value_ratio).
+- No label reads UNDOCUMENTED.
 - No variable has observed values outside its stated range.
 <!-- VARIABLES END -->
 

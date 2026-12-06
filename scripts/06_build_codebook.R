@@ -134,7 +134,8 @@ for (cn in names(d)) {
   } else {
     desc <- dict_desc(cn)
     if (cn == "loan_to_value_ratio") {
-      label <- "UNDOCUMENTED (for Austin to write). The dictionary has no field with this name; its nearest entry is combined_loan_to_value_ratio"
+      # Label written by Austin's choice on 2026-12-06 ("use yours"); the publisher does not define this name.
+      label <- "Combined loan-to-value ratio: total debt secured by the property as a percent of the property's value (assumed to be the dictionary's combined_loan_to_value_ratio; the publisher does not state this) (label chosen by Austin, 2026-12-06)"
     } else if (is.na(desc)) {
       label <- "UNDOCUMENTED (for Austin to write)"
     } else label <- paste0(desc, " (dictionary)")
@@ -205,8 +206,8 @@ md <- c("<!-- VARIABLES START -->",
   "",
   paste0("- Rows in this table: ", nrow(tab), ". Columns in the processed file: ", ncol(d), ". ",
          if (nrow(tab) == ncol(d)) "They match." else "**They do not match.**"),
-  paste0("- Labels still UNDOCUMENTED: ", sum(grepl("^UNDOCUMENTED", tab$Label)), " (",
-         paste(tab$Name[grepl("^UNDOCUMENTED", tab$Label)], collapse = ", "), ")."),
+  if (any(grepl("^UNDOCUMENTED", tab$Label))) paste0("- Labels still UNDOCUMENTED: ", sum(grepl("^UNDOCUMENTED", tab$Label)), " (",
+         paste(tab$Name[grepl("^UNDOCUMENTED", tab$Label)], collapse = ", "), ").") else "- No label reads UNDOCUMENTED.",
   if (nrow(out_tab)) c("- Variables with observed values outside their stated range:", "",
     "| Variable | Stated range | Observed | Rows outside |", "| --- | --- | --- | --- |",
     paste0("| ", out_tab$variable, " | ", out_tab$stated, " | ", out_tab$observed, " | ", fmt(out_tab$rows_outside), " |"))
