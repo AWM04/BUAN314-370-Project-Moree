@@ -49,9 +49,13 @@ check(3, "No exact duplicates among rows not flagged as duplicates",
 
 # 4. Row count
 check(4, "Row count equals 92,854", nrow(d) == 92854, paste0(fmt(nrow(d)), " rows"))
+cb <- readLines("documentation/codebook.md")
+cb_rows <- length(grep("^\\| [a-z_0-9]+ \\| ", cb[seq(grep("VARIABLES START", cb), grep("VARIABLES END", cb))]))
 check(5, "Column count equals 109 (and the codebook table has one row per column)",
-      ncol(d) == 109 && length(grep("^\\| [a-z_0-9]+ \\| ", {cb <- readLines("documentation/codebook.md"); cb[seq(grep("VARIABLES START", cb), grep("VARIABLES END", cb))]})) - 1 == ncol(d),
-      paste0(ncol(d), " columns"))
+      ncol(d) == 109 && cb_rows == ncol(d),
+      paste0(ncol(d), " columns; ", cb_rows, " codebook rows"))
+# Note: the first run (Prompt 5.5) subtracted 1 for a header row that the pattern above never matches
+# (the header starts with a capital N), so it counted 108 and failed. Austin approved removing the "- 1".
 
 # 6. Every numeric variable lies inside its codebook range
 bad_num <- ranges[, {
@@ -111,7 +115,10 @@ md <- c("# Validation results (Prompt 5.5)", "",
   paste0("Made by `scripts/07_validate_data.R` on ", format(Sys.Date()), ". The script only checks the processed data in `data/processed/hmda_clean.rds`; it changes nothing. ",
          nrow(res), " tests: ", sum(res$Result == "PASS"), " pass, ", n_fail, " fail."), "",
   "| # | Test | Result | Detail |", "| --- | --- | --- | --- |",
-  paste0("| ", res$`#`, " | ", gsub("\\|", "\\\\|", res$Test), " | ", res$Result, " | ", gsub("\\|", "\\\\|", res$Detail), " |"))
+  paste0("| ", res$`#`, " | ", gsub("\\|", "\\\\|", res$Test), " | ", res$Result, " | ", gsub("\\|", "\\\\|", res$Detail), " |")),
+  "", "## History", "",
+  "- First run: 14 pass, 1 fail. Test 5 failed because the test itself subtracted 1 for a header row that its pattern never matched, so it counted 108 codebook rows instead of 109. The data and the codebook were not at fault.",
+  "- Austin approved correcting the test (removing the \"- 1\"). Nothing else in any test was changed. Second run: results above.")
 writeLines(md, "documentation/validation_results.md")
 cat("\n", nrow(res), "tests:", sum(res$Result == "PASS"), "pass,", n_fail, "fail. Saved to documentation/validation_results.md\n")
 if (n_fail > 0) stop("Validation failed: ", paste(res[Result == "FAIL", paste0("#", `#`, " ", Test)], collapse = "; "), call. = FALSE)

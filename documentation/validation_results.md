@@ -1,6 +1,6 @@
 # Validation results (Prompt 5.5)
 
-Made by `scripts/07_validate_data.R` on 2026-12-06. The script only checks the processed data in `data/processed/hmda_clean.rds`; it changes nothing. 15 tests: 14 pass, 1 fail.
+Made by `scripts/07_validate_data.R` on 2026-12-06. The script only checks the processed data in `data/processed/hmda_clean.rds`; it changes nothing. 15 tests: 15 pass, 0 fail.
 
 | # | Test | Result | Detail |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@ Made by `scripts/07_validate_data.R` on 2026-12-06. The script only checks the p
 | 2 | Identifier unique: no identifier exists. Instead: every exact duplicate is flagged in duplicate_row, and nothing else is | PASS | 101 duplicates in raw, 101 flagged |
 | 3 | No exact duplicates among rows not flagged as duplicates | PASS | 0 found |
 | 4 | Row count equals 92,854 | PASS | 92,854 rows |
-| 5 | Column count equals 109 (and the codebook table has one row per column) | FAIL | 109 columns |
+| 5 | Column count equals 109 (and the codebook table has one row per column) | PASS | 109 columns; 109 codebook rows |
 | 6 | Every numeric variable (32) lies inside its codebook range | PASS | 0 values outside |
 | 7 | Every numeric variable has a range in the codebook | PASS | all covered |
 | 8 | Every categorical variable (70) takes only its codebook values | PASS | no other values |
