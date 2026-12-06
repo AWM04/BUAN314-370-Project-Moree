@@ -115,7 +115,7 @@ md <- c("# Validation results (Prompt 5.5)", "",
   paste0("Made by `scripts/07_validate_data.R` on ", format(Sys.Date()), ". The script only checks the processed data in `data/processed/hmda_clean.rds`; it changes nothing. ",
          nrow(res), " tests: ", sum(res$Result == "PASS"), " pass, ", n_fail, " fail."), "",
   "| # | Test | Result | Detail |", "| --- | --- | --- | --- |",
-  paste0("| ", res$`#`, " | ", gsub("\\|", "\\\\|", res$Test), " | ", res$Result, " | ", gsub("\\|", "\\\\|", res$Detail), " |")),
+  paste0("| ", res$`#`, " | ", gsub("\\|", "\\\\|", res$Test), " | ", res$Result, " | ", gsub("\\|", "\\\\|", res$Detail), " |"),
   "", "## History", "",
   "- First run: 14 pass, 1 fail. Test 5 failed because the test itself subtracted 1 for a header row that its pattern never matched, so it counted 108 codebook rows instead of 109. The data and the codebook were not at fault.",
   "- Austin approved correcting the test (removing the \"- 1\"). Nothing else in any test was changed. Second run: results above.")

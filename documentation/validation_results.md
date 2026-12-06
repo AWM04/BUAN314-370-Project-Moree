@@ -19,3 +19,8 @@ Made by `scripts/07_validate_data.R` on 2026-12-06. The script only checks the p
 | 13 | originated = 1 exactly for action 1 | PASS | 46,847 originated |
 | 14 | complete_case matches its definition | PASS | 56,042 rows flagged |
 | 15 | Interest rate is present only where a rate can exist (no rate on denied applications) | PASS | 0 denied rows with a rate |
+
+## History
+
+- First run: 14 pass, 1 fail. Test 5 failed because the test itself subtracted 1 for a header row that its pattern never matched, so it counted 108 codebook rows instead of 109. The data and the codebook were not at fault.
+- Austin approved correcting the test (removing the "- 1"). Nothing else in any test was changed. Second run: results above.
