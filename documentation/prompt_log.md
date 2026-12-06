@@ -38,6 +38,7 @@
 | 2026-12-05 | okay lets go ahead and merge | Merged the codebook work into main and pushed | documentation/prompt_log.md |
 | 2026-12-06 | there is nothing in the codebook that reads undocumented correct? | Checked: one label (loan_to_value_ratio) was still UNDOCUMENTED; a few notes mention values no source explains | none |
 | 2026-12-06 | use yours | Set the loan_to_value_ratio label to the suggested wording (assumed to be the combined loan-to-value ratio) and rebuilt the codebook; no label reads UNDOCUMENTED now | scripts/06_build_codebook.R, documentation/codebook.md, documentation/prompt_log.md |
+| 2026-12-06 | merge | Merged the label change into main and pushed | documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
