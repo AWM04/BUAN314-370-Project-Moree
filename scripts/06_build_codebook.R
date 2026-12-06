@@ -186,6 +186,17 @@ for (cn in names(d)) {
     From = from, Transformation = trans, Notes = if (length(notes)) paste(notes, collapse = "; ") else "")
 }
 tab <- rbindlist(rows)
+# Machine-readable ranges, used by scripts/07_validate_data.R
+rng <- rbindlist(lapply(names(d), function(cn) {
+  x <- d[[cn]]
+  if (cn %in% names(num_range)) {
+    r <- num_range[[cn]]
+    data.table(variable = cn, min = as.numeric(r[1]), max = as.numeric(r[2]), strictly_positive = grepl("^above 0", r[3]), stated = r[3])
+  } else if (is.numeric(x) && all(x[!is.na(x)] %in% c(0, 1))) {
+    data.table(variable = cn, min = 0, max = 1, strictly_positive = FALSE, stated = "0 or 1")
+  } else NULL
+}))
+fwrite(rng, "documentation/codebook_ranges.csv")
 out_tab <- rbindlist(outside)
 
 # --- Write into the codebook ---------------------------------------------------

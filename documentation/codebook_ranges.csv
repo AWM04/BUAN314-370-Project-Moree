@@ -1,0 +1,33 @@
+variable,min,max,strictly_positive,stated
+loan_amount,0,Inf,TRUE,above 0
+loan_to_value_ratio,0,150,TRUE,above 0; values above 150 removed in step 8
+interest_rate,0,Inf,TRUE,above 0; zeros removed in step 12
+rate_spread,-Inf,Inf,FALSE,any number (can be negative)
+total_loan_costs,0,Inf,FALSE,0 or more
+total_points_and_fees,0,Inf,FALSE,0 or more
+origination_charges,0,Inf,FALSE,0 or more
+discount_points,0,Inf,FALSE,"0 or more (FIG p. 127: a number greater than 0, blank, Exempt or NA; blank set to 0 in step 7)"
+lender_credits,0,Inf,FALSE,0 or more (FIG p. 128; blank set to 0 in step 7)
+loan_term,0,Inf,TRUE,above 0
+prepayment_penalty_term,0,Inf,TRUE,above 0
+intro_rate_period,0,Inf,TRUE,above 0
+property_value,0,Inf,TRUE,above 0
+multifamily_affordable_units,0,100,FALSE,0 to 100 (a percent of total units)
+income,0,Inf,TRUE,above 0; zero and negative removed in step 9
+tract_population,0,Inf,FALSE,0 or more
+tract_minority_population_percent,0,100,FALSE,0 to 100 (a percent)
+ffiec_msa_md_median_family_income,0,Inf,TRUE,above 0
+tract_to_msa_income_percentage,0,Inf,FALSE,0 or more
+tract_owner_occupied_units,0,Inf,FALSE,0 or more
+tract_one_to_four_family_homes,0,Inf,FALSE,0 or more
+tract_median_age_of_housing_units,0,Inf,FALSE,0 or more
+duplicate_row,0,1,FALSE,0 or 1
+exempt_reporter,0,1,FALSE,0 or 1
+ltv_implausible,0,1,FALSE,0 or 1
+income_nonpositive,0,1,FALSE,0 or 1
+loan_over_10m,0,1,FALSE,0 or 1
+dti_num,15,65,FALSE,15 to 65 (step 15)
+approved,0,1,FALSE,0 or 1
+originated,0,1,FALSE,0 or 1
+has_coapplicant,0,1,FALSE,0 or 1
+complete_case,0,1,FALSE,0 or 1

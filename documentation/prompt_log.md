@@ -39,6 +39,7 @@
 | 2026-12-06 | there is nothing in the codebook that reads undocumented correct? | Checked: one label (loan_to_value_ratio) was still UNDOCUMENTED; a few notes mention values no source explains | none |
 | 2026-12-06 | use yours | Set the loan_to_value_ratio label to the suggested wording (assumed to be the combined loan-to-value ratio) and rebuilt the codebook; no label reads UNDOCUMENTED now | scripts/06_build_codebook.R, documentation/codebook.md, documentation/prompt_log.md |
 | 2026-12-06 | merge | Merged the label change into main and pushed | documentation/prompt_log.md |
+| 2026-12-06 | lets do 5.5 and return everything so i can see what is passing and failing | Wrote and ran a check-only validation script with 15 tests: 14 pass, 1 fails (test 5, the codebook row count). The failure is an error in the test itself (it subtracts a header row its pattern never counted; the codebook has 109 rows). Left the test unchanged and asked me whether to correct it | scripts/07_validate_data.R (new), scripts/06_build_codebook.R, documentation/codebook_ranges.csv (new), documentation/validation_results.md (new), documentation/prompt_log.md |
 
 ## Loops back from Part 2
 
