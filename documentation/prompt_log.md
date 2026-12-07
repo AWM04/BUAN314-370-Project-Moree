@@ -146,6 +146,11 @@
 **What I did:** Re-sent the exploration plan and the tables page, and listed the 12 questions with the table files that answer each.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Draft the "What I found" sentences
+**Prompt:** "can you answer these questions detailing what we have here or do anything to miniimize my writing. It is a lot to write"
+**What I did:** Drafted one factual sentence per sub-question (number, comparison, count, and whether it matched my expectation) from the output/tables files, for me to edit and approve. Nothing written into the plan yet.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
