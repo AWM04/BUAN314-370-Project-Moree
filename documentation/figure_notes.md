@@ -1,6 +1,6 @@
 # Figure notes: what each figure shows
 
-DRAFT, 2026-12-07, written by Claude at Austin's request ("I want to make sure that descriptions of what we learn from these images go along with them"). For Austin to edit and approve. These notes go beside the figures in the LaTeX report, the slides and the HTML report.
+Approved by Austin on 2026-12-07. Written by Claude at Austin's request ("I want to make sure that descriptions of what we learn from these images go along with them"). These notes go beside the figures in the LaTeX report, the slides and the HTML report.
 
 Each note has the one-sentence takeaway (the Part 7 checkpoint asks for one per figure), the numbers behind it with their counts, the comparison the eye should make first, and what the figure cannot show. The numbers come from the tables named in each note. No note says why a pattern exists: these figures describe 2024 applications and cannot show cause.
 

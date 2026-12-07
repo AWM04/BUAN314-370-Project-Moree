@@ -261,6 +261,11 @@
 **What I did:** Drafted documentation/figure_notes.md: for each of the six figures, a one-sentence takeaway, the numbers behind it with counts (checked against the figure data tables), what to look at first, and what the figure cannot show. No causal wording. Marked DRAFT for my approval.
 **Files changed:** documentation/figure_notes.md (new), documentation/prompt_log.md
 
+### 2026-12-07: Approve figure notes
+**Prompt:** "approve"
+**What I did:** Marked documentation/figure_notes.md as approved (removed the DRAFT line).
+**Files changed:** documentation/figure_notes.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
