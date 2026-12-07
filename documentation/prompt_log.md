@@ -76,6 +76,11 @@
 **What I did:** Removed "for those who have extreme credit" from expectation 1, because the public file has no credit scores to check it against. The rest of my sentence is unchanged.
 **Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
 
+### 2026-12-06: Expectations for sub-questions 2 to 12
+**Prompt:** "2. I think that roughly 80% of applicants will be approved. 3. I think conventional loans will be roughly 75% with the others split relatively evenly. I think the primary loan purpose will be for home purchases and the lien position will be first lien. I think loan amount will be right skewed and  debt-to-income will be bunched. 4. Yes i believe approval rates will differ by loan type, purpose, and position. 5. Yes I believe interest rate will also differ by these factors. 6. I think that there will be a u shaped relationship between interest rate and loan amount meaning that loan amounts in the middle get the best rates. 7. I think there will be a slightly positive relationship between debt-to-income and interest rates. 8. I think that in low debt-to-income categories approval rates are moderately stable but in high debt-to-income categories there will be significant difference in approval rates. 9. I believe it will only hold overall. 10. No the pattern will only hold overall. 11. I believe in low to moderate income areas the rates will differ the most. 12. Missing and unusual entries—such as 1111 exemption codes, NAs on unoriginated applications, binned DTI ranges, etc —occur systematically rather than at random and will heavily distort both approval rates and average interest rates unless properly cleaned and filtered out before analysis."
+**What I did:** Added each sentence, word for word, to the "What I expect" column of sub-questions 2 to 12. Every row now has an expectation.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
