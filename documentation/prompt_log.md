@@ -201,6 +201,11 @@
 **What I did:** Checked: all 12 findings are in documentation/eda_plan.md on my computer and on GitHub (commit c1b36d3). The copy sent earlier predated them; re-sent the current file.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: What does Prompt 6.3 challenge?
+**Prompt:** "so are you criting the what i found or an intepretation?"
+**What I did:** Explained that 6.3 challenges a new interpretation I write (why a pattern happens), not the "What I found" sentences, and gave an example of the difference.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
