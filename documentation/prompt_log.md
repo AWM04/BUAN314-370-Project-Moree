@@ -216,6 +216,11 @@
 **What I did:** Gave the lines to run scripts/08_explore.R from RStudio (it saves the heat map) and to show it in the Plots pane; no code changed.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Check that the heat map can be rebuilt from GitHub
+**Prompt:** "i want to make sure the heat map can be replicated in R and is stored in my github"
+**What I did:** Downloaded a fresh copy of the working branch from GitHub into a temporary folder, ran scripts/08_explore.R there, and compared the outputs with mine: the heat map PNG and all four correlation tables were identical byte for byte; the PDF differed only in its creation-time stamp. Deleted the temporary copy.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
