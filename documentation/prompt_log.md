@@ -251,6 +251,11 @@
 **What I did:** Changed fig_q10a from two side-by-side panels to one panel with both lien positions overlaid on the same loan-amount axis (colors from the project palette, slightly nudged so the bars do not cover each other, legend added). Updated the mapping table.
 **Files changed:** scripts/10_figures.R, output/figures/fig_q10a_rate_by_loan_amount_lien.png and .pdf, output/tables/fig_mappings.csv, documentation/prompt_log.md
 
+### 2026-12-07: Can people recreate every figure in R?
+**Prompt:** "are all of these visuales going to have code that poeople can use to create them in R"
+**What I did:** Confirmed every figure is made by a script: heat map by scripts/08_explore.R, the five finding figures by scripts/10_figures.R (which loads scripts/09_figure_style.R), and gave the run order; noted they are on the working branch until merged.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
