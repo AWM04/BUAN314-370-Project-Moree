@@ -11,7 +11,7 @@ Drafted 2026-12-06 for Prompt 6.1. No analysis has been run yet. The last two co
 - Interest-rate questions: originated loans (`originated` = 1) that have an interest rate.
 - Each table will state its own row count, because rows missing a variable in that table drop out of that table only. Nothing is removed from the data.
 
-**Groupings that only exist inside the summary tables (proposed; nothing is recoded in the data, and you approve them before Prompt 6.2):**
+**Groupings that only exist inside the summary tables (nothing is recoded in the data). Approved by Austin on 2026-12-06: "yes teh table groupings should work".**
 - Debt-to-income: the publisher's own categories in `debt_to_income_ratio` (<20%, 20%-<30%, 30%-<36%, 36 to 49 one by one, 50%-60%, >60%).
 - Loan amount: five equal-sized groups (quintiles) of `loan_amount`.
 - Census tract income level: `tract_to_msa_income_percentage` below 50, 50 to under 80, 80 to under 120, and 120 or more (the low, moderate, middle and upper income levels the FFIEC uses for census tracts).

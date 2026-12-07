@@ -61,6 +61,11 @@
 **What I did:** Kept all 12 sub-questions unchanged; waiting for my expectations and my answer on the three table groupings.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Approve the three table groupings
+**Prompt:** "yes teh table groupings should work"
+**What I did:** Recorded my approval of the three groupings used only in the Part 6 summary tables (publisher's debt-to-income categories, loan-amount quintiles, four census tract income levels).
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
