@@ -1,0 +1,55 @@
+# Exploration plan (Part 6)
+
+Drafted 2026-12-06 for Prompt 6.1. No analysis has been run yet. The last two columns are for you: fill in "What I expect" before Prompt 6.2, and "What I found" after it.
+
+**Descriptive problem statement (from documentation/proposal.md):** The credit manager of a San Diego County mortgage lender wants to see how approval rates (% of decided applications) and interest rates (percent) differed by loan type, loan purpose, lien position, loan amount, and debt-to-income ratio across the county's 2024 mortgage applications. This is done to learn how loans are priced and which applications get approved, so they can change their pricing and their approval guidelines.
+
+**Data:** data/processed/hmda_clean.rds (92,854 rows, 109 columns).
+
+**Rows each kind of question uses (proposed):**
+- Approval questions: decided applications, where `approved` is not missing (action taken 1, 2 or 3).
+- Interest-rate questions: originated loans (`originated` = 1) that have an interest rate.
+- Each table will state its own row count, because rows missing a variable in that table drop out of that table only. Nothing is removed from the data.
+
+**Groupings that only exist inside the summary tables (proposed; nothing is recoded in the data, and you approve them before Prompt 6.2):**
+- Debt-to-income: the publisher's own categories in `debt_to_income_ratio` (<20%, 20%-<30%, 30%-<36%, 36 to 49 one by one, 50%-60%, >60%).
+- Loan amount: five equal-sized groups (quintiles) of `loan_amount`.
+- Census tract income level: `tract_to_msa_income_percentage` below 50, 50 to under 80, 80 to under 120, and 120 or more (the low, moderate, middle and upper income levels the FFIEC uses for census tracts).
+
+**Not available:** the public file has no application or decision date, so there is no time question. Place is covered through the census tract (Q12).
+
+## Sub-questions
+
+| # | Sub-question | Variables involved | Summary or comparison that would answer it | Chart form | What I expect | What I found |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | What is the typical interest rate on originated loans, how spread out is it, and are there unusual values? | interest_rate (originated loans) | Count, mean, median, standard deviation, quartiles, min, max; count and share of rates above the 99th percentile | Histogram |  |  |
+| 2 | What share of decided applications were approved? | approved, action_taken | Count and percent approved vs denied, plus the count for each action-taken code (1 to 8) so the undecided rows are visible | Bar chart |  |  |
+| 3 | How are applications spread across loan type, loan purpose and lien position, and how are loan amount and debt-to-income distributed? | loan_type, loan_purpose, lien_status, loan_amount, debt_to_income_ratio, dti_num | Count and percent per category; for loan amount: count, median, quartiles, min, max, count above $10,000,000 | Bar charts (categories); histogram on a log scale (loan amount) |  |  |
+| 4 | Do approval rates differ by loan type, loan purpose and lien position? | approved; loan_type, loan_purpose, lien_status | Percent approved and count of decided applications in each group (category by category) | Bar chart of approval rate with the count on each bar |  |  |
+| 5 | Do interest rates differ by loan type, loan purpose and lien position? | interest_rate; loan_type, loan_purpose, lien_status | Count, mean, median and quartiles of interest rate in each group (number by category) | Box plot |  |  |
+| 6 | How does interest rate move with loan amount? | interest_rate, loan_amount | Correlation (with row count); count and median rate in each loan-amount quintile (number by number) | Scatter plot with a smoother, loan amount on a log scale |  |  |
+| 7 | How does interest rate move with debt-to-income ratio? | interest_rate, dti_num, debt_to_income_ratio | Correlation with dti_num (with row count); count and median rate in each debt-to-income category (number by number) | Box plot by debt-to-income category |  |  |
+| 8 | How does the approval rate change across debt-to-income categories and loan-amount quintiles? | approved, debt_to_income_ratio, loan_amount | Percent approved and count in each debt-to-income category and in each loan-amount quintile | Line chart of approval rate across ordered categories |  |  |
+| 9 | Does the pattern between debt-to-income and approval hold within each loan type, or only overall? | approved, debt_to_income_ratio, loan_type | Percent approved and count for each debt-to-income category within each loan type; groups under 30 rows flagged | Line chart, one line per loan type |  |  |
+| 10 | Does the pattern between loan amount and interest rate hold within each lien position and loan purpose, or only overall? | interest_rate, loan_amount, lien_status, loan_purpose | Median rate and count for each loan-amount quintile within each lien position, and within each loan purpose; groups under 30 rows flagged | Small multiples (one panel per lien position or loan purpose) |  |  |
+| 11 | Where in the county do approval rates and interest rates differ, by census tract income level? | approved, interest_rate, tract_to_msa_income_percentage, census_tract | Percent approved, median rate and counts for each tract income level; number of tracts in each level | Bar chart by tract income level |  |  |
+| 12 | Where are values missing or unusual, and do they change the approval and rate results? | approved, interest_rate, dti_num, loan_amount, loan_to_value_ratio, income, property_value, exempt_reporter, ltv_implausible, income_nonpositive, loan_over_10m, complete_case | Count missing per variable among decided applications and among originated loans; approval rate and median rate with and without the rows that are missing a value or carry an unusual-value flag | Bar chart of missing counts; side-by-side bars of results with and without those rows |  |  |
+
+## Which words of the problem statement each sub-question serves
+
+| # | Kind | Serves these words |
+| --- | --- | --- |
+| 1 | one variable | "interest rates (percent)"; "how loans are priced" |
+| 2 | one variable | "approval rates (% of decided applications)"; "which applications get approved" |
+| 3 | one variable | "loan type, loan purpose, lien position, loan amount, and debt-to-income ratio"; "the county's 2024 mortgage applications" |
+| 4 | two variables, category by category | "approval rates ... differed by loan type, loan purpose, lien position" |
+| 5 | two variables, number by category | "interest rates ... differed by loan type, loan purpose, lien position"; "how loans are priced" |
+| 6 | two variables, number by number | "interest rates ... differed by ... loan amount" |
+| 7 | two variables, number by number | "interest rates ... differed by ... debt-to-income ratio" |
+| 8 | two variables, category by category | "approval rates ... differed by ... loan amount, and debt-to-income ratio"; "approval guidelines" |
+| 9 | three variables | "approval rates ... differed by loan type ... and debt-to-income ratio"; "approval guidelines" |
+| 10 | three variables | "interest rates ... differed by ... lien position ... loan amount"; "change their pricing" |
+| 11 | place | "across the county's 2024 mortgage applications" |
+| 12 | missing and unusual values | "approval rates (% of decided applications)" and "interest rates", which both depend on which rows have values |
+
+The correlation matrix (Prompt 6.4) is a separate step and is not one of these sub-questions.

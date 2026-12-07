@@ -51,6 +51,11 @@
 **What I did:** Merged the working branch (Part 5.5 validation, 15 of 15 tests pass) into main and pushed.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Start Part 6 (Prompt 6.1, exploration plan)
+**Prompt:** "start Part 6" (asked in the project chat; follow the course guide step by step)
+**What I did:** Drafted 12 sub-questions from the descriptive problem statement (one-, two- and three-variable, place, and missing values) in documentation/eda_plan.md, with the rows and groupings each would use and the statement words each serves. Ran no analysis; the "What I expect" and "What I found" columns are blank for me.
+**Files changed:** documentation/eda_plan.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
