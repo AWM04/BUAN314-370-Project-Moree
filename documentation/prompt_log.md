@@ -91,6 +91,11 @@
 **What I did:** Explained that Prompt 6.2 and the project rules ask for numbers only; the interpretation is mine to write in the "What I found" column, and Prompt 6.3 then challenges it.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Next step in Part 6
+**Prompt:** "so is my next step writing the what I found statements?"
+**What I did:** Explained the order: pick two tables for the Prompt 6.2 spreadsheet check, then write "What I found", then Prompts 6.3 and 6.4.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
