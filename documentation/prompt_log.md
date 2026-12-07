@@ -231,6 +231,11 @@
 **What I did:** Compared the candidates by the size of their gaps and the rows behind them: the six include the largest gaps (debt-to-income and approval, loan purpose, lien position); Q1 is there as the required distribution of the outcome; the weakest candidates (Q7, Q11) are left out.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Choose the six figures
+**Prompt:** "use the 6 i think it is important to show a variety of figures and graphs"
+**What I did:** Recorded the six chosen findings (heat map, Q9, Q10a, Q5, Q4, Q1) with their numbers and planned chart forms at the end of documentation/eda_plan.md, then started Prompt 7.1.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

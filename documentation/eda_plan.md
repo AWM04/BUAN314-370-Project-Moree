@@ -63,3 +63,16 @@ On 2026-12-06 Austin recomputed one cell from each of two tables of his choosing
 | output/tables/q02b_approval_share.csv | Approved = 1 | 50,300 of 66,815 decided applications, 75.3% | 50,300 of 66,815, 75.3% |
 | output/tables/q09_approval_by_dti_within_loan_type.csv | Conventional, debt-to-income >60% | 417 of 5,208 approved, 8.0% | 417 of 5,208, 8.0% |
 
+## Findings chosen for the figures (Part 6 checkpoint, for Part 7)
+
+Chosen by Austin on 2026-12-07: "use the 6 i think it is important to show a variety of figures and graphs".
+
+| Figure | Sub-question | Finding (numbers from output/tables) | Planned chart form | Variables shown |
+| --- | --- | --- | --- | --- |
+| 1 | Correlation matrix (Prompt 6.4) | Correlations among 31 numeric variables | Heat map | 31 |
+| 2 | Q9 | Approval above 60% debt-to-income: conventional 8.0% (5,208), FHA 13.7% (204), VA 63.9% (770) | Line chart, one line per loan type | 3 (approved, debt-to-income, loan type) |
+| 3 | Q10a | Median rate by loan-amount quintile: first liens 7.5% to 6.499%, subordinate liens 8.5% to 8.8% | Two panels, one per lien position | 3 (interest rate, loan amount, lien position) |
+| 4 | Q5 | Median rate: first lien 6.624% (31,877) vs subordinate lien 8.75% (14,791); by loan type 5.99% to 7.25% | Box plot | 2 or 3 (interest rate, lien position, loan type) |
+| 5 | Q4 | Approval: home purchase 87.5% (26,417) vs other purpose 54.2% (9,558) | Bar chart | 2 (approved, loan purpose) |
+| 6 | Q1 | Median rate 6.99%, middle half 6.25% to 8.2% (46,668 loans) | Histogram | 1 (interest rate) |
+
