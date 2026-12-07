@@ -111,6 +111,11 @@
 **What I did:** Showed the six numbers the console prints for the Q2b and Q9 check (66815, 50300, 75.3, 5208, 417, 8) and what each means.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: How someone else would reproduce the Q2b and Q9 check
+**Prompt:** "okay say i was doing this from a clean r script like I was someone else, what would i do to reporduce these results"
+**What I did:** Checked which data files are in GitHub (raw CSV and hmda_clean.rds are) and how the scripts depend on each other, then gave the steps: clone, open the .Rproj, install data.table, and either run the check on the saved .rds or rebuild it with scripts 04, 05, 06 and 08 first.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
