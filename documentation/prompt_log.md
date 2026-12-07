@@ -96,6 +96,11 @@
 **What I did:** Explained the order: pick two tables for the Prompt 6.2 spreadsheet check, then write "What I found", then Prompts 6.3 and 6.4.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Prompt 6.2 check, recompute a cell of Q2b and Q9
+**Prompt:** "okay lets do Q2b and Q9"
+**What I did:** Gave step-by-step spreadsheet instructions (filters and COUNTIFS formulas on data/processed/hmda_clean.csv) to recompute Q2b's approved share (50,300 of 66,815 = 75.3%) and Q9's Conventional, >60% cell (417 of 5,208 = 8.0%); confirmed both numbers by reading the CSV the way a spreadsheet does.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
