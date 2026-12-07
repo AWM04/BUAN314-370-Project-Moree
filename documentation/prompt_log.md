@@ -121,6 +121,11 @@
 **What I did:** Explained that cloning the repository already downloads data/raw/county_06073.csv (35 MB, in GitHub since commit a734b04); only the 139 MB processed CSV copy is left out, and scripts/05_clean_data.R rebuilds it.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Is the cleaned data in GitHub?
+**Prompt:** "so someone gets my cleaned data even though it is not in the github?"
+**What I did:** Checked GitHub's main branch: the cleaned data (hmda_clean.rds) is there; only the larger CSV copy of the same data is left out, and script 05 recreates it.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
