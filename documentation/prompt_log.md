@@ -226,6 +226,11 @@
 **What I did:** Merged the Part 6 work (Prompt 6.4 correlation matrix, heat map, tables, codebook 0/1 section, plot labels) into main and pushed. Prompt 6.3 was not done; I chose to move on.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Do the six proposed figures hold my strongest data?
+**Prompt:** "do the first 6 have my stongest data?"
+**What I did:** Compared the candidates by the size of their gaps and the rows behind them: the six include the largest gaps (debt-to-income and approval, loan purpose, lien position); Q1 is there as the required distribution of the outcome; the weakest candidates (Q7, Q11) are left out.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
