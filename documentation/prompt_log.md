@@ -151,6 +151,11 @@
 **What I did:** Drafted one factual sentence per sub-question (number, comparison, count, and whether it matched my expectation) from the output/tables files, for me to edit and approve. Nothing written into the plan yet.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Do the findings need reasons why?
+**Prompt:** "did we need reasons why here?"
+**What I did:** Explained that the course defines a finding as a number plus a comparison, so no reasons are needed in "What I found"; possible explanations are tested in Prompt 6.3.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
