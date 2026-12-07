@@ -56,6 +56,11 @@
 **What I did:** Drafted 12 sub-questions from the descriptive problem statement (one-, two- and three-variable, place, and missing values) in documentation/eda_plan.md, with the rows and groupings each would use and the statement words each serves. Ran no analysis; the "What I expect" and "What I found" columns are blank for me.
 **Files changed:** documentation/eda_plan.md (new), documentation/prompt_log.md
 
+### 2026-12-06: Keep the 12 sub-questions
+**Prompt:** "i like the questions we have after this i will give you my predictions/expectations to add"
+**What I did:** Kept all 12 sub-questions unchanged; waiting for my expectations and my answer on the three table groupings.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
