@@ -1,0 +1,33 @@
+variable,short_label,after_decision
+interest_rate,Interest rate (%),no
+approved,Approved (1 = yes),no
+loan_amount,Loan amount ($),no
+loan_to_value_ratio,Loan-to-value ratio (%),no
+dti_num,Debt-to-income ratio (%),no
+income,Income ($000),no
+property_value,Property value ($),no
+loan_term,Loan term (months),no
+intro_rate_period,Intro rate period (months),no
+prepayment_penalty_term,Prepayment penalty term (months),no
+multifamily_affordable_units,Multifamily affordable units (%),no
+rate_spread,Rate spread (points),yes
+total_loan_costs,Total loan costs ($),yes
+total_points_and_fees,Total points and fees ($),yes
+origination_charges,Origination charges ($),yes
+discount_points,Discount points ($),yes
+lender_credits,Lender credits ($),yes
+tract_population,Tract population,no
+tract_minority_population_percent,Tract minority population (%),no
+tract_to_msa_income_percentage,Tract income vs area median (%),no
+tract_owner_occupied_units,Tract owner-occupied units,no
+tract_one_to_four_family_homes,Tract 1-4 family homes,no
+tract_median_age_of_housing_units,Tract median housing age (years),no
+originated,Originated (1 = yes),no
+has_coapplicant,Has co-applicant (1 = yes),no
+complete_case,Complete case (1 = yes),no
+duplicate_row,Duplicate row (1 = yes),no
+exempt_reporter,Exempt reporter (1 = yes),no
+ltv_implausible,LTV above 150 in raw file (1 = yes),no
+income_nonpositive,Income at or below 0 in raw file (1 = yes),no
+loan_over_10m,Loan above $10M (1 = yes),no
+ffiec_msa_md_median_family_income,Area median family income ($),no

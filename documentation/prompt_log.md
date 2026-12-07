@@ -206,6 +206,11 @@
 **What I did:** Explained that 6.3 challenges a new interpretation I write (why a pattern happens), not the "What I found" sentences, and gave an example of the difference.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Prompt 6.4, correlation matrix and heat map
+**Prompt:** "i want to work on 6.4 first"
+**What I did:** Added a Prompt 6.4 section to scripts/08_explore.R and ran it: Pearson correlation matrix of all 31 numeric variables (targets and 0/1 flags included; the constant area median income column left out), pairwise rows (87 to 92,854 per cell; interest rate on originated loans only, approved on decided applications only), the rows behind every cell, the 48 pairs at |r| >= 0.2, a heat map centered on zero, and a comparison with the Part 2 screen (only loan amount and applicant age changed by more than 0.05; neither traced to a cleaning step that altered values). Recorded the 0/1 coding of nine variables in the codebook, added short figure labels, reran validation (15 of 15 pass).
+**Files changed:** scripts/08_explore.R, output/tables/corr_matrix.csv, corr_pair_counts.csv, corr_pairs_02.csv, corr_compare_part2.csv, output/tables/eda_tables.md (new tables), output/figures/corr_heatmap.png and .pdf (new), documentation/plot_labels.csv (new), documentation/codebook.md, documentation/validation_results.md (date), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

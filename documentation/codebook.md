@@ -165,6 +165,26 @@ Made by `scripts/05_clean_data.R` from the decisions in `documentation/cleaning_
 - Blank cells in coded columns are kept as the level "(blank)".
 - total_units, census_tract, county_code, lei and state_code stay as text.
 
+## Variables coded 0 and 1 (recorded 2026-12-07 for Prompt 6.4)
+
+These columns are stored as whole numbers 0 and 1, so they enter the correlation matrix (output/tables/corr_matrix.csv) as numbers. A correlation with one of them compares the rows coded 1 with the rows coded 0. Counts are rows of `data/processed/hmda_clean.rds`.
+
+| Name | 1 means | 0 means | Missing | Rows: 1 / 0 / missing |
+| --- | --- | --- | --- | --- |
+| approved | Approved: action_taken 1 (loan originated) or 2 (approved but not accepted) | Denied: action_taken 3 | action_taken 4 to 8 (no lender decision) | 50,300 / 16,515 / 26,039 |
+| originated | action_taken 1 (loan originated) | any other action_taken | never | 46,847 / 46,007 / 0 |
+| has_coapplicant | there is a co-applicant | no co-applicant (co-applicant sex 5, age 9999, ethnicity-1 5 and race-1 8) | the co-applicant columns disagree | 47,276 / 45,319 / 259 |
+| complete_case | decided application with loan_amount, loan_to_value_ratio, dti_num, income, property_value and loan_term all present | otherwise | never | 56,042 / 36,812 / 0 |
+| duplicate_row | exact copy of an earlier row | not a copy | never | 101 / 92,753 / 0 |
+| exempt_reporter | some numeric column or debt_to_income_ratio said "Exempt" in the raw file | none did | never | 231 / 92,623 / 0 |
+| ltv_implausible | raw loan_to_value_ratio above 150 (now missing) | not above 150, or missing in the raw file | never | 52 / 92,802 / 0 |
+| income_nonpositive | raw income at or below 0 (now missing) | above 0, or missing in the raw file | never | 1,915 / 90,939 / 0 |
+| loan_over_10m | loan_amount above $10,000,000 | $10,000,000 or less | never | 57 / 92,797 / 0 |
+
+No other two-category column is coded 0 and 1. Columns such as lien_status or open_end_line_of_credit are stored as categories with the publisher's labels; turning any of them into 0/1 would be a recode and needs Austin's approval first.
+
+**Short labels for figures:** `documentation/plot_labels.csv` gives a short display label for each numeric variable (for example "Interest rate (%)"), used on the heat map because the full labels above do not fit on its axes. It also marks the six variables recorded at or after the lending decision. The full labels in the variable table remain the definitions.
+
 <!-- CODE LISTS START -->
 ## Code lists for every coded column
 
