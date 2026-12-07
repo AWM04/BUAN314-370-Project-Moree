@@ -1,0 +1,13 @@
+Rows,Decided applications (n),Approved (%),Originated loans with a rate (n),Median rate,Mean rate,Under 30 rows
+All rows,66815,75.3,46668,6.99,7.421,""
+Complete case = 1 (all model variables present),56042,77.5,40715,6.99,7.401,""
+Complete case = 0,10773,63.7,5953,7.04,7.559,""
+Debt-to-income present,59918,75.5,42228,6.99,7.435,""
+Debt-to-income missing,6897,73.4,4440,6.75,7.293,""
+Exempt reporter = 1,126,93.7,17,11.25,10.699,FLAG (originated)
+Exempt reporter = 0,66689,75.2,46651,6.99,7.42,""
+Duplicate row = 1,42,42.9,13,11.25,10.429,FLAG (originated)
+Duplicate row = 0,66773,75.3,46655,6.99,7.42,""
+LTV above 150 in raw file = 1,52,48.1,24,8.95,8.532,FLAG (originated)
+Income at or below 0 in raw file = 1,1484,48.9,646,7.875,8.414,""
+"Loan amount above $10,000,000 = 1",53,90.6,44,5.985,6.396,""

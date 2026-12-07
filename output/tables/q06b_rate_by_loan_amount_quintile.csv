@@ -1,0 +1,6 @@
+"The amount of the covered loan, or the amount applied for [loan_amount], quintile of originated loans (US dollars)",Originated loans with a rate (n),Mean rate,25th percentile,Median rate,75th percentile,Under 30 rows
+Q1 [15000 to 155000],10553,8.874,7.75,8.75,9.86,""
+Q2 (155000 to 375000],8139,7.97,6.74,7.75,9.05,""
+Q3 (375000 to 605000],9502,6.799,6.125,6.625,7.125,""
+Q4 (605000 to 815000],9169,6.563,5.99,6.5,6.99,""
+Q5 (815000 to 2650005000],9305,6.775,6,6.625,7.125,""

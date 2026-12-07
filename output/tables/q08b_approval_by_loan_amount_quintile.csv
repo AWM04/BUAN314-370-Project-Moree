@@ -1,0 +1,6 @@
+"The amount of the covered loan, or the amount applied for [loan_amount], quintile of decided applications (US dollars)",Decided applications (n),Approved (n),Approved (%),Under 30 rows
+Q1 [5000 to 105000],13728,8403,61.2,""
+Q2 (105000 to 275000],13332,8971,67.3,""
+Q3 (275000 to 535000],13324,10155,76.2,""
+Q4 (535000 to 765000],13272,11416,86,""
+Q5 (765000 to 2650005000],13159,11355,86.3,""

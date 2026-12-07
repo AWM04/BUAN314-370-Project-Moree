@@ -1,0 +1,2 @@
+Pair,Rows (n),Correlation (Pearson)
+"The interest rate for the covered loan or application [interest_rate] with Debt-to-income ratio as a number: exact for 36-49; 15, 25, 33, 55, 65 for the ranges [dti_num]",42228,-0.035
