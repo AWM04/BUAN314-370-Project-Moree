@@ -126,6 +126,11 @@
 **What I did:** Checked GitHub's main branch: the cleaned data (hmda_clean.rds) is there; only the larger CSV copy of the same data is left out, and script 05 recreates it.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Error opening the downloaded .rds file
+**Prompt:** "when i click on the raw link i am seeing this" (screenshot: load() error "bad restore file magic number")
+**What I did:** Explained that double-clicking an .rds file makes R use load(), which only reads .RData files; the file is fine and opens with readRDS().
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
