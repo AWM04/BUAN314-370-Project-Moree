@@ -256,6 +256,11 @@
 **What I did:** Confirmed every figure is made by a script: heat map by scripts/08_explore.R, the five finding figures by scripts/10_figures.R (which loads scripts/09_figure_style.R), and gave the run order; noted they are on the working branch until merged.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Descriptions to go with the figures
+**Prompt:** "I want to make sure that descriptions of what we learn from these images go along with them"
+**What I did:** Drafted documentation/figure_notes.md: for each of the six figures, a one-sentence takeaway, the numbers behind it with counts (checked against the figure data tables), what to look at first, and what the figure cannot show. No causal wording. Marked DRAFT for my approval.
+**Files changed:** documentation/figure_notes.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
