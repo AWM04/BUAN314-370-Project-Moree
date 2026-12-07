@@ -116,6 +116,11 @@
 **What I did:** Checked which data files are in GitHub (raw CSV and hmda_clean.rds are) and how the scripts depend on each other, then gave the steps: clone, open the .Rproj, install data.table, and either run the check on the saved .rds or rebuild it with scripts 04, 05, 06 and 08 first.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Does someone else need the raw data from GitHub?
+**Prompt:** "would i not need to get raw data from github?"
+**What I did:** Explained that cloning the repository already downloads data/raw/county_06073.csv (35 MB, in GitHub since commit a734b04); only the 139 MB processed CSV copy is left out, and scripts/05_clean_data.R rebuilds it.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
