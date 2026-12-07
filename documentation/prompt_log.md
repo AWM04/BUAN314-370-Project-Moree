@@ -221,6 +221,11 @@
 **What I did:** Downloaded a fresh copy of the working branch from GitHub into a temporary folder, ran scripts/08_explore.R there, and compared the outputs with mine: the heat map PNG and all four correlation tables were identical byte for byte; the PDF differed only in its creation-time stamp. Deleted the temporary copy.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Merge Part 6 and move to Part 7
+**Prompt:** "lets merge and move to section 7"
+**What I did:** Merged the Part 6 work (Prompt 6.4 correlation matrix, heat map, tables, codebook 0/1 section, plot labels) into main and pushed. Prompt 6.3 was not done; I chose to move on.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
