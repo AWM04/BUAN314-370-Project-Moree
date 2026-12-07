@@ -181,6 +181,11 @@
 **What I did:** Merged the Part 6 work (plan, expectations, findings, scripts/08_explore.R, 19 tables) and the two prompt-log entries from the previous working branch into main, and pushed. Next step when I return: Prompt 6.3.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: What changed in the .Rproj file
+**Prompt:** "what snamll change?"
+**What I did:** Showed the uncommitted change RStudio made to buan314-370-project-moree.Rproj: two added settings lines (RnwWeave: Sweave, LaTeX: pdfLaTeX). Left it uncommitted.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
