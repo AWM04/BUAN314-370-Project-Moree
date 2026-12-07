@@ -191,6 +191,41 @@
 **What I did:** Read both PDFs in full first (repository is public): no email, phone, address or keys, only my first name. Added "BUAN 314 Prompt Log.pdf", "BUAN 314 Proposal Notes.pdf" and RStudio's two-line .Rproj change, then merged into main and pushed.
 **Files changed:** BUAN 314 Prompt Log.pdf (new), BUAN 314 Proposal Notes.pdf (new), buan314-370-project-moree.Rproj, documentation/prompt_log.md
 
+### 2026-12-07: Start Prompt 6.3
+**Prompt:** "okay I am ready to get started on 6.3"
+**What I did:** Explained what Prompt 6.3 needs from me (one question number and my own interpretation of its pattern) and suggested Q4, Q8 or Q9.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-07: Are the What I found lines in the plan?
+**Prompt:** "i do not see the added what I found lines did we add those?"
+**What I did:** Checked: all 12 findings are in documentation/eda_plan.md on my computer and on GitHub (commit c1b36d3). The copy sent earlier predated them; re-sent the current file.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-07: What does Prompt 6.3 challenge?
+**Prompt:** "so are you criting the what i found or an intepretation?"
+**What I did:** Explained that 6.3 challenges a new interpretation I write (why a pattern happens), not the "What I found" sentences, and gave an example of the difference.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-07: Prompt 6.4, correlation matrix and heat map
+**Prompt:** "i want to work on 6.4 first"
+**What I did:** Added a Prompt 6.4 section to scripts/08_explore.R and ran it: Pearson correlation matrix of all 31 numeric variables (targets and 0/1 flags included; the constant area median income column left out), pairwise rows (87 to 92,854 per cell; interest rate on originated loans only, approved on decided applications only), the rows behind every cell, the 48 pairs at |r| >= 0.2, a heat map centered on zero, and a comparison with the Part 2 screen (only loan amount and applicant age changed by more than 0.05; neither traced to a cleaning step that altered values). Recorded the 0/1 coding of nine variables in the codebook, added short figure labels, reran validation (15 of 15 pass).
+**Files changed:** scripts/08_explore.R, output/tables/corr_matrix.csv, corr_pair_counts.csv, corr_pairs_02.csv, corr_compare_part2.csv, output/tables/eda_tables.md (new tables), output/figures/corr_heatmap.png and .pdf (new), documentation/plot_labels.csv (new), documentation/codebook.md, documentation/validation_results.md (date), documentation/prompt_log.md
+
+### 2026-12-07: R code to make the heat map
+**Prompt:** "can you give me R code to run to get the heat map"
+**What I did:** Gave the lines to run scripts/08_explore.R from RStudio (it saves the heat map) and to show it in the Plots pane; no code changed.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-07: Check that the heat map can be rebuilt from GitHub
+**Prompt:** "i want to make sure the heat map can be replicated in R and is stored in my github"
+**What I did:** Downloaded a fresh copy of the working branch from GitHub into a temporary folder, ran scripts/08_explore.R there, and compared the outputs with mine: the heat map PNG and all four correlation tables were identical byte for byte; the PDF differed only in its creation-time stamp. Deleted the temporary copy.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-07: Merge Part 6 and move to Part 7
+**Prompt:** "lets merge and move to section 7"
+**What I did:** Merged the Part 6 work (Prompt 6.4 correlation matrix, heat map, tables, codebook 0/1 section, plot labels) into main and pushed. Prompt 6.3 was not done; I chose to move on.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

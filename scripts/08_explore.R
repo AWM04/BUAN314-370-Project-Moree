@@ -1,5 +1,7 @@
 # 08_explore.R
 # Part 6, Prompt 6.2: one summary table for each sub-question in documentation/eda_plan.md.
+# Prompt 6.4 (added 2026-12-07): the correlation matrix, its heat map, the pairs at 0.2 or more,
+# and a comparison with the Part 2 screen.
 # Numbers only: no charts and no interpretation. It reads the processed data and changes nothing in it.
 # Every mean, median and percentage has its row count beside it, and any group with fewer than
 # 30 rows is flagged in the column "Under 30 rows".
@@ -17,7 +19,7 @@
 # How to run: open buan314-370-project-moree.Rproj in RStudio, then
 #   source("scripts/08_explore.R")
 # or from a terminal in the project folder:  Rscript scripts/08_explore.R
-# Packages used: data.table. Nothing here is random.
+# Packages used: data.table, ggplot2. Nothing here is random.
 
 if (!file.exists("CLAUDE.md") || !dir.exists("scripts")) {
   stop("R is not working in the project folder (it is in ", getwd(), ").\n",
@@ -38,7 +40,7 @@ cb_label <- sub(" \\(dictionary\\)$", "", cb_label)
 cb_label <- sub(" \\(created in cleaning;.*\\)$", "", cb_label)
 cb_label <- sub(" \\(assumed to be.*$", "", cb_label)
 labels <- setNames(cb_label, cb_name)
-lab <- function(v) paste0(labels[[v]], " [", v, "]")
+lab <- function(v) paste0(unname(labels[v]), " [", v, "]")
 
 # ---- Helpers ---------------------------------------------------------------------------
 pct  <- function(x, n) round(100 * x / n, 1)
@@ -240,6 +242,115 @@ t12b <- rbindlist(lapply(names(groups12), function(g) {
 }))
 save_tab(t12b, "q12b_results_with_and_without_flagged_rows.csv", "Q12b. Approval rate and interest rate with and without missing or flagged rows",
          "complete_case is defined for decided applications only; flags are from the cleaning plan (codebook, 'Variables created or changed by cleaning').")
+
+# ---- Prompt 6.4. Correlation matrix of the numeric variables ---------------------------
+# Every numeric column of the processed data, including the 0/1 variables (targets and flags).
+# ffiec_msa_md_median_family_income is left out because it has one value in every row, so it
+# cannot correlate with anything. Each cell uses the rows where both variables are present
+# (pairwise). Interest rate is taken for originated loans only (the regression target), and
+# approved exists only for decided applications, as everywhere in this project.
+library(ggplot2)
+dir.create("output/figures", recursive = TRUE, showWarnings = FALSE)
+pl <- fread("documentation/plot_labels.csv")
+num_vars <- names(d)[sapply(d, is.numeric)]
+constant <- num_vars[sapply(num_vars, function(v) uniqueN(na.omit(d[[v]])) < 2)]
+cm_vars <- intersect(pl$variable, setdiff(num_vars, constant))       # order from plot_labels.csv
+stopifnot(setequal(cm_vars, setdiff(num_vars, constant)))
+M <- as.data.frame(d[, ..cm_vars])
+M$interest_rate[d$originated != 1] <- NA
+present <- !is.na(as.matrix(M))
+cnt <- crossprod(present)                                             # rows behind each cell
+R <- suppressWarnings(cor(M, use = "pairwise.complete.obs"))
+R[cnt < 30] <- NA                                                     # too few rows to report
+short <- setNames(paste0(pl$short_label, ifelse(pl$after_decision == "yes", " *", "")), pl$variable)[cm_vars]
+
+t_cm <- data.table(Variable = cm_vars, Label = sapply(cm_vars, function(v) labels[[v]]), round(R, 3))
+save_tab(t_cm, "corr_matrix.csv", "6.4a. Correlation matrix (Pearson), all numeric variables",
+         paste0(length(cm_vars), " variables; ", constant, " left out (one value in every row). NA = no variation in the shared rows or fewer than 30 shared rows. Rows behind each cell: output/tables/corr_pair_counts.csv"))
+t_cnt <- data.table(Variable = cm_vars, cnt)
+fwrite(t_cnt, "output/tables/corr_pair_counts.csv")
+off <- cnt[upper.tri(cnt) & !is.na(R)]                               # cells that show a value
+cat("Rows behind a reported cell: from", min(off), "to", max(off), "; cells with n/a:", sum(is.na(R[upper.tri(R)])), "\n")
+
+ut <- which(upper.tri(R), arr.ind = TRUE)
+pairs <- data.table(v1 = cm_vars[ut[, 1]], v2 = cm_vars[ut[, 2]], r = R[ut], n = cnt[ut])
+pairs <- pairs[!is.na(r) & abs(r) >= 0.2][order(-abs(r))]
+t_pairs <- pairs[, .(`Variable 1` = lab(v1), `Variable 2` = lab(v2), `Correlation (Pearson)` = round(r, 3),
+                     `Rows (n)` = n,
+                     `Recorded at or after the decision` = ifelse(pl[match(v1, variable), after_decision] == "yes" |
+                                                                  pl[match(v2, variable), after_decision] == "yes", "yes", ""),
+                     `Involves a target` = ifelse(v1 %in% c("interest_rate", "approved") | v2 %in% c("interest_rate", "approved"), "yes", ""))]
+save_tab(t_pairs, "corr_pairs_02.csv", "6.4b. Pairs with a correlation of 0.2 or more in absolute value, strongest first",
+         paste0(nrow(t_pairs), " pairs. Variables recorded at or after the decision may never be used as predictors (CLAUDE.md)."))
+for (tg in c("interest_rate", "approved")) {
+  x <- pairs[v1 == tg | v2 == tg][, other := ifelse(v1 == tg, v2, v1)]
+  cat("Strongest with", tg, ":", paste0(x$other[1:min(3, nrow(x))], " (", round(x$r[1:min(3, nrow(x))], 3), ")", collapse = ", "), "\n")
+}
+
+# Heat map
+hm <- data.table(x = factor(rep(short, each = length(cm_vars)), levels = short),
+                 y = factor(rep(short, times = length(cm_vars)), levels = rev(short)),
+                 r = as.vector(R))
+hm[, txt := ifelse(is.na(r), "n/a", sprintf("%.2f", r))]
+p_hm <- ggplot(hm, aes(x, y, fill = r)) +
+  geom_tile(colour = "white", linewidth = 0.3) +
+  geom_text(aes(label = txt, colour = abs(r) > 0.6), size = 2.1, show.legend = FALSE) +
+  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "grey15"), na.value = "grey40") +
+  scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", midpoint = 0,
+                       limits = c(-1, 1), na.value = "grey85", name = "Correlation") +
+  labs(title = "Correlations among the numeric variables, San Diego County HMDA 2024",
+       subtitle = paste0("Pearson correlation, rows where both variables are present (", format(min(off), big.mark = ","),
+                         " to ", format(max(off), big.mark = ","), " rows per cell). Interest rate: originated loans only. ",
+                         "Approved: decided applications only."),
+       caption = paste0("* recorded at or after the lending decision; never used as a predictor. n/a: no variation in the shared rows or fewer than 30 shared rows.\n",
+                        "Correlation shows only how two variables move together, not that one changes the other. Source: data/processed/hmda_clean.rds; scripts/08_explore.R."),
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 9) +
+  theme(axis.text.x = element_text(angle = 50, hjust = 1), panel.grid = element_blank(),
+        plot.title.position = "plot", plot.caption = element_text(hjust = 0))
+ggsave("output/figures/corr_heatmap.png", p_hm, width = 13, height = 12, dpi = 300, bg = "white")
+ggsave("output/figures/corr_heatmap.pdf", p_hm, width = 13, height = 12, bg = "white")
+cat("Saved output/figures/corr_heatmap.png and .pdf\n")
+
+# Comparison with the Part 2 screen (Prompt 2.3, run in Python before cleaning; values from documentation/proposal.md)
+eta <- function(y, g) { ok <- !is.na(y) & !is.na(g); y <- y[ok]; g <- as.factor(as.character(g[ok]))
+  sqrt(sum((ave(y, g) - mean(y))^2) / sum((y - mean(y))^2)) }
+ir_o <- M$interest_rate
+raw <- fread("data/raw/county_06073.csv", colClasses = "character",
+             select = c("action_taken", "interest_rate", "loan_amount", "loan_term", "loan_to_value_ratio"))
+rnum <- function(x) suppressWarnings(as.numeric(x))
+raw_ir <- ifelse(raw$action_taken == "1", rnum(raw$interest_rate), NA)
+raw_ap <- ifelse(raw$action_taken %in% c("1", "2"), 1, ifelse(raw$action_taken == "3", 0, NA))
+part2 <- data.table(
+  item = c("Lien status", "Loan purpose", "Open-end line of credit", "Loan type", "Debt-to-income ratio", "Loan amount",
+           "Loan term", "Applicant age (band midpoints)", "Loan-to-value ratio", "Business purpose", "Occupancy type",
+           "Applicant sex", "Has a co-applicant", "Race (derived_race)"),
+  var  = c("lien_status", "loan_purpose", "open_end_line_of_credit", "loan_type", "dti_num", "loan_amount", "loan_term",
+           "applicant_age", "loan_to_value_ratio", "business_or_commercial_purpose", "occupancy_type", "applicant_sex",
+           "has_coapplicant", "derived_race"),
+  p2_rate = c(0.61, 0.54, 0.48, 0.38, -0.04, -0.30, -0.29, 0.19, -0.18, 0.15, 0.14, 0.14, 0.12, 0.08),
+  p2_appr = c(0.23, 0.28, 0.15, 0.08, -0.32, 0.15, 0.02, -0.10, 0.10, 0.03, 0.02, 0.10, 0.12, 0.06))
+part2[, measure := ifelse(var %in% cm_vars & var != "has_coapplicant", "Pearson", "Correlation ratio (0 to 1)")]
+part2[, now_rate := mapply(function(v, m) if (m == "Pearson") cor(ir_o, d[[v]], use = "p") else eta(ir_o, d[[v]]), var, measure)]
+part2[, now_appr := mapply(function(v, m) if (m == "Pearson") cor(d$approved, d[[v]], use = "p") else eta(d$approved, d[[v]]), var, measure)]
+part2[, raw_rate := sapply(var, function(v) if (v %in% names(raw)) cor(raw_ir, rnum(raw[[v]]), use = "p") else NA_real_)]
+part2[, raw_appr := sapply(var, function(v) if (v %in% names(raw)) cor(raw_ap, rnum(raw[[v]]), use = "p") else NA_real_)]
+keep <- d$loan_amount <= 1e7
+la_rate <- cor(ir_o[keep], d$loan_amount[keep], use = "p"); la_appr <- cor(d$approved[keep], d$loan_amount[keep], use = "p")
+part2[, changed := ifelse(abs(now_rate - p2_rate) > 0.05 | abs(now_appr - p2_appr) > 0.05, "yes", "")]
+part2[, explanation := fcase(
+  var == "loan_amount", sprintf("No cleaning step changed it: the raw file gives %.3f and %.3f. The cleaned matrix keeps the 57 loans above $10,000,000 (cleaning step 11, kept and flagged). Without them: %.3f and %.3f, within 0.05 of Part 2, so the Part 2 screen most likely left those loans out (its exact rule was not recorded).", raw_rate, raw_appr, la_rate, la_appr),
+  var == "applicant_age", "Not the same measure: Part 2 turned the age bands into midpoints; cleaning step 19c decided against a numeric age, so the bands are compared with the correlation ratio here.",
+  changed == "yes", "UNDOCUMENTED: change not traced to a cleaning step",
+  default = "")]
+t_cmp <- part2[, .(Variable = item, `Measure now` = measure,
+                   `Part 2: with interest rate` = p2_rate, `Now: with interest rate` = round(now_rate, 3),
+                   `Part 2: with approved` = p2_appr, `Now: with approved` = round(now_appr, 3),
+                   `Raw file in R: with interest rate` = round(raw_rate, 3), `Raw file in R: with approved` = round(raw_appr, 3),
+                   `Changed by more than 0.05` = changed, `Cleaning step responsible` = explanation)]
+save_tab(t_cmp, "corr_compare_part2.csv", "6.4c. Correlations with the two targets: Part 2 screen vs cleaned data",
+         paste0("Now: interest rate uses ", sum(!is.na(ir_o)), " originated loans with a rate; approved uses ", nrow(decided),
+                " decided applications; each value uses the rows where the other variable is present. Variables with more than two categories use the correlation ratio, as in Part 2. Raw-file columns: numeric columns only, converted to numbers with no other cleaning."))
 
 # ---- One page with every table ---------------------------------------------------------
 md <- c("# Part 6 exploration tables", "",
