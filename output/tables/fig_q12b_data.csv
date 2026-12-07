@@ -1,0 +1,6 @@
+Rows,Decided applications (n),Approved (%),Originated loans with a rate (n),Median rate
+All decided applications,66815,75.3,46668,6.99
+Complete (all model variables present),56042,77.5,40715,6.99
+Incomplete (a model variable missing),10773,63.7,5953,7.04
+Debt-to-income missing,6897,73.4,4440,6.75
+Income at or below 0 in raw file,1484,48.9,646,7.875

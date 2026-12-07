@@ -1,0 +1,6 @@
+Loan amount (quintile of originated loans),Originated loans (n),25th percentile rate,Median rate,75th percentile rate
+$15K-$155K,10553,7.75,8.75,9.86
+$155K-$375K,8139,6.74,7.75,9.05
+$375K-$605K,9502,6.125,6.625,7.125
+$605K-$815K,9169,5.99,6.5,6.99
+over $815K,9305,6,6.625,7.125

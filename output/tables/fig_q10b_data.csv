@@ -1,0 +1,30 @@
+Loan purpose,Loan amount (quintile of originated loans),Originated loans (n),25th percentile rate,Median rate,75th percentile rate
+Home purchase,$15K-$155K,564,6.25,7.875,9.4
+Home purchase,$155K-$375K,2210,6.375,6.75,7.4365
+Home purchase,$375K-$605K,5737,6.125,6.625,6.999
+Home purchase,$605K-$815K,6555,6.125,6.5,6.99
+Home purchase,over $815K,6760,6.125,6.625,7.125
+Home improvement,$15K-$155K,4072,7.75,8,9.5
+Home improvement,$155K-$375K,1790,7.75,7.99,9.2475
+Home improvement,$375K-$605K,360,6.99,8.625,9.5
+Home improvement,$605K-$815K,51,6.99,8.85,9.5
+Home improvement,over $815K,74,6.99,7.90625,9.75
+Refinancing,$15K-$155K,445,7.375,7.99,9.11
+Refinancing,$155K-$375K,1005,6.375,6.99,8.2
+Refinancing,$375K-$605K,1653,5.75,6.125,6.875
+Refinancing,$605K-$815K,1633,5.625,5.999,6.5
+Refinancing,over $815K,1586,5.749,6.125,6.875
+Cash-out refinancing,$15K-$155K,2485,7.875,8.875,9.875
+Cash-out refinancing,$155K-$375K,2111,6.99,8,9.55
+Cash-out refinancing,$375K-$605K,1438,6.24,6.875,7.625
+Cash-out refinancing,$605K-$815K,823,5.99,6.5,7.25
+Cash-out refinancing,over $815K,712,6.2335,6.875,7.75
+Other purpose,$15K-$155K,2987,8.1125,9.3,10.5
+Other purpose,$155K-$375K,1018,7.62125,8.75,9.99
+Other purpose,$375K-$605K,299,6.99,7.6,9.25
+Other purpose,$605K-$815K,98,6.2125,7.49,9.67375
+Other purpose,over $815K,155,5.8,6.375,7.875
+Not applicable,$155K-$375K,5,7.375,7.5,7.75
+Not applicable,$375K-$605K,15,7.5,9.75,10.25
+Not applicable,$605K-$815K,9,7.5,7.875,9.75
+Not applicable,over $815K,18,7.40625,7.87,8.5625

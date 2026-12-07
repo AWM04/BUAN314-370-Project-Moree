@@ -276,6 +276,11 @@
 **What I did:** Applied the recommended Prompt 7.3 fixes: new report heat map (10 variables, one triangle, finding title, project style; the full 31-variable map renamed corr_heatmap_all), corrected the Figure 2 title, added loan counts to Figures 3 and 4, retitled Figure 4 around loan type, and fixed the Figure 6 title, labels, axis and a note on the 105 loans at 1.0%. No data changed. Made a before-and-after page in the scratch folder.
 **Files changed:** scripts/08_explore.R, scripts/10_figures.R, output/figures/ (corr_heatmap, corr_heatmap_all new, fig_q09, fig_q10a, fig_q05, fig_q01), output/tables/fig_corr_heatmap_data.csv (new), output/tables/fig_mappings.csv, documentation/figure_review.md, documentation/figure_notes.md, documentation/eda_plan.md, documentation/prompt_log.md
 
+### 2026-12-07: Figures for every Part 6 question, and expected vs found
+**Prompt:** "i like but i also want to make sure i have visualizations for the questions I addressed in an earlier part. DO you think we can create visualizations to show these and if tehre are differences in what i expected vs what we see address those"
+**What I did:** Added scripts/11_question_figures.R with 12 figures for the questions not yet drawn (Q2, Q3a-c, Q6, Q7, Q8a-b, Q10b, Q11, Q12a-b), each with my expectation in the subtitle and its data table; checked every number against the Part 6 tables. Wrote documentation/expected_vs_found.md comparing each expectation with the result (4 match, 1 matches with one exception, 1 close, 3 partly, 3 differ), without explaining causes. No data changed.
+**Files changed:** scripts/11_question_figures.R (new), output/figures/fig_q02 to fig_q12b (new, PNG and PDF), output/tables/fig_q02 to fig_q12b data tables (new), documentation/expected_vs_found.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

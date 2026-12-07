@@ -1,0 +1,9 @@
+Tract income level,Measure,Value,Rows (n)
+Low (under 50%),Approved (% of decided applications),70.99,1920
+Moderate (50-79%),Approved (% of decided applications),73.457,11536
+Middle (80-119%),Approved (% of decided applications),75.224,25876
+Upper (120%+),Approved (% of decided applications),76.538,27423
+Low (under 50%),Median interest rate (%),6.875,1240
+Moderate (50-79%),Median interest rate (%),6.95,7785
+Middle (80-119%),Median interest rate (%),6.99,18014
+Upper (120%+),Median interest rate (%),6.99,19621

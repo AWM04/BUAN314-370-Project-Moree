@@ -1,0 +1,9 @@
+Action taken,Counted as,Rows (n)
+Loan originated,Approved (approved = 1),46847
+Application approved but not accepted,Approved (approved = 1),3453
+Application denied,Denied (approved = 0),16515
+Application withdrawn by applicant,No lender decision (not used),13709
+Purchased loan,No lender decision (not used),7184
+File closed for incompleteness,No lender decision (not used),4888
+Preapproval request approved but not accepted,No lender decision (not used),187
+Preapproval request denied,No lender decision (not used),71
