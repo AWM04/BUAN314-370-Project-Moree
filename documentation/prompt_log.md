@@ -131,6 +131,11 @@
 **What I did:** Explained that double-clicking an .rds file makes R use load(), which only reads .RData files; the file is fine and opens with readRDS().
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Back to recomputing Q2b and Q9
+**Prompt:** "okay lets go back to recreating the outputs from the 2 questions"
+**What I did:** Gave one self-contained block of R lines (reading the downloaded .rds with readRDS) that recomputes Q2b and Q9's Conventional, >60% cell, with the expected output.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
