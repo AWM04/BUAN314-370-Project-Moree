@@ -71,6 +71,11 @@
 **What I did:** Added my sentence, word for word, to the "What I expect" column of sub-question 1.
 **Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
 
+### 2026-12-06: Revise expectation 1
+**Prompt:** "no lets change it then because we will not be able to check it"
+**What I did:** Removed "for those who have extreme credit" from expectation 1, because the public file has no credit scores to check it against. The rest of my sentence is unchanged.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
