@@ -1,0 +1,82 @@
+{
+  "note": "Made by scripts/09_figure_style.R. Use these colors in the HTML report so it matches the static figures.",
+  "categories": {
+    "lien_status": [
+      {
+        "data_label": "Secured by a first lien",
+        "short": "First lien",
+        "color": "#56B4E9"
+      },
+      {
+        "data_label": "Secured by a subordinate lien",
+        "short": "Subordinate lien",
+        "color": "#D55E00"
+      }
+    ],
+    "loan_purpose": [
+      {
+        "data_label": "Home purchase",
+        "short": "Home purchase",
+        "color": "#332288"
+      },
+      {
+        "data_label": "Home improvement",
+        "short": "Home improvement",
+        "color": "#88CCEE"
+      },
+      {
+        "data_label": "Refinancing",
+        "short": "Refinancing",
+        "color": "#44AA99"
+      },
+      {
+        "data_label": "Cash-out refinancing",
+        "short": "Cash-out refinancing",
+        "color": "#117733"
+      },
+      {
+        "data_label": "Other purpose",
+        "short": "Other purpose",
+        "color": "#999933"
+      },
+      {
+        "data_label": "Not applicable",
+        "short": "Not applicable",
+        "color": "#AA4499"
+      }
+    ],
+    "loan_type": [
+      {
+        "data_label": "Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)",
+        "short": "Conventional",
+        "color": "#0072B2"
+      },
+      {
+        "data_label": "Federal Housing Administration insured (FHA)",
+        "short": "FHA",
+        "color": "#E69F00"
+      },
+      {
+        "data_label": "Veterans Affairs guaranteed (VA)",
+        "short": "VA",
+        "color": "#009E73"
+      },
+      {
+        "data_label": "USDA Rural Housing Service or Farm Service Agency guaranteed (RHS or FSA)",
+        "short": "USDA/FSA",
+        "color": "#CC79A7"
+      }
+    ]
+  },
+  "fixed": {
+    "neutral": "#4D5A6B",
+    "text": "#222222",
+    "grid": "#E6E6E6",
+    "diverging": {
+      "negative": "#2166AC",
+      "zero": "#FFFFFF",
+      "positive": "#B2182B",
+      "missing": "#D9D9D9"
+    }
+  }
+}

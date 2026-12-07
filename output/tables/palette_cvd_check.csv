@@ -1,0 +1,13 @@
+Variable,Vision,Categories (n),Smallest Delta E between two categories,Easy to tell apart (Delta E 10 or more)
+loan_type,Normal vision,4,54,yes
+lien_status,Normal vision,2,114,yes
+loan_purpose,Normal vision,6,34.9,yes
+loan_type,Protanopia,4,22.5,yes
+lien_status,Protanopia,2,88.9,yes
+loan_purpose,Protanopia,6,24.7,yes
+loan_type,Deuteranopia,4,18.1,yes
+lien_status,Deuteranopia,2,101,yes
+loan_purpose,Deuteranopia,6,23.8,yes
+loan_type,Tritanopia,4,16.5,yes
+lien_status,Tritanopia,2,114.2,yes
+loan_purpose,Tritanopia,6,16.8,yes

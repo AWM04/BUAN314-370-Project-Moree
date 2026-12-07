@@ -236,6 +236,11 @@
 **What I did:** Recorded the six chosen findings (heat map, Q9, Q10a, Q5, Q4, Q1) with their numbers and planned chart forms at the end of documentation/eda_plan.md, then started Prompt 7.1.
 **Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
 
+### 2026-12-07: Prompt 7.1, one style and one palette
+**Prompt:** (continuing from "use the 6 ..."; Prompt 7.1 from the course guide)
+**What I did:** Wrote and ran scripts/09_figure_style.R: one figure style (white background, light gridlines, 6.5-inch width, slide-legible text) and one fixed color per category of loan type, lien position and loan purpose (Okabe-Ito and Tol muted palettes). Saved the colors for the HTML report (output/palette.json), a color-vision check (output/tables/palette_cvd_check.csv: smallest difference between categories Delta E 16.5 or more under protanopia, deuteranopia and tritanopia; all 12 checks pass the 10 mark) and a sample figure (output/figures/fig00_palette.png/.pdf).
+**Files changed:** scripts/09_figure_style.R (new), output/palette.json (new), output/tables/palette_cvd_check.csv (new), output/figures/fig00_palette.png and .pdf (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
