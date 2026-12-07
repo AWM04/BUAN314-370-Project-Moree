@@ -1,0 +1,9 @@
+The action taken on the covered loan or application [action_taken],Rows (n),Share of all rows (%),Counted in approval target as
+Loan originated,46847,50.5,approved = 1
+Application approved but not accepted,3453,3.7,approved = 1
+Application denied,16515,17.8,approved = 0
+Application withdrawn by applicant,13709,14.8,not used (no lender decision)
+File closed for incompleteness,4888,5.3,not used (no lender decision)
+Purchased loan,7184,7.7,not used (no lender decision)
+Preapproval request denied,71,0.1,not used (no lender decision)
+Preapproval request approved but not accepted,187,0.2,not used (no lender decision)

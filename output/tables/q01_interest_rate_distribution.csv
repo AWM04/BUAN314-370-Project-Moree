@@ -1,0 +1,2 @@
+Variable,Rows (n),Mean,Standard deviation,Minimum,25th percentile,Median,75th percentile,Maximum,1st percentile,99th percentile,Rows below 1st percentile (n),Rows below 1st percentile (%),Rows above 99th percentile (n),Rows above 99th percentile (%)
+The interest rate for the covered loan or application [interest_rate],46668,7.421,1.7,1,6.25,6.99,8.2,17.125,4.875,12.767,409,0.9,467,1

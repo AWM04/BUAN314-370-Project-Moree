@@ -1,0 +1,11 @@
+"Lien status of the property securing the covered loan, or in the case of an application, proposed to secure the covered loan [lien_status]","The amount of the covered loan, or the amount applied for [loan_amount], quintile of originated loans (US dollars)",Originated loans with a rate (n),Mean rate,25th percentile,Median rate,75th percentile,Under 30 rows
+Secured by a first lien,Q1 [15000 to 155000],1026,7.766,6.625,7.5,8.875,""
+Secured by a first lien,Q2 (155000 to 375000],3847,6.977,6.25,6.75,7.375,""
+Secured by a first lien,Q3 (375000 to 605000],8725,6.632,6,6.5,7,""
+Secured by a first lien,Q4 (605000 to 815000],9069,6.539,5.99,6.499,6.99,""
+Secured by a first lien,Q5 (815000 to 2650005000],9210,6.757,6,6.625,7.125,""
+Secured by a subordinate lien,Q1 [15000 to 155000],9527,8.993,7.875,8.775,9.95,""
+Secured by a subordinate lien,Q2 (155000 to 375000],4292,8.859,7.75,8.75,9.75,""
+Secured by a subordinate lien,Q3 (375000 to 605000],777,8.681,7.49,8.75,9.6,""
+Secured by a subordinate lien,Q4 (605000 to 815000],100,8.748,7.75,8.8,9.3,""
+Secured by a subordinate lien,Q5 (815000 to 2650005000],95,8.501,7.25,8.5,9.5,""

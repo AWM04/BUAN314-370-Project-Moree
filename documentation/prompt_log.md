@@ -64,6 +64,119 @@
 ### 2026-12-07: Readiness for Part 6
 **Prompt:** "are we good to start part 6?"
 **What I did:** Checked status: Part 5 complete, validation 15 of 15 pass, merged to main. Answered yes.
+### 2026-12-06: Start Part 6 (Prompt 6.1, exploration plan)
+**Prompt:** "start Part 6" (asked in the project chat; follow the course guide step by step)
+**What I did:** Drafted 12 sub-questions from the descriptive problem statement (one-, two- and three-variable, place, and missing values) in documentation/eda_plan.md, with the rows and groupings each would use and the statement words each serves. Ran no analysis; the "What I expect" and "What I found" columns are blank for me.
+**Files changed:** documentation/eda_plan.md (new), documentation/prompt_log.md
+
+### 2026-12-06: Keep the 12 sub-questions
+**Prompt:** "i like the questions we have after this i will give you my predictions/expectations to add"
+**What I did:** Kept all 12 sub-questions unchanged; waiting for my expectations and my answer on the three table groupings.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Approve the three table groupings
+**Prompt:** "yes teh table groupings should work"
+**What I did:** Recorded my approval of the three groupings used only in the Part 6 summary tables (publisher's debt-to-income categories, loan-amount quintiles, four census tract income levels).
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
+### 2026-12-06: Expectation for sub-question 1
+**Prompt:** "1. I think the rate will range from 4%-12% depending on the type of loan and there will be some unusual values for those who have extreme credit."
+**What I did:** Added my sentence, word for word, to the "What I expect" column of sub-question 1.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
+### 2026-12-06: Revise expectation 1
+**Prompt:** "no lets change it then because we will not be able to check it"
+**What I did:** Removed "for those who have extreme credit" from expectation 1, because the public file has no credit scores to check it against. The rest of my sentence is unchanged.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
+### 2026-12-06: Expectations for sub-questions 2 to 12
+**Prompt:** "2. I think that roughly 80% of applicants will be approved. 3. I think conventional loans will be roughly 75% with the others split relatively evenly. I think the primary loan purpose will be for home purchases and the lien position will be first lien. I think loan amount will be right skewed and  debt-to-income will be bunched. 4. Yes i believe approval rates will differ by loan type, purpose, and position. 5. Yes I believe interest rate will also differ by these factors. 6. I think that there will be a u shaped relationship between interest rate and loan amount meaning that loan amounts in the middle get the best rates. 7. I think there will be a slightly positive relationship between debt-to-income and interest rates. 8. I think that in low debt-to-income categories approval rates are moderately stable but in high debt-to-income categories there will be significant difference in approval rates. 9. I believe it will only hold overall. 10. No the pattern will only hold overall. 11. I believe in low to moderate income areas the rates will differ the most. 12. Missing and unusual entries—such as 1111 exemption codes, NAs on unoriginated applications, binned DTI ranges, etc —occur systematically rather than at random and will heavily distort both approval rates and average interest rates unless properly cleaned and filtered out before analysis."
+**What I did:** Added each sentence, word for word, to the "What I expect" column of sub-questions 2 to 12. Every row now has an expectation.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
+### 2026-12-06: Prompt 6.2, compute the answer tables
+**Prompt:** (continuing Part 6 after my expectations were added; Prompt 6.2 from the course guide)
+**What I did:** Wrote and ran scripts/08_explore.R, which reads the processed data (changes nothing) and saves 19 summary tables for the 12 sub-questions in output/tables (qNN_*.csv) plus one page with all of them (output/tables/eda_tables.md). Every mean, median and percentage has its count; groups under 30 rows are flagged; headings use the codebook labels. Numbers only, no charts, no interpretation.
+**Files changed:** scripts/08_explore.R (new), output/tables/ (19 CSV files and eda_tables.md, new), documentation/prompt_log.md
+
+### 2026-12-06: Why the tables have no interpretation
+**Prompt:** "why do these not have interpretation?"
+**What I did:** Explained that Prompt 6.2 and the project rules ask for numbers only; the interpretation is mine to write in the "What I found" column, and Prompt 6.3 then challenges it.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Next step in Part 6
+**Prompt:** "so is my next step writing the what I found statements?"
+**What I did:** Explained the order: pick two tables for the Prompt 6.2 spreadsheet check, then write "What I found", then Prompts 6.3 and 6.4.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Prompt 6.2 check, recompute a cell of Q2b and Q9
+**Prompt:** "okay lets do Q2b and Q9"
+**What I did:** Gave step-by-step spreadsheet instructions (filters and COUNTIFS formulas on data/processed/hmda_clean.csv) to recompute Q2b's approved share (50,300 of 66,815 = 75.3%) and Q9's Conventional, >60% cell (417 of 5,208 = 8.0%); confirmed both numbers by reading the CSV the way a spreadsheet does.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Run the Q2b and Q9 check in R
+**Prompt:** "i will run it in R not excel"
+**What I did:** Gave R lines to paste into the RStudio console that filter the processed data and recompute Q2b (50,300 of 66,815 = 75.3%) and Q9's Conventional, >60% cell (417 of 5,208 = 8.0%); ran them first to confirm the output.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Expected output of the R check
+**Prompt:** "what should i see"
+**What I did:** Showed the six numbers the console prints for the Q2b and Q9 check (66815, 50300, 75.3, 5208, 417, 8) and what each means.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: How someone else would reproduce the Q2b and Q9 check
+**Prompt:** "okay say i was doing this from a clean r script like I was someone else, what would i do to reporduce these results"
+**What I did:** Checked which data files are in GitHub (raw CSV and hmda_clean.rds are) and how the scripts depend on each other, then gave the steps: clone, open the .Rproj, install data.table, and either run the check on the saved .rds or rebuild it with scripts 04, 05, 06 and 08 first.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Does someone else need the raw data from GitHub?
+**Prompt:** "would i not need to get raw data from github?"
+**What I did:** Explained that cloning the repository already downloads data/raw/county_06073.csv (35 MB, in GitHub since commit a734b04); only the 139 MB processed CSV copy is left out, and scripts/05_clean_data.R rebuilds it.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Is the cleaned data in GitHub?
+**Prompt:** "so someone gets my cleaned data even though it is not in the github?"
+**What I did:** Checked GitHub's main branch: the cleaned data (hmda_clean.rds) is there; only the larger CSV copy of the same data is left out, and script 05 recreates it.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Error opening the downloaded .rds file
+**Prompt:** "when i click on the raw link i am seeing this" (screenshot: load() error "bad restore file magic number")
+**What I did:** Explained that double-clicking an .rds file makes R use load(), which only reads .RData files; the file is fine and opens with readRDS().
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Back to recomputing Q2b and Q9
+**Prompt:** "okay lets go back to recreating the outputs from the 2 questions"
+**What I did:** Gave one self-contained block of R lines (reading the downloaded .rds with readRDS) that recomputes Q2b and Q9's Conventional, >60% cell, with the expected output.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Q2b and Q9 check passed
+**Prompt:** "no i mean i got the same output as you"
+**What I did:** Recorded in the exploration plan that my R recomputation matched both cells (Q2b: 50,300 of 66,815 = 75.3%; Q9 Conventional >60%: 417 of 5,208 = 8.0%). Prompt 6.2 is complete.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
+### 2026-12-06: Show the tables page and questions again
+**Prompt:** "please show me the tables page and questions again so i can repsond"
+**What I did:** Re-sent the exploration plan and the tables page, and listed the 12 questions with the table files that answer each.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Draft the "What I found" sentences
+**Prompt:** "can you answer these questions detailing what we have here or do anything to miniimize my writing. It is a lot to write"
+**What I did:** Drafted one factual sentence per sub-question (number, comparison, count, and whether it matched my expectation) from the output/tables files, for me to edit and approve. Nothing written into the plan yet.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Do the findings need reasons why?
+**Prompt:** "did we need reasons why here?"
+**What I did:** Explained that the course defines a finding as a number plus a comparison, so no reasons are needed in "What I found"; possible explanations are tested in Prompt 6.3.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-06: Use the drafted findings
+**Prompt:** "okay l;ets use"
+**What I did:** Put the 12 approved "What I found" sentences, word for word as drafted, into the plan, with a note that they were drafted from output/tables and approved by me.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
+### 2026-12-06: Break and merge
+**Prompt:** "i think i want to break here for now. Can you make sure to merge everything into the github for me and save all progress"
+**What I did:** Merged the Part 6 work (plan, expectations, findings, scripts/08_explore.R, 19 tables) and the two prompt-log entries from the previous working branch into main, and pushed. Next step when I return: Prompt 6.3.
 **Files changed:** documentation/prompt_log.md
 
 ## Loops back from Part 2
