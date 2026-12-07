@@ -186,6 +186,11 @@
 **What I did:** Showed the uncommitted change RStudio made to buan314-370-project-moree.Rproj: two added settings lines (RnwWeave: Sweave, LaTeX: pdfLaTeX). Left it uncommitted.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Merge everything now, including the two PDFs
+**Prompt:** "I want everything merged right now and yes we can add prompt log and proposal notes"
+**What I did:** Read both PDFs in full first (repository is public): no email, phone, address or keys, only my first name. Added "BUAN 314 Prompt Log.pdf", "BUAN 314 Proposal Notes.pdf" and RStudio's two-line .Rproj change, then merged into main and pushed.
+**Files changed:** BUAN 314 Prompt Log.pdf (new), BUAN 314 Proposal Notes.pdf (new), buan314-370-project-moree.Rproj, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
