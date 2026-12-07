@@ -1,0 +1,2 @@
+Pair,Rows (n),Correlation (Pearson),Correlation with log10 of loan amount
+"The interest rate for the covered loan or application [interest_rate] with The amount of the covered loan, or the amount applied for [loan_amount]",46668,-0.016,-0.487

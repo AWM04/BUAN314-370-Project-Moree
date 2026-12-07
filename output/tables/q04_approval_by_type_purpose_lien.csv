@@ -1,0 +1,13 @@
+Variable,Group,Decided applications (n),Approved (n),Approved (%),Under 30 rows
+The type of covered loan or application [loan_type],"Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)",56354,41657,73.9,""
+The type of covered loan or application [loan_type],Federal Housing Administration insured (FHA),4256,3340,78.5,""
+The type of covered loan or application [loan_type],Veterans Affairs guaranteed (VA),6182,5285,85.5,""
+The type of covered loan or application [loan_type],USDA Rural Housing Service or Farm Service Agency guaranteed (RHS or FSA),23,18,78.3,FLAG
+The purpose of covered loan or application [loan_purpose],Home purchase,26417,23115,87.5,""
+The purpose of covered loan or application [loan_purpose],Home improvement,10723,6984,65.1,""
+The purpose of covered loan or application [loan_purpose],Refinancing,8793,6890,78.4,""
+The purpose of covered loan or application [loan_purpose],Cash-out refinancing,11266,8083,71.7,""
+The purpose of covered loan or application [loan_purpose],Other purpose,9558,5180,54.2,""
+The purpose of covered loan or application [loan_purpose],Not applicable,58,48,82.8,""
+"Lien status of the property securing the covered loan, or in the case of an application, proposed to secure the covered loan [lien_status]",Secured by a first lien,40924,34061,83.2,""
+"Lien status of the property securing the covered loan, or in the case of an application, proposed to secure the covered loan [lien_status]",Secured by a subordinate lien,25891,16239,62.7,""

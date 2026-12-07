@@ -81,6 +81,11 @@
 **What I did:** Added each sentence, word for word, to the "What I expect" column of sub-questions 2 to 12. Every row now has an expectation.
 **Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
 
+### 2026-12-06: Prompt 6.2, compute the answer tables
+**Prompt:** (continuing Part 6 after my expectations were added; Prompt 6.2 from the course guide)
+**What I did:** Wrote and ran scripts/08_explore.R, which reads the processed data (changes nothing) and saves 19 summary tables for the 12 sub-questions in output/tables (qNN_*.csv) plus one page with all of them (output/tables/eda_tables.md). Every mean, median and percentage has its count; groups under 30 rows are flagged; headings use the codebook labels. Numbers only, no charts, no interpretation.
+**Files changed:** scripts/08_explore.R (new), output/tables/ (19 CSV files and eda_tables.md, new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

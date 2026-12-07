@@ -1,0 +1,6 @@
+"Percentage of tract median family income compared to MSA/MD median family income [tract_to_msa_income_percentage], level",Census tracts (n),Decided applications (n),Approved (n),Approved (%),Under 30 rows,Originated loans with a rate (n),Mean rate,25th percentile,Median rate,75th percentile
+(missing),1,60,9,15,"",8,7.269,6.2,7.188,8.295
+1 Low (under 50%),52,1920,1363,71,"",1240,7.405,6.25,6.875,8.131
+2 Moderate (50% to under 80%),165,11536,8474,73.5,"",7785,7.362,6.24,6.95,8.125
+3 Middle (80% to under 120%),260,25876,19465,75.2,"",18014,7.458,6.25,6.99,8.25
+4 Upper (120% or more),249,27423,20989,76.5,"",19621,7.412,6.25,6.99,8.125

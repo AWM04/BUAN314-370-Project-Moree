@@ -1,0 +1,13 @@
+Variable,Group,Originated loans with a rate (n),Mean rate,25th percentile,Median rate,75th percentile,Under 30 rows
+The type of covered loan or application [loan_type],"Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)",38538,7.719,6.578,7.25,8.75,""
+The type of covered loan or application [loan_type],Federal Housing Administration insured (FHA),3160,6.209,5.75,6.2,6.625,""
+The type of covered loan or application [loan_type],Veterans Affairs guaranteed (VA),4955,5.89,5.625,5.99,6.25,""
+The type of covered loan or application [loan_type],USDA Rural Housing Service or Farm Service Agency guaranteed (RHS or FSA),15,3.55,1,1,6.25,FLAG
+The purpose of covered loan or application [loan_purpose],Home purchase,21826,6.736,6.125,6.625,7.125,""
+The purpose of covered loan or application [loan_purpose],Home improvement,6347,8.563,7.75,7.999,9.387,""
+The purpose of covered loan or application [loan_purpose],Refinancing,6322,6.658,5.75,6.25,7.125,""
+The purpose of covered loan or application [loan_purpose],Cash-out refinancing,7569,8.017,6.625,7.75,9.25,""
+The purpose of covered loan or application [loan_purpose],Other purpose,4557,9.17,7.875,9,10.2,""
+The purpose of covered loan or application [loan_purpose],Not applicable,47,8.417,7.438,7.99,9.75,""
+"Lien status of the property securing the covered loan, or in the case of an application, proposed to secure the covered loan [lien_status]",Secured by a first lien,31877,6.72,6.03,6.624,7.125,""
+"Lien status of the property securing the covered loan, or in the case of an application, proposed to secure the covered loan [lien_status]",Secured by a subordinate lien,14791,8.933,7.75,8.75,9.86,""
