@@ -266,6 +266,11 @@
 **What I did:** Marked documentation/figure_notes.md as approved (removed the DRAFT line).
 **Files changed:** documentation/figure_notes.md, documentation/prompt_log.md
 
+### 2026-12-07: Start Prompt 7.3 figure review
+**Prompt:** "go"
+**What I did:** Reviewed all six saved figures against the course figure standards and the four mapping questions; listed up to five problems per figure with what a reader would misread, and whether another chart form would help. Changed no figure.
+**Files changed:** documentation/figure_review.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
