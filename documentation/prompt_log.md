@@ -141,6 +141,11 @@
 **What I did:** Recorded in the exploration plan that my R recomputation matched both cells (Q2b: 50,300 of 66,815 = 75.3%; Q9 Conventional >60%: 417 of 5,208 = 8.0%). Prompt 6.2 is complete.
 **Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
 
+### 2026-12-06: Show the tables page and questions again
+**Prompt:** "please show me the tables page and questions again so i can repsond"
+**What I did:** Re-sent the exploration plan and the tables page, and listed the 12 questions with the table files that answer each.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
