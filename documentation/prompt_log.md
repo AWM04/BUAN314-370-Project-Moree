@@ -86,6 +86,11 @@
 **What I did:** Wrote and ran scripts/08_explore.R, which reads the processed data (changes nothing) and saves 19 summary tables for the 12 sub-questions in output/tables (qNN_*.csv) plus one page with all of them (output/tables/eda_tables.md). Every mean, median and percentage has its count; groups under 30 rows are flagged; headings use the codebook labels. Numbers only, no charts, no interpretation.
 **Files changed:** scripts/08_explore.R (new), output/tables/ (19 CSV files and eda_tables.md, new), documentation/prompt_log.md
 
+### 2026-12-06: Why the tables have no interpretation
+**Prompt:** "why do these not have interpretation?"
+**What I did:** Explained that Prompt 6.2 and the project rules ask for numbers only; the interpretation is mine to write in the "What I found" column, and Prompt 6.3 then challenges it.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
