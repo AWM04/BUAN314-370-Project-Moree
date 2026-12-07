@@ -106,6 +106,11 @@
 **What I did:** Gave R lines to paste into the RStudio console that filter the processed data and recompute Q2b (50,300 of 66,815 = 75.3%) and Q9's Conventional, >60% cell (417 of 5,208 = 8.0%); ran them first to confirm the output.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Expected output of the R check
+**Prompt:** "what should i see"
+**What I did:** Showed the six numbers the console prints for the Q2b and Q9 check (66815, 50300, 75.3, 5208, 417, 8) and what each means.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
