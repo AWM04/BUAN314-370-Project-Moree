@@ -1,0 +1,5 @@
+Loan type,Lien position,Originated loans (n),25th percentile rate,Median rate,75th percentile rate
+Conventional,First lien,23757,6.25,6.75,7.3
+Conventional,Subordinate lien,14781,7.75,8.75,9.86
+FHA,First lien,3160,5.75,6.1995,6.625
+VA,First lien,4955,5.625,5.99,6.25

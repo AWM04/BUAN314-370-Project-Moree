@@ -1,0 +1,11 @@
+Lien position,Loan amount (quintile of originated loans),Originated loans (n),25th percentile rate,Median rate,75th percentile rate
+First lien,$15K-$155K,1026,6.625,7.5,8.87475
+First lien,$155K-$375K,3847,6.25,6.75,7.375
+First lien,$375K-$605K,8725,6,6.5,7
+First lien,$605K-$815K,9069,5.99,6.499,6.99
+First lien,over $815K,9210,6,6.625,7.125
+Subordinate lien,$15K-$155K,9527,7.875,8.775,9.95
+Subordinate lien,$155K-$375K,4292,7.75,8.75,9.75
+Subordinate lien,$375K-$605K,777,7.49,8.75,9.6
+Subordinate lien,$605K-$815K,100,7.75,8.8,9.3
+Subordinate lien,over $815K,95,7.25,8.5,9.5

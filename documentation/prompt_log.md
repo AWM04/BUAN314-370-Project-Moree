@@ -241,6 +241,11 @@
 **What I did:** Wrote and ran scripts/09_figure_style.R: one figure style (white background, light gridlines, 6.5-inch width, slide-legible text) and one fixed color per category of loan type, lien position and loan purpose (Okabe-Ito and Tol muted palettes). Saved the colors for the HTML report (output/palette.json), a color-vision check (output/tables/palette_cvd_check.csv: smallest difference between categories Delta E 16.5 or more under protanopia, deuteranopia and tritanopia; all 12 checks pass the 10 mark) and a sample figure (output/figures/fig00_palette.png/.pdf).
 **Files changed:** scripts/09_figure_style.R (new), output/palette.json (new), output/tables/palette_cvd_check.csv (new), output/figures/fig00_palette.png and .pdf (new), documentation/prompt_log.md
 
+### 2026-12-07: Prompt 7.2, prototype the five figures
+**Prompt:** "okay i like these" (approving the five drafted finding titles)
+**What I did:** Wrote and ran scripts/10_figures.R, which loads the project style and saves five figures as PNG and PDF, 6.5 inches wide, named after their sub-questions (fig_q09, fig_q10a, fig_q05, fig_q04, fig_q01), each with my approved title, plain-language axis labels with units, and a caption with source and row count. Saved the summary table behind each figure (output/tables/fig_*_data.csv) and the variable-to-element mapping (output/tables/fig_mappings.csv). USDA/FSA loans are left out of fig_q09 and fig_q05 (under 30 rows per group), as the captions say.
+**Files changed:** scripts/10_figures.R (new), output/figures/fig_q09, fig_q10a, fig_q05, fig_q04, fig_q01 (.png and .pdf, new), output/tables/fig_*_data.csv and fig_mappings.csv (new), output/tables/palette_cvd_check.csv (rewritten, same values), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

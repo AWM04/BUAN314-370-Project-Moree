@@ -1,0 +1,6 @@
+Figure,x axis,y axis,Color,Size,Shape,Panels
+fig_q09,debt-to-income category (ordered category),approval % (number),loan type (unordered category),none,none,none (overlay)
+fig_q10a,"loan-amount quintile (ordered category, from a number)","median interest rate (number), with 25th-75th percentile bars",lien position (unordered category; repeats the panels),none,none,lien position
+fig_q05,loan type (unordered category),interest rate (number),lien position (unordered category),none,none,none (side by side within each loan type)
+fig_q04,approval % (number),"loan purpose (unordered category, sorted by approval %)",loan purpose (repeats the y axis),none,none,none
+fig_q01,"interest rate (number, continuous)",count of loans (number),none (one neutral color),none,none,none
