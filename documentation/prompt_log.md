@@ -246,6 +246,11 @@
 **What I did:** Wrote and ran scripts/10_figures.R, which loads the project style and saves five figures as PNG and PDF, 6.5 inches wide, named after their sub-questions (fig_q09, fig_q10a, fig_q05, fig_q04, fig_q01), each with my approved title, plain-language axis labels with units, and a caption with source and row count. Saved the summary table behind each figure (output/tables/fig_*_data.csv) and the variable-to-element mapping (output/tables/fig_mappings.csv). USDA/FSA loans are left out of fig_q09 and fig_q05 (under 30 rows per group), as the captions say.
 **Files changed:** scripts/10_figures.R (new), output/figures/fig_q09, fig_q10a, fig_q05, fig_q04, fig_q01 (.png and .pdf, new), output/tables/fig_*_data.csv and fig_mappings.csv (new), output/tables/palette_cvd_check.csv (rewritten, same values), documentation/prompt_log.md
 
+### 2026-12-07: Put both lien positions on one loan-amount axis
+**Prompt:** "for the first lien and subordinate lien can we merge them onto the same loan amount"
+**What I did:** Changed fig_q10a from two side-by-side panels to one panel with both lien positions overlaid on the same loan-amount axis (colors from the project palette, slightly nudged so the bars do not cover each other, legend added). Updated the mapping table.
+**Files changed:** scripts/10_figures.R, output/figures/fig_q10a_rate_by_loan_amount_lien.png and .pdf, output/tables/fig_mappings.csv, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

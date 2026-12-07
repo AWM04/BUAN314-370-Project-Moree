@@ -53,17 +53,18 @@ f3 <- orig[, .(n = .N, q25 = quantile(interest_rate, .25, names = FALSE), median
 f3[, lien := short_name("lien_status", lien_status)]
 show_data(f3[order(lien, quintile), .(`Lien position` = lien, `Loan amount (quintile of originated loans)` = quintile, `Originated loans (n)` = n,
                                       `25th percentile rate` = q25, `Median rate` = median, `75th percentile rate` = q75)], "fig_q10a")
+# Both lien positions overlaid on one loan-amount axis (Austin, 2026-12-07); nudged apart so the bars do not hide each other
+dodge <- position_dodge(width = 0.35)
 p3 <- ggplot(f3, aes(quintile, median, colour = lien, group = lien)) +
-  geom_errorbar(aes(ymin = q25, ymax = q75), width = 0.15, linewidth = 0.5) +
-  geom_line(linewidth = 0.8) + geom_point(size = 2.2) +
-  facet_wrap(~lien, nrow = 1) +
-  scale_colour_project("lien_status", guide = "none") +
+  geom_errorbar(aes(ymin = q25, ymax = q75), width = 0.2, linewidth = 0.5, position = dodge) +
+  geom_line(linewidth = 0.8, position = dodge) + geom_point(size = 2.2, position = dodge) +
+  scale_colour_project("lien_status", name = "Lien position") +
   scale_y_continuous(labels = function(x) paste0(x, "%")) +
   labs(title = "Bigger first-lien loans get lower rates; subordinate-lien rates stay near 8.75%",
        subtitle = "Median interest rate; bars span the middle half of rates (25th to 75th percentile)",
        x = "Loan amount (US dollars, five equal-sized groups of originated loans)", y = "Interest rate (%)",
        caption = paste0("Rows: ", fmt(nrow(orig)), " originated loans with an interest rate. Smallest group: ", fmt(min(f3$n)), " loans.\n", src)) +
-  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+  theme(axis.text.x = element_text(angle = 0))
 save_figure(p3, "fig_q10a_rate_by_loan_amount_lien", height = 4.4)
 
 # ---- Figure 4 (Q5): rate by loan type and lien position (box plot) ----------------------
@@ -130,9 +131,9 @@ mapping <- data.table(
                "loan type (unordered category)", "approval % (number)", "interest rate (number, continuous)"),
   `y axis` = c("approval % (number)", "median interest rate (number), with 25th-75th percentile bars",
                "interest rate (number)", "loan purpose (unordered category, sorted by approval %)", "count of loans (number)"),
-  Color = c("loan type (unordered category)", "lien position (unordered category; repeats the panels)",
+  Color = c("loan type (unordered category)", "lien position (unordered category)",
             "lien position (unordered category)", "loan purpose (repeats the y axis)", "none (one neutral color)"),
   Size = "none", Shape = "none",
-  Panels = c("none (overlay)", "lien position", "none (side by side within each loan type)", "none", "none"))
+  Panels = c("none (overlay)", "none (overlay)", "none (side by side within each loan type)", "none", "none"))
 fwrite(mapping, "output/tables/fig_mappings.csv")
 cat("\nMappings:\n"); print(mapping)
