@@ -66,6 +66,11 @@
 **What I did:** Recorded my approval of the three groupings used only in the Part 6 summary tables (publisher's debt-to-income categories, loan-amount quintiles, four census tract income levels).
 **Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
 
+### 2026-12-06: Expectation for sub-question 1
+**Prompt:** "1. I think the rate will range from 4%-12% depending on the type of loan and there will be some unusual values for those who have extreme credit."
+**What I did:** Added my sentence, word for word, to the "What I expect" column of sub-question 1.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
