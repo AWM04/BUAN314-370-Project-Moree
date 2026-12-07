@@ -51,6 +51,11 @@
 **What I did:** Merged the working branch (Part 5.5 validation, 15 of 15 tests pass) into main and pushed.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Question about the number of columns
+**Prompt:** "i worry a bit about having so many columns in the data, do you think this could be a problem?"
+**What I did:** Answered in the thread. 109 columns is not a problem for the models, because the 0.1 correlation rule picks the predictors. I proposed a later, approval-gated script that saves a slimmer analysis file and leaves the full file unchanged.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
