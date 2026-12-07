@@ -191,6 +191,11 @@
 **What I did:** Read both PDFs in full first (repository is public): no email, phone, address or keys, only my first name. Added "BUAN 314 Prompt Log.pdf", "BUAN 314 Proposal Notes.pdf" and RStudio's two-line .Rproj change, then merged into main and pushed.
 **Files changed:** BUAN 314 Prompt Log.pdf (new), BUAN 314 Proposal Notes.pdf (new), buan314-370-project-moree.Rproj, documentation/prompt_log.md
 
+### 2026-12-07: Start Prompt 6.3
+**Prompt:** "okay I am ready to get started on 6.3"
+**What I did:** Explained what Prompt 6.3 needs from me (one question number and my own interpretation of its pattern) and suggested Q4, Q8 or Q9.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
