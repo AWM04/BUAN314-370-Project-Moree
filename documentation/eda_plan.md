@@ -53,3 +53,13 @@ Drafted 2026-12-06 for Prompt 6.1. No analysis has been run yet. The last two co
 | 12 | missing and unusual values | "approval rates (% of decided applications)" and "interest rates", which both depend on which rows have values |
 
 The correlation matrix (Prompt 6.4) is a separate step and is not one of these sub-questions.
+
+## Check of the answer tables (Prompt 6.2, Verify)
+
+On 2026-12-06 Austin recomputed one cell from each of two tables of his choosing by filtering the processed data in R (readRDS, subset, nrow, mean), outside the exploration script. Both matched:
+
+| Table | Cell | Table value | Austin's recomputation |
+| --- | --- | --- | --- |
+| output/tables/q02b_approval_share.csv | Approved = 1 | 50,300 of 66,815 decided applications, 75.3% | 50,300 of 66,815, 75.3% |
+| output/tables/q09_approval_by_dti_within_loan_type.csv | Conventional, debt-to-income >60% | 417 of 5,208 approved, 8.0% | 417 of 5,208, 8.0% |
+
