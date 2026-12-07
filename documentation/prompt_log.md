@@ -156,6 +156,11 @@
 **What I did:** Explained that the course defines a finding as a number plus a comparison, so no reasons are needed in "What I found"; possible explanations are tested in Prompt 6.3.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-06: Use the drafted findings
+**Prompt:** "okay l;ets use"
+**What I did:** Put the 12 approved "What I found" sentences, word for word as drafted, into the plan, with a note that they were drafted from output/tables and approved by me.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
