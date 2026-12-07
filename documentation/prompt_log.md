@@ -196,6 +196,11 @@
 **What I did:** Explained what Prompt 6.3 needs from me (one question number and my own interpretation of its pattern) and suggested Q4, Q8 or Q9.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Are the What I found lines in the plan?
+**Prompt:** "i do not see the added what I found lines did we add those?"
+**What I did:** Checked: all 12 findings are in documentation/eda_plan.md on my computer and on GitHub (commit c1b36d3). The copy sent earlier predated them; re-sent the current file.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
