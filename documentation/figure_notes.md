@@ -1,15 +1,15 @@
 # Figure notes: what each figure shows
 
-Approved by Austin on 2026-12-07. Written by Claude at Austin's request ("I want to make sure that descriptions of what we learn from these images go along with them"). These notes go beside the figures in the LaTeX report, the slides and the HTML report.
+Approved by Austin on 2026-12-07; file paths and "look first at" lines for Figures 1 and 4 updated after the Prompt 7.3 fixes, takeaways unchanged. Written by Claude at Austin's request ("I want to make sure that descriptions of what we learn from these images go along with them"). These notes go beside the figures in the LaTeX report, the slides and the HTML report.
 
 Each note has the one-sentence takeaway (the Part 7 checkpoint asks for one per figure), the numbers behind it with their counts, the comparison the eye should make first, and what the figure cannot show. The numbers come from the tables named in each note. No note says why a pattern exists: these figures describe 2024 applications and cannot show cause.
 
 ## Figure 1. Correlation heat map
 
-- **File:** output/figures/corr_heatmap.png / .pdf (scripts/08_explore.R). Table: output/tables/corr_matrix.csv.
+- **File:** output/figures/corr_heatmap.png / .pdf (scripts/10_figures.R; report version with the two targets and the 8 applicant and loan variables, one triangle). Table: output/tables/fig_corr_heatmap_data.csv. All 31 numeric variables: output/figures/corr_heatmap_all.png (scripts/08_explore.R), table output/tables/corr_matrix.csv.
 - **Takeaway:** Among the numeric variables available when an application is turned in, none moves closely with interest rate or approval; the strongest are intro rate period with interest rate (−0.559) and debt-to-income with approval (−0.319).
-- **Numbers:** interest rate with intro rate period −0.559 (12,051 originated loans), with loan term −0.291 (45,965), with loan-to-value −0.176 (44,447). Approved with debt-to-income −0.319 (59,918 decided applications), with has co-applicant 0.120 (66,672). Rate spread correlates 0.851 with interest rate (41,377) but is recorded after the decision and is never used as a predictor.
-- **Look first at:** the top two rows (interest rate and approved) across the columns.
+- **Numbers:** interest rate with intro rate period −0.559 (12,051 originated loans), with loan term −0.291 (45,965), with loan-to-value −0.176 (44,447). Approved with debt-to-income −0.319 (59,918 decided applications), with has co-applicant 0.120 (66,672; in the appendix version only). Rate spread correlates 0.851 with interest rate (41,377) but is recorded after the decision and is never used as a predictor.
+- **Look first at:** the first two columns (interest rate and approved) down the rows.
 - **Cannot show:** relationships with categories such as lien position or loan purpose (not numeric, so not in the matrix; see Figures 3 to 5), curved relationships, or cause.
 
 ## Figure 2 (Q9). Approval by debt-to-income within loan type
@@ -30,10 +30,12 @@ Each note has the one-sentence takeaway (the Part 7 checkpoint asks for one per 
 
 ## Figure 4 (Q5). Interest rate by loan type and lien position
 
+- **Title (after the Prompt 7.3 review):** "VA and FHA loans carry lower rates than conventional loans".
+
 - **File:** output/figures/fig_q05_rate_by_loan_type_lien.png / .pdf. Table: output/tables/fig_q05_data.csv.
 - **Takeaway:** Conventional subordinate-lien loans have a median rate of 8.75%, about 2 points above conventional first liens (6.75%), and FHA and VA first liens are lower still (6.2% and 5.99%).
 - **Numbers:** medians: conventional first lien 6.75% (23,757 loans), conventional subordinate lien 8.75% (14,781), FHA first lien 6.2% (3,160), VA first lien 5.99% (4,955). FHA and VA have no subordinate-lien loans in the data.
-- **Look first at:** the two conventional boxes side by side.
+- **Look first at:** the medians of the first-lien boxes from left to right (conventional, FHA, VA), then the conventional subordinate box beside its first-lien box.
 - **Cannot show:** differences in borrowers between loan types; USDA/FSA (15 loans) is not drawn.
 
 ## Figure 5 (Q4). Approval rate by loan purpose

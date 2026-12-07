@@ -6,6 +6,8 @@ Numbers come from the figure data tables in output/tables (fig_*_data.csv) and f
 
 Problem codes (H1, D1 and so on) are used to pick fixes.
 
+**Fixes chosen (Austin, 2026-12-07, "your pick"):** H1, H2, D1, R1, L1, B1. Done in the same pass because they came with those: H3 and H4 (the new heat map), R2, R3 and R5 (the Figure 6 labels and axis), R4 as a caption note only (no rows removed), B2 (counts under each loan type). Not changed: D2, D3, D4, L2, B3, B4, P1, P2, P3, H5 (H5 is solved by leaving those variables out of the report heat map). Before images: scratch/fig_before (not in git); side-by-side page: scratch/figures_before_after.html.
+
 ---
 
 ## Figure 1. Correlation heat map (corr_heatmap.png, scripts/08_explore.R)

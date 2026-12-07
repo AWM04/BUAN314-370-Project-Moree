@@ -1,4 +1,5 @@
 Figure,x axis,y axis,Color,Size,Shape,Panels
+corr_heatmap,"variable (10 numeric variables, grouped: targets first)","variable (same 10, lower triangle only)","Pearson correlation (number, diverging scale -1 to 1)",none,none,none
 fig_q09,debt-to-income category (ordered category),approval % (number),loan type (unordered category),none,none,none (overlay)
 fig_q10a,"loan-amount quintile (ordered category, from a number)","median interest rate (number), with 25th-75th percentile bars",lien position (unordered category),none,none,none (overlay)
 fig_q05,loan type (unordered category),interest rate (number),lien position (unordered category),none,none,none (side by side within each loan type)

@@ -287,7 +287,8 @@ for (tg in c("interest_rate", "approved")) {
   cat("Strongest with", tg, ":", paste0(x$other[1:min(3, nrow(x))], " (", round(x$r[1:min(3, nrow(x))], 3), ")", collapse = ", "), "\n")
 }
 
-# Heat map
+# Heat map of all 31 variables. Kept for the appendix and for checking; the report version
+# (fewer variables, lower triangle, finding title) is made by scripts/10_figures.R (Prompt 7.3, 2026-12-07).
 hm <- data.table(x = factor(rep(short, each = length(cm_vars)), levels = short),
                  y = factor(rep(short, times = length(cm_vars)), levels = rev(short)),
                  r = as.vector(R))
@@ -298,7 +299,7 @@ p_hm <- ggplot(hm, aes(x, y, fill = r)) +
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "grey15"), na.value = "grey40") +
   scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", midpoint = 0,
                        limits = c(-1, 1), na.value = "grey85", name = "Correlation") +
-  labs(title = "Correlations among the numeric variables, San Diego County HMDA 2024",
+  labs(title = "Correlations among all 31 numeric variables, San Diego County HMDA 2024 (appendix version)",
        subtitle = paste0("Pearson correlation, rows where both variables are present (", format(min(off), big.mark = ","),
                          " to ", format(max(off), big.mark = ","), " rows per cell). Interest rate: originated loans only. ",
                          "Approved: decided applications only."),
@@ -308,9 +309,9 @@ p_hm <- ggplot(hm, aes(x, y, fill = r)) +
   theme_minimal(base_size = 9) +
   theme(axis.text.x = element_text(angle = 50, hjust = 1), panel.grid = element_blank(),
         plot.title.position = "plot", plot.caption = element_text(hjust = 0))
-ggsave("output/figures/corr_heatmap.png", p_hm, width = 13, height = 12, dpi = 300, bg = "white")
-ggsave("output/figures/corr_heatmap.pdf", p_hm, width = 13, height = 12, bg = "white")
-cat("Saved output/figures/corr_heatmap.png and .pdf\n")
+ggsave("output/figures/corr_heatmap_all.png", p_hm, width = 13, height = 12, dpi = 300, bg = "white")
+ggsave("output/figures/corr_heatmap_all.pdf", p_hm, width = 13, height = 12, bg = "white")
+cat("Saved output/figures/corr_heatmap_all.png and .pdf\n")
 
 # Comparison with the Part 2 screen (Prompt 2.3, run in Python before cleaning; values from documentation/proposal.md)
 eta <- function(y, g) { ok <- !is.na(y) & !is.na(g); y <- y[ok]; g <- as.factor(as.character(g[ok]))

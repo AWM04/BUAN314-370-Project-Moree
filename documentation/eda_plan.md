@@ -69,7 +69,7 @@ Chosen by Austin on 2026-12-07: "use the 6 i think it is important to show a var
 
 | Figure | Sub-question | Finding (numbers from output/tables) | Planned chart form | Variables shown |
 | --- | --- | --- | --- | --- |
-| 1 | Correlation matrix (Prompt 6.4) | Correlations among 31 numeric variables | Heat map | 31 |
+| 1 | Correlation matrix (Prompt 6.4) | Interest rate with intro rate period −0.56; approval with debt-to-income −0.32 | Heat map (report version: 10 variables, one triangle, after the Prompt 7.3 review; all 31 in corr_heatmap_all) | 10 (31 in the appendix version) |
 | 2 | Q9 | Approval above 60% debt-to-income: conventional 8.0% (5,208), FHA 13.7% (204), VA 63.9% (770) | Line chart, one line per loan type | 3 (approved, debt-to-income, loan type) |
 | 3 | Q10a | Median rate by loan-amount quintile: first liens 7.5% to 6.499%, subordinate liens 8.5% to 8.8% | Two panels, one per lien position | 3 (interest rate, loan amount, lien position) |
 | 4 | Q5 | Median rate: first lien 6.624% (31,877) vs subordinate lien 8.75% (14,791); by loan type 5.99% to 7.25% | Box plot | 2 or 3 (interest rate, lien position, loan type) |

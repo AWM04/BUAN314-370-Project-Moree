@@ -271,6 +271,11 @@
 **What I did:** Reviewed all six saved figures against the course figure standards and the four mapping questions; listed up to five problems per figure with what a reader would misread, and whether another chart form would help. Changed no figure.
 **Files changed:** documentation/figure_review.md (new), documentation/prompt_log.md
 
+### 2026-12-07: Fix the figures picked in the review
+**Prompt:** "your pick"
+**What I did:** Applied the recommended Prompt 7.3 fixes: new report heat map (10 variables, one triangle, finding title, project style; the full 31-variable map renamed corr_heatmap_all), corrected the Figure 2 title, added loan counts to Figures 3 and 4, retitled Figure 4 around loan type, and fixed the Figure 6 title, labels, axis and a note on the 105 loans at 1.0%. No data changed. Made a before-and-after page in the scratch folder.
+**Files changed:** scripts/08_explore.R, scripts/10_figures.R, output/figures/ (corr_heatmap, corr_heatmap_all new, fig_q09, fig_q10a, fig_q05, fig_q01), output/tables/fig_corr_heatmap_data.csv (new), output/tables/fig_mappings.csv, documentation/figure_review.md, documentation/figure_notes.md, documentation/eda_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

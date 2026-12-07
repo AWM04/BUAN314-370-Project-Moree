@@ -1,0 +1,46 @@
+Variable 1,Variable 2,Correlation (Pearson),Rows (n)
+Intro rate period (months),Interest rate (%),-0.559,12051
+Intro rate period (months),Loan amount ($),0.416,23225
+Prepayment penalty term (months),Intro rate period (months),-0.412,2516
+Prepayment penalty term (months),Loan amount ($),-0.326,3121
+Debt-to-income ratio (%),Approved (1 = yes),-0.319,59918
+Property value ($),Loan amount ($),0.311,71840
+Loan term (months),Interest rate (%),-0.291,45965
+Prepayment penalty term (months),Loan-to-value ratio (%),-0.2,2468
+Intro rate period (months),Approved (1 = yes),0.197,18689
+Loan-to-value ratio (%),Interest rate (%),-0.176,44447
+Intro rate period (months),Property value ($),0.174,18669
+Prepayment penalty term (months),Approved (1 = yes),-0.169,2484
+Intro rate period (months),Loan-to-value ratio (%),0.164,17772
+Income ($000),Loan amount ($),0.164,79053
+Intro rate period (months),Debt-to-income ratio (%),-0.155,17304
+Prepayment penalty term (months),Debt-to-income ratio (%),0.152,2411
+Debt-to-income ratio (%),Loan-to-value ratio (%),0.148,58370
+Income ($000),Debt-to-income ratio (%),-0.139,58831
+Prepayment penalty term (months),Interest rate (%),0.125,1291
+Intro rate period (months),Income ($000),0.119,21741
+Loan term (months),Loan-to-value ratio (%),0.116,62365
+Loan-to-value ratio (%),Approved (1 = yes),0.103,62636
+Prepayment penalty term (months),Loan term (months),0.096,3121
+Property value ($),Loan-to-value ratio (%),-0.06,62298
+Prepayment penalty term (months),Income ($000),-0.057,2998
+Debt-to-income ratio (%),Loan amount ($),-0.054,60158
+Loan term (months),Debt-to-income ratio (%),0.049,59705
+Debt-to-income ratio (%),Interest rate (%),-0.035,42228
+Property value ($),Income ($000),0.033,60853
+Prepayment penalty term (months),Property value ($),0.032,2473
+Loan term (months),Property value ($),-0.031,70381
+Intro rate period (months),Loan term (months),0.026,22407
+Income ($000),Approved (1 = yes),0.023,60784
+Loan term (months),Approved (1 = yes),0.017,65376
+Loan term (months),Income ($000),0.016,77600
+Loan amount ($),Interest rate (%),-0.016,46668
+Loan-to-value ratio (%),Loan amount ($),0.013,62875
+Income ($000),Interest rate (%),-0.012,42558
+Income ($000),Loan-to-value ratio (%),0.011,58187
+Loan amount ($),Approved (1 = yes),0.011,66815
+Property value ($),Interest rate (%),-0.01,45815
+Loan term (months),Loan amount ($),-0.01,90804
+Property value ($),Approved (1 = yes),-0.006,64597
+Property value ($),Debt-to-income ratio (%),0.003,59299
+Approved (1 = yes),Interest rate (%),,46668
