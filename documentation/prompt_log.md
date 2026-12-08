@@ -401,6 +401,11 @@
 **What I did:** Explained the two planned models (interest-rate regression and approval linear probability model): target, rows, proposed predictors, and what each will report. Nothing fitted.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Approve the predictors and move forward
+**Prompt:** i like this lets move forward
+**What I did:** Recorded the approval of both predictor lists, the rows and the comparison categories; built the 17-column analysis file (92,854 rows, values identical to the full file); wrote the model script without running it; drafted expected directions for each predictor for Austin to confirm; asked whether race goes in the approval model.
+**Files changed:** scripts/13_build_model_data.R (new), data/processed/hmda_model.rds (new), scripts/14_models.R (new, not run), documentation/model_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

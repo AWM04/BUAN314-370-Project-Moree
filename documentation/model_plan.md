@@ -1,6 +1,6 @@
 # Model plan (Part 8, Prompt 8.1)
 
-Status: **PROPOSAL, waiting for Austin's approval.** Nothing has been fitted. The choice of predictors is Austin's.
+Status: **Predictor lists, rows and comparison categories APPROVED by Austin (2026-12-07). Race and the expected directions still open.** Nothing has been fitted.
 
 Evidence comes from `scripts/12_model_candidates.R`, saved in `output/tables/model_candidates_evidence.csv` (one number per candidate, with row counts), `model_candidates_groups.csv` (the target's average in each category, with row counts) and `model_candidates_pairs.csv` (how strongly each pair of candidates goes together).
 
@@ -86,6 +86,28 @@ A new script, `scripts/13_build_model_data.R`, would save `data/processed/hmda_m
 | debt_to_income_ratio | The publisher's DTI categories, needed for the planned check that refits with 10 and 70 for the open ranges (cleaning step 15) |
 | duplicate_row, loan_over_10m | Flags kept in cleaning so results can be checked with and without those rows (steps 2 and 11) |
 
+## Draft expected directions (Claude's draft, for Austin to confirm or rewrite before fitting)
+
+The course asks for one sentence per predictor, written before fitting, saying why it should matter and in which direction. These drafts use reasoning about lending plus the exploration numbers above. Where the two disagree it is said, because the course checkpoint asks you to explain any slope that comes out the other way.
+
+**Interest-rate model** (each one holding the other predictors fixed)
+1. Lien status: a subordinate (second) lien should carry a **higher** rate than a first lien, because the lender is paid back second if the loan fails.
+2. Loan purpose: compared with home purchase, cash-out refinancing, home improvement and other purposes should carry **higher** rates (these are often smaller, second-lien or riskier loans); plain refinancing should be about **the same**.
+3. Open-end line of credit: should carry a **higher** rate than a regular loan, because these lines are usually variable-rate home-equity lines.
+4. Loan type: FHA and VA loans should carry **lower** rates than conventional loans, because the government insures or guarantees them.
+5. Loan term: a longer term should go with a **lower** rate in this data (r = -0.291), mainly because 30-year first mortgages are cheaper than short home-equity loans; textbook pricing alone would say longer terms cost slightly more.
+6. Loan-to-value ratio: lending logic says a **higher** LTV (less owner equity) should mean a **higher** rate, but the exploration found the opposite sign (r = -0.176), likely because high-LTV loans are mostly first-lien purchases. Your call which you expect once lien and purpose are held fixed.
+
+**Approval model** (slopes read in percentage points of probability)
+1. Debt-to-income: a higher DTI should **lower** the chance of approval, because the borrower has less room to make payments (r = -0.319).
+2. Loan purpose: compared with home purchase, every other purpose should have a **lower** chance of approval (purchase 87.5% approved vs 54.2% to 78.4% for the others).
+3. Lien status: a subordinate lien should have a **lower** chance of approval than a first lien (62.7% vs 83.2%).
+4. Open-end line of credit: should have a **lower** chance of approval (65.0% vs 79.2%).
+5. Co-applicant: having one should **raise** the chance of approval, because two incomes back the loan (80.6% vs 70.2%).
+6. Loan-to-value ratio: lending logic says a higher LTV should **lower** approval, but the exploration found a small positive sign (r = +0.103), again likely because high-LTV loans are mostly first-lien purchases. Your call.
+7. Race (only if used): no direction is predicted; the course project only records any association, and no wording may suggest a cause.
+
 ## Austin's decision
 
-(blank until Austin answers)
+- 2026-12-07: "i like this lets move forward" (in reply to the breakdown of both models with the predictor lists above). Taken as approval of both predictor lists, the rows (complete_case), the comparison categories and the 17-column analysis file. The analysis file was then built (scripts/13_build_model_data.R).
+- Still open: race in the approval model (yes or no), and the expected directions above (confirm or rewrite). The model script (scripts/14_models.R) is written but has not been run.

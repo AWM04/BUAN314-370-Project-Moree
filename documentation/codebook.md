@@ -186,6 +186,10 @@ No other two-category column is coded 0 and 1. Columns such as lien_status or op
 **Short labels for figures:** `documentation/plot_labels.csv` gives a short display label for each numeric variable (for example "Interest rate (%)"), used on the heat map because the full labels above do not fit on its axes. It also marks the six variables recorded at or after the lending decision. The full labels in the variable table remain the definitions.
 
 <!-- CODE LISTS START -->
+## Model analysis file (data/processed/hmda_model.rds, 2026-12-07)
+
+Built by `scripts/13_build_model_data.R`: all 92,854 rows and 17 columns copied unchanged from `hmda_clean.rds`, so each column's definition is the one in "Variables in the processed data" above. No variable is created, renamed or recoded. Columns: action_taken, originated, approved, complete_case, interest_rate, lien_status, loan_purpose, open_end_line_of_credit, loan_to_value_ratio, loan_type, loan_term, dti_num, has_coapplicant, derived_race, debt_to_income_ratio, duplicate_row, loan_over_10m. Coding of the 0/1 targets: see "Variables coded 0 and 1". derived_race is kept for the optional approval predictor allowed by the instructor's exception (it scores 0.055, below the 0.1 rule); any output that uses it carries the disclosure in documentation/proposal.md.
+
 ## Code lists for every coded column
 
 Made by `scripts/04_build_code_lists.R` from the raw file (re-run it to rebuild this section). For each coded column: every code, its meaning and the number of raw-file rows that carry it (out of 92,854).

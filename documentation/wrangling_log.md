@@ -25,3 +25,9 @@
 | 21 | Added flag complete_case on 56,042 decided applications with loan amount, LTV, DTI, income, property value and loan term all present (108 → 109 columns) | Decision 21: A plus flag; models use flagged rows, descriptive tables use all rows | 92,854 | 92,854 | scripts/05_clean_data.R |
 
 **Row accounting (2026-12-05):** 92,854 rows in the raw file − 0 rows removed in steps 1 to 21 = 92,854 rows in `data/processed/hmda_clean.rds`. Columns: 99 raw + 10 new = 109. Step numbers are those of `documentation/cleaning_plan.md`; steps 5 and 7 ran before step 4 (see the script header). Full step-by-step counts: `documentation/cleaning_report.csv`.
+
+**Part 8 analysis file (2026-12-07).** `hmda_clean.rds` is not changed. A separate, slimmer file is saved for the models.
+
+| Step | What changed | Why | Rows before | Rows after | Script |
+| --- | --- | --- | --- | --- | --- |
+| M1 | Saved data/processed/hmda_model.rds with 17 of the 109 columns (targets, row flags, the approved predictors, derived_race, debt_to_income_ratio, duplicate_row, loan_over_10m); values identical to hmda_clean.rds; no rows removed (109 → 17 columns in the new file) | Approved by Austin 2026-12-07 (documentation/model_plan.md): lowers the risk of using a banned or duplicate column in the models | 92,854 | 92,854 | scripts/13_build_model_data.R |
