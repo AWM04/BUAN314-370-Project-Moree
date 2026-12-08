@@ -9,7 +9,9 @@
 # Reads:   output/tables/*.csv, output/tables/race_side_look.md, output/figures/*.pdf,
 #          documentation/proposal.md, figure_notes.md, expected_vs_found.md, eda_plan.md,
 #          model_interpretation.md, report_draft.md, wrangling_log.md, codebook.md, data_provenance.md, README.md
-# Writes:  report/static/tables/*.tex, report/static/text/*.tex, report/static/figures/*.pdf
+# Reads also: data/processed/hmda_clean.rds and hmda_model.rds (read only, for the table below)
+# Writes:  report/static/tables/*.tex, report/static/text/*.tex, report/static/figures/*.pdf,
+#          output/tables/report_text_numbers.csv (numbers quoted in the text that no other table holds)
 # Changes no data. Nothing here is random. Packages: none beyond base R.
 
 if (!file.exists("CLAUDE.md")) stop("Run this from the project folder.", call. = FALSE)
@@ -472,6 +474,53 @@ rsd <- data.frame(a = md2tex(ra$group), b = paste0(num(ra$group_rows), " / ", nu
 write_tex(tabular(rsd, race_align, header = c("Race group", "Rows (rate / approval)", "Rate slope (points)", "p-value",
                                             "Approval slope (points)", "p-value"), escape = FALSE, size = "\\footnotesize"),
           file.path(out_tab, "tab_race_slopes.tex"))
+
+# ---------------------------------------------------------------------------------------------
+# 3b. Numbers quoted in the report text that no other table holds (found by the number audit, Prompt 10.2)
+#     Counted here from the processed data so that each has a source cell. Read only.
+# ---------------------------------------------------------------------------------------------
+clean <- as.data.frame(readRDS("data/processed/hmda_clean.rds"))
+model <- as.data.frame(readRDS("data/processed/hmda_model.rds"))
+den <- clean[!is.na(clean$approved) & clean$approved == 0, ]
+dr <- paste0("denial_reason_", 1:4)
+any_reason <- function(lab) sum(Reduce(`|`, lapply(dr, function(cc) !is.na(den[[cc]]) & as.character(den[[cc]]) == lab)))
+hi <- den[!is.na(den$debt_to_income_ratio) & as.character(den$debt_to_income_ratio) == ">60%", ]
+rate_all <- clean[clean$originated == 1 & !is.na(clean$interest_rate), ]
+cc_rows <- model[model$complete_case == 1, ]
+ap_rows <- cc_rows[!is.na(cc_rows$has_coapplicant), ]                           # rows the approval model used
+rt_rows <- cc_rows[cc_rows$originated == 1 & !is.na(cc_rows$interest_rate), ]   # rows the interest-rate model used
+fp  <- ap_rows$lien_status == "Secured by a first lien" & ap_rows$loan_purpose == "Home purchase"
+oe  <- ap_rows$open_end_line_of_credit == "Open-end line of credit"
+sl  <- ap_rows$lien_status == "Secured by a subordinate lien"
+l90 <- ap_rows$loan_to_value_ratio > 90; l60 <- ap_rows$loan_to_value_ratio <= 60
+pc1 <- function(a, b) round(100 * a / b, 1)
+D <- "denied applications"; A <- "rows the approval model used"; R <- "rows the interest-rate model used"
+extra <- data.frame(stringsAsFactors = FALSE,
+  key = c("den_any_dti", "den_any_incomplete", "den_any_history", "den_any_collateral", "den_more_than_one", "den_dti_over_60", "den_dti_over_60_first_dti",
+          "rate_exactly_1", "appr_purpose_not_applicable", "rate_purpose_not_applicable", "rate_ltv_p25", "rate_ltv_p75",
+          "appr_ltv_over_90", "appr_ltv_over_90_first_purchase", "appr_ltv_60_or_less", "appr_ltv_60_or_less_first_purchase", "appr_open_end", "appr_open_end_subordinate"),
+  what = c("Debt-to-income ratio is any of the four denial reasons", "Credit application incomplete is any of the four denial reasons",
+           "Credit history is any of the four denial reasons", "Collateral is any of the four denial reasons", "A second denial reason is listed",
+           "Debt-to-income ratio above 60%", "Debt-to-income ratio above 60% and first denial reason is debt-to-income ratio",
+           "Interest rate of exactly 1 percent", "Loan purpose is Not applicable", "Loan purpose is Not applicable",
+           "Loan-to-value ratio, 25th percentile", "Loan-to-value ratio, 75th percentile",
+           "Loan-to-value ratio above 90", "Loan-to-value ratio above 90 and a first-lien home purchase",
+           "Loan-to-value ratio of 60 or below", "Loan-to-value ratio of 60 or below and a first-lien home purchase",
+           "Open-end line of credit", "Open-end line of credit secured by a subordinate lien"),
+  rows_counted_in = c(rep(D, 5), D, "denied applications with debt-to-income ratio above 60%", "originated loans with an interest rate", A, R, R, R,
+                      A, "approval-model rows with loan-to-value ratio above 90", A, "approval-model rows with loan-to-value ratio of 60 or below", A, "approval-model open-end lines of credit"),
+  rows_n = c(rep(nrow(den), 6), nrow(hi), nrow(rate_all), nrow(ap_rows), nrow(rt_rows), nrow(rt_rows), nrow(rt_rows),
+             nrow(ap_rows), sum(l90), nrow(ap_rows), sum(l60), nrow(ap_rows), sum(oe)),
+  value = c(any_reason("Debt-to-income ratio"), any_reason("Credit application incomplete"), any_reason("Credit history"), any_reason("Collateral"),
+            sum(!is.na(den$denial_reason_2) & !(as.character(den$denial_reason_2) %in% c("(blank)", ""))),
+            nrow(hi), sum(as.character(hi$denial_reason_1) == "Debt-to-income ratio"), sum(rate_all$interest_rate == 1),
+            sum(ap_rows$loan_purpose == "Not applicable"), sum(rt_rows$loan_purpose == "Not applicable"),
+            unname(quantile(rt_rows$loan_to_value_ratio, 0.25)), unname(quantile(rt_rows$loan_to_value_ratio, 0.75)),
+            sum(l90), sum(l90 & fp), sum(l60), sum(l60 & fp), sum(oe), sum(oe & sl)),
+  unit = c(rep("count", 10), "percent", "percent", rep("count", 6)))
+extra$share_of_rows_pct <- ifelse(extra$unit == "count", pc1(extra$value, extra$rows_n), NA)
+extra$value <- round(extra$value, 3)
+write.csv(extra, "output/tables/report_text_numbers.csv", row.names = FALSE, na = "")
 
 # ---------------------------------------------------------------------------------------------
 # 4. Check: pdfLaTeX needs plain characters, so list anything left over

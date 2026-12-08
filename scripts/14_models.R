@@ -11,7 +11,7 @@
 # and counted below.
 #
 # Reads:  data/processed/hmda_model.rds  (built by scripts/13_build_model_data.R)
-# Writes (output/tables): model_rate_estimates.csv, model_approval_estimates.csv, model_fit.csv,
+# Writes (output/tables): model_rate_estimates.csv, model_approval_estimates.csv, model_fit.csv, model_approval_above_one.csv,
 #   model_equations.md, model_approval_confusion.csv, model_check_rows.csv, model_scenarios.csv,
 #   model_scenario_case_A_arithmetic.csv (Prompt 8.4)
 # Writes (output/figures): fig_model_rate_pred_vs_actual, fig_model_rate_residuals, fig_model_rate_sample_errors,
@@ -168,6 +168,8 @@ save_figure(p2b, "fig_model_rate_sample_errors", height = 5)
 
 fa <- data.table(prob = pa, actual = factor(ya, 0:1, c("Denied", "Approved")))
 n_out <- fa[, .(n = .N, above1 = sum(prob > 1)), by = actual]
+# The counts printed on the figure are saved too, so the report text that quotes them has a source table.
+fwrite(n_out[, .(actual, applications = n, predicted_above_1 = above1)], "output/tables/model_approval_above_one.csv")
 strip_lab <- setNames(sprintf("Actually %s (n = %s; %s predicted above 1)", tolower(n_out$actual),
                               format(n_out$n, big.mark = ",", trim = TRUE), format(n_out$above1, big.mark = ",", trim = TRUE)), n_out$actual)
 p3 <- ggplot(fa, aes(prob, fill = actual)) +

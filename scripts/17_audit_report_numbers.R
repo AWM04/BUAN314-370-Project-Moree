@@ -167,98 +167,60 @@ for (f in files) {
 audit <- do.call(rbind, rows)
 
 # ---------------------------------------------------------------------------------------------
-# 3. Numbers that are in no table: recompute them from the processed data (read only)
+# 3. Checks by name. Small or common numbers can match many cells by chance, so the numbers below
+#    are tied to their own cell, and the arithmetic behind derived numbers is written out.
 # ---------------------------------------------------------------------------------------------
-clean <- readRDS("data/processed/hmda_clean.rds"); clean <- as.data.frame(clean)
-model <- as.data.frame(readRDS("data/processed/hmda_model.rds"))
-den <- clean[!is.na(clean$approved) & clean$approved == 0, ]
-dr <- paste0("denial_reason_", 1:4)
-any_reason <- function(lab) sum(Reduce(`|`, lapply(dr, function(cc) !is.na(den[[cc]]) & as.character(den[[cc]]) == lab)))
-hi <- den[!is.na(den$debt_to_income_ratio) & as.character(den$debt_to_income_ratio) == ">60%", ]
-rate_rows <- clean[clean$originated == 1 & !is.na(clean$interest_rate), ]
-cc_rows <- model[model$complete_case == 1, ]                                   # the 56,042 complete cases
-ap_rows <- cc_rows[!is.na(cc_rows$has_coapplicant), ]                           # the 55,919 rows the approval model used
-rt_rows <- cc_rows[cc_rows$originated == 1 & !is.na(cc_rows$interest_rate), ]   # the 40,715 rows the rate model used
-fp <- function(d) d$lien_status == "Secured by a first lien" & d$loan_purpose == "Home purchase"
-oe <- function(d) d$open_end_line_of_credit == "Open-end line of credit"
-sub_lien <- function(d) d$lien_status == "Secured by a subordinate lien"
-pc <- function(a, b) round(100 * a / b, 1)
-re <- c(
-  den_any_dti = any_reason("Debt-to-income ratio"), den_any_inc = any_reason("Credit application incomplete"),
-  den_any_hist = any_reason("Credit history"), den_any_coll = any_reason("Collateral"),
-  den_multi = sum(!(as.character(den$denial_reason_2) %in% c("(blank)", "")) & !is.na(den$denial_reason_2)),
-  den_hi = nrow(hi), den_hi_dti = sum(as.character(hi$denial_reason_1) == "Debt-to-income ratio"),
-  rate_at_1 = sum(rate_rows$interest_rate == 1),
-  na_purpose_appr = sum(ap_rows$loan_purpose == "Not applicable"), na_purpose_rate = sum(rt_rows$loan_purpose == "Not applicable"),
-  ltv_q1 = unname(quantile(rt_rows$loan_to_value_ratio, 0.25)), ltv_q3 = unname(quantile(rt_rows$loan_to_value_ratio, 0.75)),
-  cc_ltv90 = sum(cc_rows$loan_to_value_ratio > 90), cc_ltv60 = sum(cc_rows$loan_to_value_ratio <= 60),
-  cc_oe = sum(oe(cc_rows)), cc_oe_sub = sum(oe(cc_rows) & sub_lien(cc_rows)),
-  ap_ltv90 = sum(ap_rows$loan_to_value_ratio > 90), ap_ltv60 = sum(ap_rows$loan_to_value_ratio <= 60),
-  ap_oe = sum(oe(ap_rows)), ap_oe_sub = sum(oe(ap_rows) & sub_lien(ap_rows)))
-re["cc_fp90"] <- pc(sum(fp(cc_rows) & cc_rows$loan_to_value_ratio > 90), re["cc_ltv90"]); re["cc_fp60"] <- pc(sum(fp(cc_rows) & cc_rows$loan_to_value_ratio <= 60), re["cc_ltv60"])
-re["ap_fp90"] <- pc(sum(fp(ap_rows) & ap_rows$loan_to_value_ratio > 90), re["ap_ltv90"]); re["ap_fp60"] <- pc(sum(fp(ap_rows) & ap_rows$loan_to_value_ratio <= 60), re["ap_ltv60"])
-stopifnot(nrow(den) == 16515, nrow(cc_rows) == 56042, nrow(ap_rows) == 55919, nrow(rt_rows) == 40715)
+xt <- read.csv("output/tables/report_text_numbers.csv", stringsAsFactors = FALSE)
+RT <- "output/tables/report_text_numbers.csv"
 f <- function(x) format(x, big.mark = ",")
-recomputed <- function(tok, val, what, src) {
-  x <- as.numeric(gsub("[,%$]", "", tok)); ok <- abs(x - val) < 0.051 * (decimals(tok) > 0) + 1e-9
-  list(class = if (ok) "not in a table (recomputed: matches)" else "MISMATCH",
-       source_file = src, cell = what, source_value = f(val), note = if (ok) "recomputed by this script from the processed data" else paste0("recomputed value is ", f(val)))
+from_tab <- function(tok, key, col = "value") {
+  v <- xt[xt$key == key, col]; if (length(v) != 1) stop("Key not found in report_text_numbers.csv: ", key, call. = FALSE)
+  d <- decimals(tok); x <- as.numeric(gsub("[,%$]", "", tok)); ok <- abs(x - v) <= 0.5 * 10^(-d) + 1e-9
+  list(class = if (ok) "table" else "MISMATCH", source_file = RT, cell = paste0("row \"", key, "\"; column \"", col, "\""), source_value = f(v),
+       note = if (!ok) paste0("the table says ", f(v)) else if (abs(x - v) > 1e-9) "rounded" else "")
 }
 set <- function(file_rx, tok, r, sentence_rx = ".") {
   k <- which(grepl(file_rx, audit$report_file) & audit$number == tok & grepl(sentence_rx, audit$sentence))
-  if (!length(k)) stop("Audit override did not find ", tok, " in ", file_rx, call. = FALSE)
+  if (!length(k)) stop("Audit check did not find ", tok, " in ", file_rx, call. = FALSE)
   for (n in names(r)) audit[k, n] <<- r[[n]]
 }
 derived <- function(calc, src) list(class = "derived", source_file = src, cell = "", source_value = "", note = paste0("derived: ", calc))
 label <- function(what) list(class = "label", source_file = "", cell = "", source_value = "", note = paste0("label: ", what))
-CL <- "data/processed/hmda_clean.rds"; MO <- "data/processed/hmda_model.rds"; T <- function(x) paste0("output/tables/", x)
-
-# Denial reasons beyond the first reason (Figure note 7)
-set("fignote_7", "7,183", recomputed("7,183", re["den_any_dti"], "denied applications listing debt-to-income among the four reasons", CL))
-set("fignote_7", "2,898", recomputed("2,898", re["den_any_inc"], "denied applications listing credit application incomplete among the four reasons", CL))
-set("fignote_7", "2,835", recomputed("2,835", re["den_any_hist"], "denied applications listing credit history among the four reasons", CL))
-set("fignote_7", "2,598", recomputed("2,598", re["den_any_coll"], "denied applications listing collateral among the four reasons", CL))
-set("fignote_7", "43.5%", recomputed("43.5%", pc(re["den_any_dti"], 16515), "share of the 16,515 denied applications", CL))
-set("fignote_7", "17.5%", recomputed("17.5%", pc(re["den_any_inc"], 16515), "share of the 16,515 denied applications", CL))
-set("fignote_7", "17.2%", recomputed("17.2%", pc(re["den_any_hist"], 16515), "share of the 16,515 denied applications", CL))
-set("fignote_7", "15.7%", recomputed("15.7%", pc(re["den_any_coll"], 16515), "share of the 16,515 denied applications", CL))
-set("fignote_7", "3,069", recomputed("3,069", re["den_multi"], "denied applications with a second reason listed", CL))
-set("fignote_7", "18.6%", recomputed("18.6%", pc(re["den_multi"], 16515), "share of the 16,515 denied applications", CL))
-set("fignote_7", "5,246", recomputed("5,246", re["den_hi"], "denied applications with debt-to-income above 60%", CL))
-set("fignote_7", "3,856", recomputed("3,856", re["den_hi_dti"], "of those, first reason is debt-to-income", CL))
-set("fignote_7", "73.5%", recomputed("73.5%", pc(re["den_hi_dti"], re["den_hi"]), "3,856 / 5,246", CL))
-# Interest rates of exactly 1.0%
-for (fl in c("qshow_1", "qcmp_1")) set(fl, "105", recomputed("105", re["rate_at_1"], "originated loans with an interest rate of exactly 1", CL))
-# Model text: group sizes inside the model rows
-set("model_approval", "21", recomputed("21", re["na_purpose_appr"], "approval-model rows with loan purpose Not applicable", MO))
-set("model_rate", "12", recomputed("12", re["na_purpose_rate"], "rate-model rows with loan purpose Not applicable", MO))
-# The passage on loan-to-value and open-end lines says "among the approval model's rows" (55,919)
-both <- function(tok, cc, ap, what) {
-  x <- as.numeric(gsub("[,%]", "", tok))
-  list(class = if (abs(x - ap) < 1e-9) "not in a table (recomputed: matches)" else "MISMATCH", source_file = MO, cell = what, source_value = f(ap),
-       note = if (abs(x - ap) < 1e-9) "recomputed by this script from the processed data"
-              else paste0("the text says the approval model's rows (55,919): recomputed there it is ", f(ap), "; the report's ", tok,
-                          if (abs(x - cc) < 1e-9) " is the value on the 56,042 complete cases" else " matches neither"))
-}
-set("model_approval", "86.1%", both("86.1%", re["cc_fp90"], re["ap_fp90"], "share of first-lien purchases among rows with loan-to-value above 90"))
-set("model_approval", "7,474", both("7,474", re["cc_ltv90"], re["ap_ltv90"], "rows with loan-to-value above 90"))
-set("model_approval", "18.0%", both("18.0%", re["cc_fp60"], re["ap_fp60"], "share of first-lien purchases among rows with loan-to-value of 60 or below"))
-set("model_approval", "20,813", both("20,813", re["cc_ltv60"], re["ap_ltv60"], "rows with loan-to-value of 60 or below"))
-set("model_approval", "91.9%", both("91.9%", pc(re["cc_oe_sub"], re["cc_oe"]), pc(re["ap_oe_sub"], re["ap_oe"]), "share of open-end lines that are subordinate liens"))
-set("model_approval", "15,209", both("15,209", re["cc_oe_sub"], re["ap_oe_sub"], "open-end lines that are subordinate liens"))
-set("model_approval", "16,543", both("16,543", re["cc_oe"], re["ap_oe"], "open-end lines"))
-set("model_rate", "52", recomputed("52", round(re["ltv_q1"]), "25th percentile of loan-to-value on the rate-model rows (52.381)", MO))
-set("model_rate", "80", recomputed("80", re["ltv_q3"], "75th percentile of loan-to-value on the rate-model rows", MO))
+T <- function(x) paste0("output/tables/", x)
+S <- "share_of_rows_pct"
+# Denial reasons beyond the first reason (figure note 7)
+set("fignote_7", "7,183", from_tab("7,183", "den_any_dti"));          set("fignote_7", "43.5%", from_tab("43.5%", "den_any_dti", S))
+set("fignote_7", "2,898", from_tab("2,898", "den_any_incomplete"));   set("fignote_7", "17.5%", from_tab("17.5%", "den_any_incomplete", S))
+set("fignote_7", "2,835", from_tab("2,835", "den_any_history"));      set("fignote_7", "17.2%", from_tab("17.2%", "den_any_history", S))
+set("fignote_7", "2,598", from_tab("2,598", "den_any_collateral"));   set("fignote_7", "15.7%", from_tab("15.7%", "den_any_collateral", S))
+set("fignote_7", "3,069", from_tab("3,069", "den_more_than_one"));    set("fignote_7", "18.6%", from_tab("18.6%", "den_more_than_one", S))
+set("fignote_7", "5,246", from_tab("5,246", "den_dti_over_60"))
+set("fignote_7", "3,856", from_tab("3,856", "den_dti_over_60_first_dti")); set("fignote_7", "73.5%", from_tab("73.5%", "den_dti_over_60_first_dti", S))
+for (fl in c("qshow_1", "qcmp_1")) set(fl, "105", from_tab("105", "rate_exactly_1"))
+# Model text
+set("model_approval", "21", from_tab("21", "appr_purpose_not_applicable"))
+set("model_rate", "12", from_tab("12", "rate_purpose_not_applicable"))
+set("model_rate", "52", from_tab("52", "rate_ltv_p25")); set("model_rate", "80", from_tab("80", "rate_ltv_p75"))
+la <- function(tok, key, col = "value") { m <- gsub("([.()])", "\\\\\\1", tok)
+  k <- which(grepl("model_approval", audit$report_file) & grepl("first-lien purchases|open-end lines are second liens", audit$sentence) & grepl(paste0("^", m, "$"), audit$number))
+  if (length(k) != 1) stop("Audit check did not find ", tok, call. = FALSE)
+  r <- from_tab(tok, key, col); for (n in names(r)) audit[k, n] <<- r[[n]] }
+for (tk in grep("%$", audit$number[grepl("model_approval", audit$report_file) & grepl("first-lien purchases", audit$sentence)], value = TRUE)[1]) la(tk, "appr_ltv_over_90_first_purchase", S)
+for (tk in grep("%$", audit$number[grepl("model_approval", audit$report_file) & grepl("first-lien purchases", audit$sentence)], value = TRUE)[2]) la(tk, "appr_ltv_60_or_less_first_purchase", S)
+cn <- grep(",", audit$number[grepl("model_approval", audit$report_file) & grepl("first-lien purchases", audit$sentence)], value = TRUE)
+la(cn[1], "appr_ltv_over_90"); la(cn[2], "appr_ltv_60_or_less")
+oo <- audit$number[grepl("model_approval", audit$report_file) & grepl("open-end lines are second liens", audit$sentence)]
+la(oo[1], "appr_open_end_subordinate", S); la(oo[2], "appr_open_end_subordinate"); la(oo[3], "appr_open_end")
 # The worked example in section 8 uses made-up values, as it says
 k <- grepl("room_where", audit$report_file)
 audit[k, c("class", "source_file", "cell", "source_value", "note")] <- list("label", "documentation/proposal.md", "Room to grow", "", "label: the made-up example copied from the proposal")
+ab <- read.csv("output/tables/model_approval_above_one.csv", stringsAsFactors = FALSE)
+for (i in 1:2) { tk <- f(ab$predicted_above_1[i])
+  set("modelfig_pred_prob", tk, list(class = "table", source_file = T("model_approval_above_one.csv"),
+      cell = paste0("row ", i, " (", ab$actual[i], "); column \"predicted_above_1\""), source_value = tk, note = "")) }
 # Derived by arithmetic from numbers that have a source
 for (fl in c("summary", "findings", "model_approval", "modelfig_pred_prob", "next_steps"))
   set(fl, "12,601", derived("3,783 + 8,818 = 12,601 (the two Denied rows)", T("model_approval_confusion.csv")))
-set("modelfig_pred_prob", "466", list(class = "NO SOURCE FOUND", source_file = "", cell = "", source_value = "",
-    note = "printed on the figure by scripts/14_models.R but saved in no table; 466 + 4,243 = 4,709 agrees with model_fit.csv"))
-set("modelfig_pred_prob", "4,243", list(class = "NO SOURCE FOUND", source_file = "", cell = "", source_value = "",
-    note = "printed on the figure by scripts/14_models.R but saved in no table; 466 + 4,243 = 4,709 agrees with model_fit.csv"))
 set("fignote_3", "1.3", derived("8.775 - 7.5 = 1.275, written as about 1.3", T("fig_q10a_data.csv")))
 set("fignote_3", "2.3", derived("8.8 - 6.499 = 2.301, written as about 2.3", T("fig_q10a_data.csv")))
 set("fignote_4", "2", derived("8.75 - 6.75 = 2", T("fig_q05_data.csv")), "about 2 points")
@@ -294,7 +256,7 @@ write.csv(audit, "documentation/number_audit.csv", row.names = FALSE)
 esc <- function(x) gsub("\\|", "/", x)
 tab <- function(d) c("| # | Report file | Sentence | Number | Kind | Source file | Cell | Source value | Note |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
                      sprintf("| %d | %s | %s | %s | %s | %s | %s | %s | %s |", d$id, d$report_file, esc(d$sentence), d$number, d$class, d$source_file, esc(d$cell), d$source_value, esc(d$note)))
-mis <- audit[audit$class == "MISMATCH", ]; nos <- audit[audit$class %in% c("NO SOURCE FOUND", "not in a table (recomputed: matches)"), ]
+mis <- audit[audit$class == "MISMATCH", ]; nos <- audit[audit$class == "NO SOURCE FOUND", ]
 cnt <- table(audit$class)
 out <- c("# Number audit of the static report (Prompt 10.2)", "",
   paste0("Made by `scripts/17_audit_report_numbers.R` on ", format(Sys.Date()), ". The script changes nothing in the report or the data."), "",
@@ -304,12 +266,11 @@ out <- c("# Number audit of the static report (Prompt 10.2)", "",
   "- table: found in a file in `output/tables`.", "- wrangling log: found in `documentation/wrangling_log.md` or `cleaning_report.csv`.",
   "- other documentation: found only in another documentation file.", "- derived: arithmetic on numbers that have a source; the Note shows the sum.",
   "- label: a category name, date, cutoff, example value or expectation, not a data value.",
-  "- not in a table (recomputed: matches): saved in no table, but the script recomputed it from the processed data and it agrees.",
   "- MISMATCH: differs from its source.", "- NO SOURCE FOUND: no source file holds it.", "",
   "**Counts.**", "", "| Kind | Numbers |", "| --- | --- |", sprintf("| %s | %d |", names(cnt), as.integer(cnt)), sprintf("| Total | %d |", nrow(audit)), "",
   "## List 1: numbers that do not match their source", "", if (nrow(mis)) tab(mis) else "None.", "",
   "## List 2: numbers with no source in output/tables or the wrangling log", "",
-  "Those marked \"recomputed: matches\" are correct but are saved in no table.", "", if (nrow(nos)) tab(nos) else "None.", "",
+ if (nrow(nos)) tab(nos) else "None.", "",
   "## Every number", "", tab(audit))
 con <- file("documentation/number_audit.md", open = "wb"); writeLines(enc2utf8(out), con, useBytes = TRUE); close(con)
 cat("Numbers found:", nrow(audit), "\n"); print(cnt)

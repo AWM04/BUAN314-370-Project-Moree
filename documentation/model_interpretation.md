@@ -44,7 +44,7 @@ Each sentence holds the other predictors fixed. Slopes are in percentage points 
 - Loan-to-value: lower was expected, higher came out.
 - Open-end: lower was expected, higher came out.
 
-You need to be able to explain these at the checkpoint. One possible reason, a guess the models cannot confirm, is that both go together with other predictors. Among the approval model's rows, 86.1% of applications with loan-to-value above 90 are first-lien purchases (of 7,474), against 18.0% of those at 60 or below (of 20,813). And 91.9% of open-end lines are second liens (15,209 of 16,543). Once those predictors are held fixed, the remaining difference can change sign.
+You need to be able to explain these at the checkpoint. One possible reason, a guess the models cannot confirm, is that both go together with other predictors. Among the approval model's rows, 86.1% of applications with loan-to-value above 90 are first-lien purchases (of 7,456), against 17.9% of those at 60 or below (of 20,776). And 91.9% of open-end lines are second liens (15,208 of 16,542). Once those predictors are held fixed, the remaining difference can change sign.
 
 ## 3. The three cases (Prompt 8.4)
 
@@ -65,3 +65,4 @@ All values for the three cases are inside the range of the data.
 ## Austin's decision
 
 - 2026-12-07: "i approve these look good, lets merge and be done for today" (all four parts approved as written).
+- 2026-12-08: after the number audit (documentation/number_audit.md), Austin said "fix both". Five counts in section 2, in the paragraph beginning "One possible reason", were corrected so they are counted on the 55,919 rows the approval model used, as the sentence says, and not on the 56,042 complete cases: 7,474 to 7,456; 20,813 to 20,776; 18.0% to 17.9%; 16,543 to 16,542; 15,209 to 15,208. The 86.1% and 91.9% are the same on both sets of rows. No other wording changed.
