@@ -341,6 +341,11 @@
 **What I did:** Read this as "don't add a static denial-reasons figure"; recorded that Figure 2 hover counts as the third interactive report figure and the denial reasons view stays as an extra.
 **Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md
 
+### 2026-12-07: Add a static denial reasons figure
+**Prompt:** no i want a new static
+**What I did:** Added Figure 7, a bar chart of the first denial reason for the 16,515 denied applications (count and share on each bar; denial reasons described only, not used as predictors), to scripts/10_figures.R with its data table; tagged it in group C of the figure list; corrected the earlier note that said no static figure would be added.
+**Files changed:** scripts/10_figures.R, output/figures/fig_denial_reasons.png/.pdf, output/tables/fig_denial_reasons_data.csv, output/tables/fig_mappings.csv, documentation/figure_list.md, documentation/interaction_trials.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

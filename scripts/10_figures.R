@@ -174,16 +174,36 @@ p6 <- ggplot(orig, aes(interest_rate)) +
                         " loans reported at exactly 1.0%.")), "\n", src))
 save_figure(p6, "fig_q01_interest_rate_distribution", height = 4.0)
 
+# ---- Figure 7 (Q8, Q9): reasons given for denied applications (bar chart) -----------------
+# Added 2026-12-07 (Austin: "no i want a new static"), the static version of the HTML denial reasons view.
+# Denial reasons are recorded at the decision: shown here as a description of denied applications only, never as a predictor.
+den <- d[approved == 0]                                          # denied applications (action_taken 3)
+f7 <- den[, .(n = .N), by = .(reason = as.character(denial_reason_1))]
+f7[, pct := 100 * n / nrow(den)][, reason := factor(reason, levels = f7[order(n), reason])]
+show_data(f7[order(-n), .(`First denial reason` = reason, `Denied applications (n)` = n, `Share of denied (%)` = round(pct, 1))], "fig_denial_reasons")
+p7 <- ggplot(f7, aes(n, reason)) +
+  geom_col(width = 0.7, fill = fixed_colors$neutral) +
+  geom_text(aes(label = paste0(fmt(n), "  (", ifelse(pct < 0.05, "under 0.1", sprintf("%.1f", pct)), "%)")), hjust = -0.05, size = 3.2, colour = "#222222") +
+  scale_x_continuous(limits = c(0, max(f7$n) * 1.32), breaks = seq(0, 6000, 2000), labels = function(x) format(x, big.mark = ","), expand = c(0, 0)) +
+  labs(title = paste0("Debt-to-income is the first reason given for ", sprintf("%.1f", f7[reason == "Debt-to-income ratio", pct]),
+                      "% of denied applications"),
+       x = "Denied applications (count)", y = "First denial reason listed",
+       caption = paste0(wrap(paste0("Rows: ", fmt(nrow(den)), " denied applications (action taken 3). Each is counted once, under the first of up to four reasons ",
+                        "the lender listed. Denial reasons are recorded at the decision and are described here only; they are not used as predictors.")), "\n", src)) +
+  coord_cartesian(clip = "off") +
+  theme(panel.grid.major.y = element_blank())
+save_figure(p7, "fig_denial_reasons", height = 4.0)
+
 # ---- What each figure maps (Prompt 7.2, Verify) -----------------------------------------
 mapping <- data.table(
-  Figure = c("corr_heatmap", "fig_q09", "fig_q10a", "fig_q05", "fig_q04", "fig_q01"),
+  Figure = c("corr_heatmap", "fig_q09", "fig_q10a", "fig_q05", "fig_q04", "fig_q01", "fig_denial_reasons"),
   `x axis` = c("variable (10 numeric variables, grouped: targets first)", "debt-to-income category (ordered category)", "loan-amount quintile (ordered category, from a number)",
-               "loan type (unordered category)", "approval % (number)", "interest rate (number, continuous)"),
+               "loan type (unordered category)", "approval % (number)", "interest rate (number, continuous)", "count of denied applications (number)"),
   `y axis` = c("variable (same 10, lower triangle only)", "approval % (number)", "median interest rate (number), with 25th-75th percentile bars",
-               "interest rate (number)", "loan purpose (unordered category, sorted by approval %)", "count of loans (number)"),
+               "interest rate (number)", "loan purpose (unordered category, sorted by approval %)", "count of loans (number)", "first denial reason (unordered category, sorted by count)"),
   Color = c("Pearson correlation (number, diverging scale -1 to 1)", "loan type (unordered category)", "lien position (unordered category)",
-            "lien position (unordered category)", "loan purpose (repeats the y axis)", "none (one neutral color)"),
+            "lien position (unordered category)", "loan purpose (repeats the y axis)", "none (one neutral color)", "none (one neutral color)"),
   Size = "none", Shape = "none",
-  Panels = c("none", "none (overlay)", "none (overlay)", "none (side by side within each loan type)", "none", "none"))
+  Panels = c("none", "none (overlay)", "none (overlay)", "none (side by side within each loan type)", "none", "none", "none"))
 fwrite(mapping, "output/tables/fig_mappings.csv")
 cat("\nMappings:\n"); print(mapping)

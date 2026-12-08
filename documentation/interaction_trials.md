@@ -43,3 +43,5 @@ Notes:
 
 **Counting toward the course rule (Austin, 2026-12-07: "no we can add i already have so many it is fine"):** no static denial-reasons figure is added to the report, because the report already has many figures. The three interactive report figures counted toward the rule are Figure 1 (heat map with click-through, trial 8), Figure 3 (switchable rate chart, trial 6) and Figure 2 (hover for counts and click to hide a loan type, trial 1), plus the explorer (trial 5). The denial reasons view (trial 9) is kept as an extra view in the HTML page.
 
+**Correction (Austin, 2026-12-07: "no i want a new static"):** the note above misread Austin's previous message. A static denial-reasons figure is added to the report: Figure 7, fig_denial_reasons, made by scripts/10_figures.R (16,515 denied applications, each counted under its first reason). The interactive denial reasons view (trial 9) is its HTML version, so it counts as an interactive report figure alongside Figure 1 (trial 8) and Figure 3 (trial 6), plus the explorer (trial 5). Figure 2 can still get hover in the HTML page.
+

@@ -5,3 +5,4 @@ fig_q10a,"loan-amount quintile (ordered category, from a number)","median intere
 fig_q05,loan type (unordered category),interest rate (number),lien position (unordered category),none,none,none (side by side within each loan type)
 fig_q04,approval % (number),"loan purpose (unordered category, sorted by approval %)",loan purpose (repeats the y axis),none,none,none
 fig_q01,"interest rate (number, continuous)",count of loans (number),none (one neutral color),none,none,none
+fig_denial_reasons,count of denied applications (number),"first denial reason (unordered category, sorted by count)",none (one neutral color),none,none,none

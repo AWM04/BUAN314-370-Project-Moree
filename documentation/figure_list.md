@@ -25,6 +25,7 @@ So no figure is placed in the main report or an appendix yet. Each figure is tag
 | C. Approval: which applications get approved | fig_q08a_approval_by_dti | Q8 | Question figure | scripts/11_question_figures.R |
 | C. Approval: which applications get approved | fig_q09_approval_by_dti_loan_type (Figure 2) | Q9 | Report figure | scripts/10_figures.R |
 | C. Approval: which applications get approved | fig_q08b_approval_by_loan_amount | Q8 | Question figure | scripts/11_question_figures.R |
+| C. Approval: which applications get approved | fig_denial_reasons (Figure 7; added 2026-12-07, Austin: "no i want a new static") | Q8, Q9 | Report figure | scripts/10_figures.R |
 | D. Place: census tract income level | fig_q11_by_tract_income | Q11 | Question figure | scripts/11_question_figures.R |
 | E. Relationships among the numeric variables | corr_heatmap (Figure 1) | Prompt 6.4 | Report figure | scripts/10_figures.R |
 | E. Relationships among the numeric variables | corr_heatmap_all (all 31 variables) | Prompt 6.4 | Full version | scripts/08_explore.R |
