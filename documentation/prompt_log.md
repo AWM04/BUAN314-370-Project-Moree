@@ -441,6 +441,11 @@
 **What I did:** Refitted the approval model without race (rate model unchanged) and added the three cases to the model script: predictions from both models, a check that every value lies inside the data (all three do), and the arithmetic for case A, which matches the script's predictions.
 **Files changed:** scripts/14_models.R, output/tables/model_approval_estimates.csv, model_fit.csv, model_equations.md, model_approval_confusion.csv, model_check_rows.csv, model_scenarios.csv (new), model_scenario_case_A_arithmetic.csv (new), output/figures/fig_model_approval_pred_prob.png/.pdf, documentation/model_plan.md, documentation/codebook.md, documentation/prompt_log.md
 
+### 2026-12-07: Note the changes; side look at race
+**Prompt:** notes these changes and can we single out race as something to look at just for my curioosity
+**What I did:** Recorded the changes in model_plan.md's decision log, and added a separate script that shows, for each race group, the approval share and mean rate (with counts), and the race slopes when race is added to each final model (R-squared with and without race), all carrying the disclosure. The final models stay without race.
+**Files changed:** scripts/15_race_side_look.R (new), output/tables/race_side_look_groups.csv, race_side_look_slopes.csv, race_side_look.md (new), documentation/model_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
