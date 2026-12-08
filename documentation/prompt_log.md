@@ -431,6 +431,11 @@
 **What I did:** Added the 200-loan sample view (seed 314) to the model script as a finished figure next to the full one, with the average error in the sample (0.73) and across all 40,715 loans (0.77) in its caption.
 **Files changed:** scripts/14_models.R, output/figures/fig_model_rate_sample_errors.png/.pdf (new), documentation/prompt_log.md
 
+### 2026-12-07: Options for the three cases (Prompt 8.4)
+**Prompt:** give me some options
+**What I did:** Proposed six realistic application cases (values taken from typical values of the most common loan groups in the model rows), suggested A, C and E, and asked which race value the cases should carry in the approval model. Nothing predicted yet.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
