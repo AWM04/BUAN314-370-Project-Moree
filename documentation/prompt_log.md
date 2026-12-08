@@ -546,6 +546,11 @@
 **What I did:** Merged the working branch (Part 10: static LaTeX report, number audit, Overleaf PDF) into main and pushed main to GitHub.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-08: Remove the doubled "Prescriptive" label
+**Prompt:** sure lets remove it just make sure all others match the same style
+**What I did:** Section 8 now reads "The prescriptive statement. Given those predictions..." (the statement's wording is unchanged; only its repeated label is left off there). Checked all 8 places where a bold paragraph label is followed by copied text, and searched the compiled text for any word repeated as two labels in a row: this was the only one. Section 1 keeps the three statements with their own labels. Reran the number audit (602 numbers, 0 mismatches, 0 without a source), test compile 0 errors, 45 pages. Remade the Overleaf zip.
+**Files changed:** scripts/16_report_tables.R, report/static/sections/08_next_steps.tex, report/static/text/statement_prescriptive_nolabel.tex, report/overleaf_upload.zip, documentation/number_audit.md, documentation/number_audit.csv, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
