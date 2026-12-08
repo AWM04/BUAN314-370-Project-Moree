@@ -456,6 +456,11 @@
 **What I did:** At Austin's request, drafted documentation/model_interpretation.md: one sentence per slope for both models (units, holding the others fixed, association wording), fit and known limits with counts, the slopes that came out against the expected directions with a possible reason backed by counts, the three cases, and what the models cannot say. Marked as a draft awaiting approval.
 **Files changed:** documentation/model_interpretation.md (new), documentation/prompt_log.md
 
+### 2026-12-07: Approve the model readings and merge
+**Prompt:** i approve these look good, lets merge and be done for today
+**What I did:** Marked model_interpretation.md approved, checked for files over 50 MB, and merged the Part 8 branch (plus the earlier HTML-plan approval and 8.1 evidence commits) into main and pushed.
+**Files changed:** documentation/model_interpretation.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

@@ -1,6 +1,6 @@
 # Reading the two models (draft for Austin's approval)
 
-Status: **DRAFT written by Claude at Austin's request (2026-12-07: "give me some breakdowns that I can approve"). Not approved yet.** Austin approves, edits or rewrites each part. Prompt 8.5 then checks the final wording.
+Status: **Written by Claude at Austin's request (2026-12-07: "give me some breakdowns that I can approve"); APPROVED by Austin 2026-12-07.** Austin approves, edits or rewrites each part. Prompt 8.5 then checks the final wording.
 
 Numbers come from `output/tables/model_rate_estimates.csv`, `model_approval_estimates.csv`, `model_fit.csv`, `model_approval_confusion.csv` and `model_scenarios.csv` (all written by `scripts/14_models.R`). Every sentence describes an association in the rows the model was fitted to. None says that one thing causes another.
 
@@ -64,4 +64,4 @@ All values for the three cases are inside the range of the data.
 
 ## Austin's decision
 
-(blank until Austin answers)
+- 2026-12-07: "i approve these look good, lets merge and be done for today" (all four parts approved as written).
