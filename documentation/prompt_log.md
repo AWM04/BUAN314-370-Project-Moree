@@ -436,6 +436,11 @@
 **What I did:** Proposed six realistic application cases (values taken from typical values of the most common loan groups in the model rows), suggested A, C and E, and asked which race value the cases should carry in the approval model. Nothing predicted yet.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Exclude race; predict cases A, C, E (Prompt 8.4)
+**Prompt:** okay then maybe we exclude race and then do A, C, E
+**What I did:** Refitted the approval model without race (rate model unchanged) and added the three cases to the model script: predictions from both models, a check that every value lies inside the data (all three do), and the arithmetic for case A, which matches the script's predictions.
+**Files changed:** scripts/14_models.R, output/tables/model_approval_estimates.csv, model_fit.csv, model_equations.md, model_approval_confusion.csv, model_check_rows.csv, model_scenarios.csv (new), model_scenario_case_A_arithmetic.csv (new), output/figures/fig_model_approval_pred_prob.png/.pdf, documentation/model_plan.md, documentation/codebook.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

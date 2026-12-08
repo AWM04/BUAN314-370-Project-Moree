@@ -1,6 +1,6 @@
 # Model plan (Part 8, Prompt 8.1)
 
-Status: **APPROVED by Austin (2026-12-07): predictor lists, rows, comparison categories, race in the approval model (with disclosure), and the expected directions (LTV by lending logic).**
+Status: **APPROVED by Austin (2026-12-07): predictor lists, rows, comparison categories and the expected directions (LTV by lending logic). Race was first included, then excluded by Austin; the final approval model has no race predictor.**
 
 Evidence comes from `scripts/12_model_candidates.R`, saved in `output/tables/model_candidates_evidence.csv` (one number per candidate, with row counts), `model_candidates_groups.csv` (the target's average in each category, with row counts) and `model_candidates_pairs.csv` (how strongly each pair of candidates goes together).
 
@@ -111,3 +111,4 @@ The course asks for one sentence per predictor, written before fitting, saying w
 
 - 2026-12-07: "i like this lets move forward" (in reply to the breakdown of both models with the predictor lists above). Taken as approval of both predictor lists, the rows (complete_case), the comparison categories and the 17-column analysis file. The analysis file was then built (scripts/13_build_model_data.R).
 - 2026-12-07, before any model was fitted: "lets use race but keep a disclosure and i agree to use logic". So: derived_race is in the approval model (instructor-approved exception; eta 0.055, below the 0.1 rule; disclosure carried on every output that uses it), the drafted directions are agreed, and for loan-to-value ratio Austin expects the lending-logic direction: a **higher** LTV goes with a **higher** rate and a **lower** chance of approval.
+- 2026-12-07, after the first fit and while choosing the Prompt 8.4 cases: "okay then maybe we exclude race and then do A, C, E". Read as removing derived_race from the approval model (the cases could not be predicted without choosing a race value). The approval model was refitted without race (55,919 rows; R-squared 0.1744). The fit with race is in the git history (commit "Fit the interest-rate regression and the approval linear probability model"). derived_race stays in hmda_model.rds unused. Cases A, C and E predicted (output/tables/model_scenarios.csv).

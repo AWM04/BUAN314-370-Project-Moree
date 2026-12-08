@@ -12,7 +12,8 @@
 #
 # Reads:  data/processed/hmda_model.rds  (built by scripts/13_build_model_data.R)
 # Writes (output/tables): model_rate_estimates.csv, model_approval_estimates.csv, model_fit.csv,
-#   model_equations.md, model_approval_confusion.csv, model_check_rows.csv
+#   model_equations.md, model_approval_confusion.csv, model_check_rows.csv, model_scenarios.csv,
+#   model_scenario_case_A_arithmetic.csv (Prompt 8.4)
 # Writes (output/figures): fig_model_rate_pred_vs_actual, fig_model_rate_residuals, fig_model_rate_sample_errors,
 #   fig_model_approval_pred_prob (png and pdf)
 #
@@ -28,7 +29,7 @@ if (!file.exists("CLAUDE.md") || !dir.exists("scripts")) {
 }
 source("scripts/09_figure_style.R")      # data.table, ggplot2, theme_project(), save_figure()
 
-use_race <- TRUE    # Austin chose to use race (2026-12-07), instructor-approved exception; see model_plan.md
+use_race <- FALSE   # Austin first chose race (2026-12-07), then decided to exclude it ("maybe we exclude race"); see model_plan.md
 
 m <- readRDS("data/processed/hmda_model.rds")
 
@@ -183,6 +184,37 @@ p3 <- ggplot(fa, aes(prob, fill = actual)) +
        x = "Predicted probability of approval", y = "Applications",
        caption = if (use_race) "Model includes applicant race (instructor-approved exception). Course project, not a lending tool;\nassociations only, which may reflect variables the data lack, such as credit score." else NULL)
 save_figure(p3, "fig_model_approval_pred_prob", height = 5.2)
+
+# ---- Prompt 8.4: predictions for three cases Austin chose (2026-12-07: A, C, E) ---------------------
+lv <- function(v, x) factor(x, levels = levels(m[[v]]))
+conv <- "Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)"
+cases <- data.table(
+  case = c("A: first-time buyer", "C: home-equity line for a renovation", "E: stretched FHA buyer"),
+  lien_status = lv("lien_status", c("Secured by a first lien", "Secured by a subordinate lien", "Secured by a first lien")),
+  loan_purpose = lv("loan_purpose", c("Home purchase", "Home improvement", "Home purchase")),
+  open_end_line_of_credit = lv("open_end_line_of_credit", c("Not an open-end line of credit", "Open-end line of credit", "Not an open-end line of credit")),
+  loan_type = lv("loan_type", c(conv, conv, "Federal Housing Administration insured (FHA)")),
+  loan_term = c(360, 360, 360), loan_to_value_ratio = c(90, 60, 96.5), dti_num = c(43, 44, 55), has_coapplicant = c(0L, 0L, 0L))
+stopifnot(!use_race)   # the cases carry no race value
+cases[, predicted_interest_rate := predict(fit_rate, newdata = cases)]
+cases[, predicted_approval_probability := predict(fit_appr, newdata = cases)]
+# Flag any value outside what the model rows contain (numbers: below the smallest or above the largest; categories: never seen)
+mf_r <- model.frame(fit_rate); mf_a <- model.frame(fit_appr)
+outside_flag <- function(i) { out <- c()
+  for (mf in list(mf_r, mf_a)) for (v in setdiff(names(mf), names(mf)[1])) { x <- cases[[v]][i]
+    bad <- if (is.numeric(mf[[v]])) x < min(mf[[v]]) || x > max(mf[[v]]) else !(as.character(x) %in% as.character(mf[[v]]))
+    if (bad) out <- c(out, v) }
+  if (length(out)) paste("outside the data:", paste(unique(out), collapse = ", ")) else "all values inside the data" }
+cases[, range_check := sapply(seq_len(.N), outside_flag)]
+fwrite(cases, "output/tables/model_scenarios.csv")
+# Arithmetic for case A, from the fitted equations
+arith <- function(fit, i) { X <- model.matrix(delete.response(terms(fit)), cases[i], xlev = fit$xlevels); b <- coef(fit)
+  used <- X[1, ] != 0; data.table(term = names(b)[used], x_value = X[1, used], estimate = b[used], product = X[1, used] * b[used]) }
+aA <- rbind(cbind(model = "interest_rate", arith(fit_rate, 1)), cbind(model = "approved", arith(fit_appr, 1)))
+fwrite(aA, "output/tables/model_scenario_case_A_arithmetic.csv")
+stopifnot(abs(aA[model == "interest_rate", sum(product)] - cases$predicted_interest_rate[1]) < 1e-8,
+          abs(aA[model == "approved", sum(product)] - cases$predicted_approval_probability[1]) < 1e-8)
+print(cases); print(aA)
 
 print(fit_tbl); print(conf)
 cat("\nSaved: output/tables/model_*.csv, model_equations.md; output/figures/fig_model_*.png/.pdf\n")

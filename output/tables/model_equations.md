@@ -10,8 +10,6 @@ Rows used: 40715. R-squared 0.5162. RMSE 1.1332 percentage points.
 
 ## Approval model (linear probability model; 1 = approved)
 
-approved = 1.3026 - 0.01135 x [dti_num] - 0.18038 x [loan_purposeHome improvement] - 0.12185 x [loan_purposeRefinancing] - 0.10311 x [loan_purposeCash-out refinancing] - 0.23929 x [loan_purposeOther purpose] - 0.39764 x [loan_purposeNot applicable] - 0.01435 x [lien_statusSecured by a subordinate lien] + 0.0128 x [open_end_line_of_creditOpen-end line of credit] + 0.04184 x [has_coapplicant] + 0.00068 x [loan_to_value_ratio] - 0.01642 x [derived_raceAmerican Indian or Alaska Native] + 0.001 x [derived_raceAsian] - 0.00855 x [derived_raceBlack or African American] + 0.0008 x [derived_raceNative Hawaiian or Other Pacific Islander] - 0.05567 x [derived_race2 or more minority races] + 0.00894 x [derived_raceJoint] - 0.2018 x [derived_raceFree Form Text Only] - 0.02518 x [derived_raceRace Not Available]
+approved = 1.29905 - 0.01136 x [dti_num] - 0.18051 x [loan_purposeHome improvement] - 0.12225 x [loan_purposeRefinancing] - 0.10511 x [loan_purposeCash-out refinancing] - 0.23993 x [loan_purposeOther purpose] - 0.40335 x [loan_purposeNot applicable] - 0.01408 x [lien_statusSecured by a subordinate lien] + 0.01277 x [open_end_line_of_creditOpen-end line of credit] + 0.04339 x [has_coapplicant] + 0.00065 x [loan_to_value_ratio]
 
-Rows used: 55919. R-squared 0.1751.
-
-Disclosure: this model includes applicant race (derived_race) under an instructor-approved exception (it scores 0.055 here, below the 0.1 rule) to describe patterns in public data for a course project. It is not a lending tool. U.S. fair-lending law prohibits lenders from using race in credit decisions, and any differences shown are associations that may reflect variables the data do not contain, such as credit score.
+Rows used: 55919. R-squared 0.1744.

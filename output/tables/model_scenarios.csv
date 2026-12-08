@@ -1,0 +1,4 @@
+case,lien_status,loan_purpose,open_end_line_of_credit,loan_type,loan_term,loan_to_value_ratio,dti_num,has_coapplicant,predicted_interest_rate,predicted_approval_probability,range_check
+A: first-time buyer,Secured by a first lien,Home purchase,Not an open-end line of credit,"Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)",360,90,43,0,6.85784381563251,0.868834992078481,all values inside the data
+C: home-equity line for a renovation,Secured by a subordinate lien,Home improvement,Open-end line of credit,"Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)",360,60,44,0,8.83411509611686,0.65630268927338,all values inside the data
+E: stretched FHA buyer,Secured by a first lien,Home purchase,Not an open-end line of credit,Federal Housing Administration insured (FHA),360,96.5,55,0,6.06714207733985,0.736762012952303,all values inside the data
