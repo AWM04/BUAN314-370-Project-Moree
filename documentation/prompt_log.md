@@ -406,6 +406,11 @@
 **What I did:** Recorded the approval of both predictor lists, the rows and the comparison categories; built the 17-column analysis file (92,854 rows, values identical to the full file); wrote the model script without running it; drafted expected directions for each predictor for Austin to confirm; asked whether race goes in the approval model.
 **Files changed:** scripts/13_build_model_data.R (new), data/processed/hmda_model.rds (new), scripts/14_models.R (new, not run), documentation/model_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md
 
+### 2026-12-07: What do you need from me?
+**Prompt:** what do you need from me?
+**What I did:** Listed the two open items before fitting: race in the approval model (yes or no) and confirming the drafted expected directions, including which direction he expects for loan-to-value ratio.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
