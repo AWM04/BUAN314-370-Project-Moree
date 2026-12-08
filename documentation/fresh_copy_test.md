@@ -128,3 +128,5 @@
 | output/tables/race_side_look_groups.csv | Identical |
 | output/tables/race_side_look_slopes.csv | Identical |
 | output/tables/race_side_look.md | Identical |
+
+**Cleanup (2026-12-08).** The temporary test copies were deleted at Austin's request.

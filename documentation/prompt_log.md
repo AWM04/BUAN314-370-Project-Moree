@@ -491,6 +491,11 @@
 **What I did:** Merged the Part 9 branch (run_all.R package check, README and fresh-copy notes) into main and pushed.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-08: Delete the test folders; README test done
+**Prompt:** lets delete temporary test folders and i did the readme we are good there
+**What I did:** Deleted the two temporary test copies (and their run output) outside the project folder; nothing inside the project or in ~/Downloads was touched. Recorded that Austin followed the README himself as the classmate check.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
