@@ -541,6 +541,11 @@
 **What I did:** Checked report/Final Report.pdf (45 pages, 1,595,732 bytes, made by Overleaf's pdfTeX). Its text is identical to my last test compile of report/static; looked at 32 of the 45 pages as images; no red "to write" boxes and no broken "??" references; the only placeholder is the recording link on the title page (Part 12). Linked the PDF in the README and committed it.
 **Files changed:** report/Final Report.pdf (added by Austin), README.md, documentation/prompt_log.md
 
+### 2026-12-08: Merge Part 10 to main
+**Prompt:** merge lets get everything on github
+**What I did:** Merged the working branch (Part 10: static LaTeX report, number audit, Overleaf PDF) into main and pushed main to GitHub.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
