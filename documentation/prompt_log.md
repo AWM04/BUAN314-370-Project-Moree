@@ -331,6 +331,11 @@
 **What I did:** Recorded that trial 9 (denial reasons breakdown) is kept, and listed the four views chosen for the HTML report (trials 5, 6, 8, 9).
 **Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md
 
+### 2026-12-07: Enough interactive figures?
+**Prompt:** we have enough interactive figures correct
+**What I did:** Answered that four interactive views look sufficient (no required number found in the project files; the course PDFs could not be read here) and that every report figure is also rebuilt in the HTML report, some with light hover interactions.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
