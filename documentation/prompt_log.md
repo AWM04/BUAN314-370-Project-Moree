@@ -451,6 +451,11 @@
 **What I did:** Recorded the decision in figure_list.md: the race side look goes in the report as its own labelled side section with the disclosure, separate from the models; also listed the Part 8 model figures and tables there.
 **Files changed:** documentation/figure_list.md, documentation/prompt_log.md
 
+### 2026-12-07: Breakdowns to approve (Prompt 8.5 groundwork)
+**Prompt:** give me some breakdowns that I can approve and then we will be done for today
+**What I did:** At Austin's request, drafted documentation/model_interpretation.md: one sentence per slope for both models (units, holding the others fixed, association wording), fit and known limits with counts, the slopes that came out against the expected directions with a possible reason backed by counts, the three cases, and what the models cannot say. Marked as a draft awaiting approval.
+**Files changed:** documentation/model_interpretation.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
