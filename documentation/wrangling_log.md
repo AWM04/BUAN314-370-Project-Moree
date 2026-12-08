@@ -31,3 +31,13 @@
 | Step | What changed | Why | Rows before | Rows after | Script |
 | --- | --- | --- | --- | --- | --- |
 | M1 | Saved data/processed/hmda_model.rds with 17 of the 109 columns (targets, row flags, the approved predictors, derived_race, debt_to_income_ratio, duplicate_row, loan_over_10m); values identical to hmda_clean.rds; no rows removed (109 → 17 columns in the new file) | Approved by Austin 2026-12-07 (documentation/model_plan.md): lowers the risk of using a banned or duplicate column in the models | 92,854 | 92,854 | scripts/13_build_model_data.R |
+
+**Part 11 page data (2026-12-08).** `hmda_clean.rds` and `hmda_model.rds` are not changed, and no rows or columns are removed from them. `scripts/18_page_data.R` saves summaries for the interactive report in `output/page_data.json` and in the data block of `docs/index.html`. How they are summarized, sampled and rounded (Prompt 11.1):
+
+| Step | What changed | Why | Rows before | Rows after | Script |
+| --- | --- | --- | --- | --- | --- |
+| P1 | Summaries only: counts, approval %, medians and quartiles by group, as in output/tables; approval % kept to 0.1, rates as stored, correlations to 0.001, model predictions and errors to 0.001 | The page needs only what each view draws (documentation/interactive_plan.md) | 92,854 | 92,854 (not changed) | scripts/18_page_data.R |
+| P2 | Heat-map click-through: random sample of 5,000 rows (set.seed(314)), 10 numeric variables, interest rate kept only for originated loans; pairs with approved use approval % in up to 10 equal-size groups of all decided applications (equal cut points from tied values merged) | Keeps the page small; the r shown is still the one from all rows | 92,854 | 5,000 (sample, page only) | scripts/18_page_data.R |
+| P3 | Model scatter plots: random sample of 5,000 of the 40,715 loans in the rate model (set.seed(314)); the 200-loan figure uses the same 200 loans as fig_model_rate_sample_errors; the approval histogram uses the figure's own 0.02-wide bars | Keeps the page small; the report figure draws all loans | 40,715 | 5,000 (sample, page only) | scripts/18_page_data.R |
+| P4 | Denial-reason filter: debt-to-income values 36 to 49 shown as one display group "36%-49%", and missing shown as "Not reported" (filter labels only; the data are not recoded) | 8 filter choices instead of 21 | 16,515 denied | 16,515 | scripts/18_page_data.R |
+

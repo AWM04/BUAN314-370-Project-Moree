@@ -561,6 +561,26 @@
 **What I did:** Merged the working branch (section 8 label fix, remade zip, replaced PDF) into main and pushed main to GitHub.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-08: Start Part 11, the interactive HTML report (Prompts 11.1 to 11.4)
+**Prompt:** (through the project coordinator) Start Part 11 of the course project, following the Part 11 section of the course instructions; confirm the Part 7 interactive plan with Austin first.
+**What I did:** Asked Austin to confirm the Part 7 plan plus the 4 model figures it did not cover (answer pending). Wrote scripts/18_page_data.R, which builds every view's data from the processed data (400 KB; one number per view checked against output/tables, 25 of 25 match) and writes it into a marked block of docs/index.html. Wrote docs/index.html by hand: one file with its own CSS and JavaScript, no libraries, fonts or images loaded from the web, the report's wording, all 24 report figures redrawn by the page (heat map click-through, switchable rate chart and denial-reason filters interactive, the others with hover), the explorer, the model tables and the race side look with its disclosure. Checked it in a browser at desktop and phone width. Wrote scripts/19_page_checks.R: 13 values to read off the page, computed straight from the processed data, all match. Added scripts 18 and 19 to run_all.R and the README.
+**Files changed:** scripts/18_page_data.R (new), scripts/19_page_checks.R (new), docs/index.html (new), output/page_data.json (new), documentation/page_checks.md (new), documentation/wrangling_log.md, run_all.R, README.md, documentation/prompt_log.md
+
+### 2026-12-08: Make the model figures interactive
+**Prompt:** i believe the models need to be interactice
+**What I did:** Added a lien-position switch to Figures 21 to 23 (with the error for that lien position across all 40,715 loans), a cutoff slider to Figure 24 that redraws the cutoff and updates a classification table (at 0.50 it gives the report's 46,360 of 55,919 correct), and a "Try an application" calculator that applies the two fitted equations. scripts/18_page_data.R now also writes the equations, the ranges of the model data and the error by lien position, and checks the equations against the three cases and the slider counts against the classification table.
+**Files changed:** scripts/18_page_data.R, docs/index.html, output/page_data.json, documentation/interactive_plan.md, documentation/prompt_log.md
+
+### 2026-12-08: Status question
+**Prompt:** what are we waiting on?
+**What I did:** Said nothing was waiting on Austin and that I was finishing Part 11.
+**Files changed:** none
+
+### 2026-12-08: Finish Part 11 (Prompt 11.5 audit, commit and push)
+**Prompt:** okay i want you to finish 11
+**What I did:** Ran the five checks of Prompt 11.5 (all pass: 24 of 24 figures, 0 of 319 numbers mismatched, nothing loaded from outside, works copied alone, every control works at phone width) and wrote documentation/page_audit.md. Put back about 50 figure PDFs and documentation/validation_results.md that a stopped rerun of run_all.R had rewritten with only a new date inside. Committed and pushed the branch. GitHub Pages (Prompt 11.5 "Do this") and Prompt 11.6 come after the merge to main.
+**Files changed:** documentation/page_audit.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

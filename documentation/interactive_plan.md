@@ -119,3 +119,11 @@ Checked 2026-12-07 against Prompt 7.5, the Part 7 checkpoint and the interactive
 
 One reading to note: the Figure 1 sample is 5,000 rows, and each scatter draws at most 5,000 points. The page stores 10 values per sampled row so that any pair can be drawn. If "data points" is read as values rather than points drawn, the sample can be cut to 500 rows per pair. The plan uses the first reading.
 
+## Part 11 additions (2026-12-08)
+
+- Austin confirmed the plan for Part 11 by asking to go ahead ("okay i want you to finish 11"), and asked that the model figures be interactive ("i believe the models need to be interactice"). The plan above was written before the models, so the 4 model figures were added in Part 11:
+  - **Figures 21 to 23 (predicted against actual rate, prediction errors, 200-loan sample):** buttons show both lien positions, first liens only or subordinate liens only; one choice applies to all three. A line above each figure gives the number of loans drawn and the average and typical error for that lien position across all loans in the model. The two scatters draw a random 5,000 of the 40,715 loans (seed 314); the size limit above is kept.
+  - **Figure 24 (predicted probability of approval):** a slider moves the cutoff from 0.30 to 1.26 in steps of 0.02 (the width of the bars). The dashed line, the shading of the bars and a table (correctly classified, approved called approved, denied called denied, and the two kinds of error, each with its count) follow it. At 0.50 the table gives the report's numbers.
+  - **Try an application:** menus and boxes for the predictors of both models; the page applies the two fitted equations (from output/tables) and gives both predictions, with a warning when a value is outside the model's data or the predicted probability is above 1 or below 0. scripts/18_page_data.R checks that the equations give the three case predictions in output/tables/model_scenarios.csv.
+- Audit: documentation/page_audit.md.
+
