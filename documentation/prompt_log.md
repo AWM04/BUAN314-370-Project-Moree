@@ -286,6 +286,11 @@
 **What I did:** Recorded the decision and tagged all 19 figures (6 report figures, 12 question figures, the full heat map) with a topic group in documentation/figure_list.md; placement in the report is left for the Overleaf step.
 **Files changed:** documentation/figure_list.md (new), documentation/prompt_log.md
 
+### 2026-12-07: Try out interactions (Prompt 7.4)
+**Prompt:** "lets go"
+**What I did:** Built four quick plotly trials in R in scratch/interaction_trials (Figure 2 hover and legend toggle, Figure 6 zoom, heat map hover, Figure 3 hover) and recorded what each adds and which exploration question it answers faster. Trials 1 and 2 are worth building, 3 maybe, 4 no.
+**Files changed:** documentation/interaction_trials.md (new), documentation/prompt_log.md (the trials are in the git-ignored scratch folder)
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
