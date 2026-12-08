@@ -506,6 +506,11 @@
 **What I did:** Read this as the OK to install TinyTeX (a small LaTeX program, 234 MB, in ~/Library/TinyTeX, outside the project; no system settings changed) plus its caption and enumitem packages. Compiled report/static: 0 errors, 44 pages, of which 26 are before the appendices (the course aims for 10 to 14). Fixed tables that ran past the margin, let long column names wrap, let the equations break across pages, and enlarged the two model scatter figures. Remade the Overleaf zip. The test PDF is not saved in the repository; the official PDF will come from Overleaf.
 **Files changed:** scripts/16_report_tables.R, report/static/main.tex, report/static/sections/05_models.tex, report/static/tables/, report/static/text/, report/overleaf_upload.zip, documentation/prompt_log.md
 
+### 2026-12-08: Drafts for the report sections still to write
+**Prompt:** show me drafts on things to fill these areas
+**What I did:** Wrote drafts of the five missing pieces (executive summary, section 6 findings and recommendations, notes for the three model figures, additions to section 7 limitations, section 8 next steps) in documentation/report_draft.md, each with its sources. They are marked as drafts and are not in the report until Austin approves them.
+**Files changed:** documentation/report_draft.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
