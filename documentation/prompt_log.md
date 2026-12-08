@@ -476,6 +476,11 @@
 **What I did:** Downloaded the pushed branch from GitHub as a ZIP into a temporary folder outside the project, ran renv::restore() and run_all.R there with no edits (41 seconds), and compared the 120 files the run wrote with the project's: 94 identical, 25 PDFs differ only in their internal date stamp, validation_results.md differs only in the run date. Nothing failed, so nothing needed fixing. Checked the repository for passwords, keys and personal data (none; renv.lock lists the public e-mail addresses of R package maintainers, as every renv.lock does) and for files over 50 MB (largest is the 35 MB raw CSV). The temporary folder is kept until Austin says to delete it.
 **Files changed:** documentation/fresh_copy_test.md (new), README.md, documentation/prompt_log.md
 
+### 2026-12-08: Keep the AI-use statement and merge Part 9
+**Prompt:** lets merge and use the ai statement you have
+**What I did:** Removed the "DRAFT" note so the README's AI-use statement stands as written (approved by Austin), then merged the Part 9 branch into main and pushed.
+**Files changed:** README.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
