@@ -30,7 +30,7 @@ steps <- data.frame(
              "06_build_codebook.R", "07_validate_data.R", "08_explore.R", "09_figure_style.R",
              "10_figures.R", "11_question_figures.R", "12_model_candidates.R",
              "13_build_model_data.R", "14_models.R", "15_race_side_look.R", "16_report_tables.R",
-             "17_audit_report_numbers.R"),
+             "17_audit_report_numbers.R", "18_page_data.R", "19_page_checks.R"),
   what = c("Check the raw data against the publisher's website (needs internet)",
            "Read-only check of the raw files",
            "Audit of the raw data",
@@ -48,7 +48,9 @@ steps <- data.frame(
            "Fit the two regression models",
            "Side look at applicant race (not part of the final models)",
            "Tables, approved wording and figure copies for the LaTeX report (writes report/static)",
-           "Number audit of the report text (writes documentation/number_audit.md)"),
+           "Number audit of the report text (writes documentation/number_audit.md)",
+           "Data for the interactive report (writes output/page_data.json and the data block of docs/index.html)",
+           "Checks of the interactive report's values against the processed data (writes documentation/page_checks.md)"),
   stringsAsFactors = FALSE)
 
 missing <- steps$script[!file.exists(file.path("scripts", steps$script))]
