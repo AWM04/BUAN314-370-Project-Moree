@@ -27,7 +27,7 @@ if (!file.exists("CLAUDE.md") || !dir.exists("scripts")) {
 }
 source("scripts/09_figure_style.R")      # data.table, ggplot2, theme_project(), save_figure()
 
-use_race <- FALSE   # Austin's choice (instructor-approved exception; see model_plan.md). TRUE adds derived_race.
+use_race <- TRUE    # Austin chose to use race (2026-12-07), instructor-approved exception; see model_plan.md
 
 m <- readRDS("data/processed/hmda_model.rds")
 

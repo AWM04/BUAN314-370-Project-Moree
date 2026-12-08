@@ -1,6 +1,6 @@
 # Model plan (Part 8, Prompt 8.1)
 
-Status: **Predictor lists, rows and comparison categories APPROVED by Austin (2026-12-07). Race and the expected directions still open.** Nothing has been fitted.
+Status: **APPROVED by Austin (2026-12-07): predictor lists, rows, comparison categories, race in the approval model (with disclosure), and the expected directions (LTV by lending logic).**
 
 Evidence comes from `scripts/12_model_candidates.R`, saved in `output/tables/model_candidates_evidence.csv` (one number per candidate, with row counts), `model_candidates_groups.csv` (the target's average in each category, with row counts) and `model_candidates_pairs.csv` (how strongly each pair of candidates goes together).
 
@@ -86,7 +86,7 @@ A new script, `scripts/13_build_model_data.R`, would save `data/processed/hmda_m
 | debt_to_income_ratio | The publisher's DTI categories, needed for the planned check that refits with 10 and 70 for the open ranges (cleaning step 15) |
 | duplicate_row, loan_over_10m | Flags kept in cleaning so results can be checked with and without those rows (steps 2 and 11) |
 
-## Draft expected directions (Claude's draft, for Austin to confirm or rewrite before fitting)
+## Expected directions (drafted by Claude, agreed by Austin 2026-12-07 before fitting; for LTV Austin chose lending logic)
 
 The course asks for one sentence per predictor, written before fitting, saying why it should matter and in which direction. These drafts use reasoning about lending plus the exploration numbers above. Where the two disagree it is said, because the course checkpoint asks you to explain any slope that comes out the other way.
 
@@ -110,4 +110,4 @@ The course asks for one sentence per predictor, written before fitting, saying w
 ## Austin's decision
 
 - 2026-12-07: "i like this lets move forward" (in reply to the breakdown of both models with the predictor lists above). Taken as approval of both predictor lists, the rows (complete_case), the comparison categories and the 17-column analysis file. The analysis file was then built (scripts/13_build_model_data.R).
-- Still open: race in the approval model (yes or no), and the expected directions above (confirm or rewrite). The model script (scripts/14_models.R) is written but has not been run.
+- 2026-12-07, before any model was fitted: "lets use race but keep a disclosure and i agree to use logic". So: derived_race is in the approval model (instructor-approved exception; eta 0.055, below the 0.1 rule; disclosure carried on every output that uses it), the drafted directions are agreed, and for loan-to-value ratio Austin expects the lending-logic direction: a **higher** LTV goes with a **higher** rate and a **lower** chance of approval.
