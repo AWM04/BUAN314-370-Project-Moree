@@ -20,7 +20,9 @@
 \usepackage{url}
 
 \graphicspath{{figures/}}
-\captionsetup{font=small, labelfont=bf}
+\captionsetup{font=small, labelfont=bf, skip=4pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
 \setlist{itemsep=2pt, topsep=4pt}
 \setlength{\parskip}{6pt}
 \setlength{\parindent}{0pt}
@@ -33,13 +35,13 @@
 % A slightly smaller single figure: \midfig{file}{caption}{label}
 \newcommand{\midfig}[3]{%
   \begin{figure}[H]\centering
-  \includegraphics[width=0.66\textwidth]{#1}
+  \includegraphics[width=0.62\textwidth]{#1}
   \caption{#2}\label{#3}
   \end{figure}}
 % One full-width figure: \onefig{file}{caption}{label}
 \newcommand{\onefig}[3]{%
   \begin{figure}[H]\centering
-  \includegraphics[width=0.78\textwidth]{#1}
+  \includegraphics[width=0.68\textwidth]{#1}
   \caption{#2}\label{#3}
   \end{figure}}
 % Two figures side by side, each with its own number: \twofigs{file}{caption}{label}{file}{caption}{label}
@@ -55,14 +57,14 @@
   \end{minipage}
   \end{figure}}
 % The heading of one exploration sub-question: \question{number}
-\newcommand{\question}[1]{\subsubsection*{Question #1}\emph{\input{text/qtitle_#1}}\par}
+\newcommand{\question}[1]{\par\medskip\textbf{Question #1.} \emph{\input{text/qtitle_#1}}\par}
 
 \begin{document}
 
 \input{sections/00_title}
 \input{sections/00_summary}
-\tableofcontents
-\newpage
+{\setcounter{tocdepth}{1}\tableofcontents}
+\bigskip
 
 \input{sections/01_business_problem}
 \input{sections/02_data}
@@ -82,5 +84,6 @@
 \input{sections/appendix_b_wrangling}
 \input{sections/appendix_c_ai_use}
 \input{sections/appendix_d_figures}
+\input{sections/appendix_e_supporting}
 
 \end{document}

@@ -218,7 +218,11 @@ write_tex(tabular(ds, ">{\\raggedright}p{0.22\\textwidth}>{\\raggedright\\arrayb
 # Room to grow (proposal.md): text before and after the formula, the missing-pieces table, the plan
 rtg <- md_section(proposal, "^## Room to grow")
 i_formula <- grep("^E\\[income\\]", rtg)[1]
-write_tex(md2tex(rtg[which(nzchar(rtg))[1]]), file.path(out_txt, "room_intro.tex"))
+rtg_first <- rtg[which(nzchar(rtg))[1]]            # two sentences: the first stays in section 8, the second leads into the formula (appendix)
+rtg_split <- regmatches(rtg_first, regexpr("\\. ", rtg_first), invert = TRUE)[[1]]
+stopifnot(length(rtg_split) == 2)
+write_tex(md2tex(paste0(rtg_split[1], ".")), file.path(out_txt, "room_intro.tex"))
+write_tex(md2tex(rtg_split[2]), file.path(out_txt, "room_formula_lead.tex"))
 write_tex(md2tex(rtg[i_formula + which(nzchar(rtg[(i_formula + 1):length(rtg)]))[1]]), file.path(out_txt, "room_where.tex"))
 mp <- md_table(rtg)
 write_tex(tabular(mp, paste0(">{\\raggedright}p{0.14\\textwidth}>{\\raggedright}p{0.16\\textwidth}>{\\raggedright}p{0.22\\textwidth}",

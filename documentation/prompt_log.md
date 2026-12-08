@@ -526,6 +526,11 @@
 **What I did:** (1) Corrected five counts in documentation/model_interpretation.md so they are counted on the 55,919 rows the approval model used (7,474 to 7,456; 20,813 to 20,776; 18.0% to 17.9%; 16,543 to 16,542; 15,209 to 15,208), with a note of the change. (2) Gave the 23 numbers a source: scripts/16_report_tables.R now writes output/tables/report_text_numbers.csv (18 rows) and scripts/14_models.R writes output/tables/model_approval_above_one.csv. Reran the audit: 600 numbers, 0 that do not match, 0 with no source. Test compile 0 errors; Overleaf zip remade.
 **Files changed:** documentation/model_interpretation.md, scripts/14_models.R, scripts/16_report_tables.R, scripts/17_audit_report_numbers.R, output/tables/report_text_numbers.csv, output/tables/model_approval_above_one.csv, documentation/number_audit.md, documentation/number_audit.csv, report/static/text/model_approval.tex, report/overleaf_upload.zip, README.md, documentation/prompt_log.md
 
+### 2026-12-08: Shorten the report body without moving findings; clear old zip files
+**Prompt:** okay lets make those changes and give e a new zip file. Also remove all other zip files from my folder i do not need
+**What I did:** Moved back-up detail to a new Appendix E (the two estimate tables, the data source table, and the expected-income formula, worked example and missing-data table from section 8); every finding, figure note, equation, slope reading, fit measure, classification table and case stays in the body. Made figures a little smaller, put the executive summary and contents on one page, and let two large tables float. Body is now 22 pages (was 27); 43 pages in all; 0 compile errors; audit still 0 and 0. Remade report/overleaf_upload.zip, the only zip in the project folder, and deleted my temporary copies outside it. No other zip on the Mac was touched.
+**Files changed:** report/static/main.tex, report/static/sections/ (00_summary, 02_data, 03_preparing, 05_models, 08_next_steps, appendix_e_supporting), report/static/text/, scripts/16_report_tables.R, documentation/number_audit.md, documentation/number_audit.csv, documentation/figure_list.md, report/overleaf_upload.zip, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
