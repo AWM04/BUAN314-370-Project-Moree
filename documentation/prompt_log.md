@@ -501,6 +501,11 @@
 **What I did:** Built the LaTeX project in report/static (main file, one file per section, bibliography, figures) and scripts/16_report_tables.R, which writes every table from output/tables and copies Austin's approved wording word for word from the documentation, so no number is typed by hand. The 7 report figures and 3 model figures sit in the body; the 12 extra question figures, the full heat map and the sample-errors figure are grouped by topic in an appendix. The executive summary, section 6 and parts of sections 5, 7 and 8 are marked TO WRITE for Austin. Packed report/overleaf_upload.zip. Not yet compiled: this Mac has no LaTeX, so the first compile is in Overleaf.
 **Files changed:** scripts/16_report_tables.R, report/static/ (main.tex, references.bib, sections/, tables/, text/, figures/), report/overleaf_upload.zip, run_all.R, README.md, documentation/figure_list.md, documentation/prompt_log.md
 
+### 2026-12-08: Test-compile the report on this Mac
+**Prompt:** ok lets test before full scale
+**What I did:** Read this as the OK to install TinyTeX (a small LaTeX program, 234 MB, in ~/Library/TinyTeX, outside the project; no system settings changed) plus its caption and enumitem packages. Compiled report/static: 0 errors, 44 pages, of which 26 are before the appendices (the course aims for 10 to 14). Fixed tables that ran past the margin, let long column names wrap, let the equations break across pages, and enlarged the two model scatter figures. Remade the Overleaf zip. The test PDF is not saved in the repository; the official PDF will come from Overleaf.
+**Files changed:** scripts/16_report_tables.R, report/static/main.tex, report/static/sections/05_models.tex, report/static/tables/, report/static/text/, report/overleaf_upload.zip, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

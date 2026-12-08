@@ -25,10 +25,17 @@
 \setlength{\parskip}{6pt}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
 
 % A red box that marks text Austin still has to write. Search the project for \towrite to find them all.
 \newcommand{\towrite}[1]{\par\medskip\noindent\fcolorbox{red}{red!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{TO WRITE (Austin):} #1}}\par\medskip}
 
+% A slightly smaller single figure: \midfig{file}{caption}{label}
+\newcommand{\midfig}[3]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=0.66\textwidth]{#1}
+  \caption{#2}\label{#3}
+  \end{figure}}
 % One full-width figure: \onefig{file}{caption}{label}
 \newcommand{\onefig}[3]{%
   \begin{figure}[H]\centering

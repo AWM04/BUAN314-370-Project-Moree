@@ -14,15 +14,15 @@
 \endhead
 \bottomrule
 \endfoot
-\texttt{duplicate\_row} & 1 if the row is an exact copy of an earlier row (all 99 raw columns identical) & 1 (101), 0 (92,753) & all raw columns & 2 \\
-\texttt{exempt\_reporter} & 1 if any numeric column or debt\_to\_income\_ratio said ``Exempt'' in the raw file & 1 (231), 0 (92,623) & 22 numeric columns, debt\_to\_income\_ratio & 5 \\
-\texttt{ltv\_implausible} & 1 if raw loan\_to\_value\_ratio was above 150 (value now missing) & 1 (52) & loan\_to\_value\_ratio & 8 \\
-\texttt{income\_nonpositive} & 1 if raw income was at or below 0 (value now missing) & 1 (1,915) & income & 9 \\
-\texttt{loan\_over\_10m} & 1 if loan\_amount is above \$10,000,000 & 1 (57) & loan\_amount & 11 \\
-\texttt{dti\_num} & Debt-to-income ratio as a number, percent: the exact value for 36 to 49; 15 for \textless{}20\%, 25 for 20\%-\textless{}30\%, 33 for 30\%-\textless{}36\%, 55 for 50\%-60\%, 65 for \textgreater{}60\% (15 and 65 chosen by Austin) & 15 to 65; missing where the ratio is NA or Exempt (32,696) & debt\_to\_income\_ratio & 15 \\
-\texttt{approved} & Classification target: 1 if action\_taken is 1 or 2, 0 if 3, missing otherwise & 1 (50,300), 0 (16,515), missing (26,039) & action\_taken & 19 \\
-\texttt{originated} & 1 if action\_taken is 1 (loan originated); marks the rows for the interest-rate target & 1 (46,847), 0 (46,007) & action\_taken & 19 \\
-\texttt{has\_coapplicant} & 0 if co-applicant sex is 5, age 9999, ethnicity-1 5 and race-1 8 (all say no co-applicant); 1 if none of them do; missing if they conflict & 0 (45,319), 1 (47,276), missing (259) & co\_applicant\_sex, co\_applicant\_age, co\_applicant\_ethnicity\_1, co\_applicant\_race\_1 & 19 \\
-\texttt{complete\_case} & 1 if the row is a decided application (approved not missing) and loan\_amount, loan\_to\_value\_ratio, dti\_num, income, property\_value and loan\_term are all present; used to fit the models & 1 (56,042), 0 (36,812) & approved and the six columns named & 21 \\
+\texttt{duplicate\_\allowbreak row} & 1 if the row is an exact copy of an earlier row (all 99 raw columns identical) & 1 (101), 0 (92,753) & all raw columns & 2 \\
+\texttt{exempt\_\allowbreak reporter} & 1 if any numeric column or debt\_\allowbreak to\_\allowbreak income\_\allowbreak ratio said ``Exempt'' in the raw file & 1 (231), 0 (92,623) & 22 numeric columns, debt\_\allowbreak to\_\allowbreak income\_\allowbreak ratio & 5 \\
+\texttt{ltv\_\allowbreak implausible} & 1 if raw loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio was above 150 (value now missing) & 1 (52) & loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio & 8 \\
+\texttt{income\_\allowbreak nonpositive} & 1 if raw income was at or below 0 (value now missing) & 1 (1,915) & income & 9 \\
+\texttt{loan\_\allowbreak over\_\allowbreak 10m} & 1 if loan\_\allowbreak amount is above \$10,000,000 & 1 (57) & loan\_\allowbreak amount & 11 \\
+\texttt{dti\_\allowbreak num} & Debt-to-income ratio as a number, percent: the exact value for 36 to 49; 15 for \textless{}20\%, 25 for 20\%-\textless{}30\%, 33 for 30\%-\textless{}36\%, 55 for 50\%-60\%, 65 for \textgreater{}60\% (15 and 65 chosen by Austin) & 15 to 65; missing where the ratio is NA or Exempt (32,696) & debt\_\allowbreak to\_\allowbreak income\_\allowbreak ratio & 15 \\
+\texttt{approved} & Classification target: 1 if action\_\allowbreak taken is 1 or 2, 0 if 3, missing otherwise & 1 (50,300), 0 (16,515), missing (26,039) & action\_\allowbreak taken & 19 \\
+\texttt{originated} & 1 if action\_\allowbreak taken is 1 (loan originated); marks the rows for the interest-rate target & 1 (46,847), 0 (46,007) & action\_\allowbreak taken & 19 \\
+\texttt{has\_\allowbreak coapplicant} & 0 if co-applicant sex is 5, age 9999, ethnicity-1 5 and race-1 8 (all say no co-applicant); 1 if none of them do; missing if they conflict & 0 (45,319), 1 (47,276), missing (259) & co\_\allowbreak applicant\_\allowbreak sex, co\_\allowbreak applicant\_\allowbreak age, co\_\allowbreak applicant\_\allowbreak ethnicity\_\allowbreak 1, co\_\allowbreak applicant\_\allowbreak race\_\allowbreak 1 & 19 \\
+\texttt{complete\_\allowbreak case} & 1 if the row is a decided application (approved not missing) and loan\_\allowbreak amount, loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio, dti\_\allowbreak num, income, property\_\allowbreak value and loan\_\allowbreak term are all present; used to fit the models & 1 (56,042), 0 (36,812) & approved and the six columns named & 21 \\
 \end{longtable}
 }

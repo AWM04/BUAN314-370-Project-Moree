@@ -58,6 +58,7 @@ md2tex_one <- function(s) {
   }
   esc <- function(x) {
     x <- gsub("([&%$#_{}])", "\\\\\\1", x)
+    x <- gsub("\\\\_", "\\\\_\\\\allowbreak ", x)      # long column names may break after an underscore
     x <- gsub("~", "\\\\textasciitilde{}", x)
     gsub("\\^", "\\\\textasciicircum{}", x)
   }
@@ -343,8 +344,8 @@ sel <- wl[match(cleaning_steps_shown, wl$Step), c("Step", "What changed", "Why",
 write_tex(tabular(sel, paste0("r>{\\raggedright}p{0.36\\textwidth}>{\\raggedright}p{0.30\\textwidth}",
                               ">{\\raggedleft}p{0.07\\textwidth}>{\\raggedleft\\arraybackslash}p{0.07\\textwidth}"),
                   size = "\\footnotesize"), file.path(out_tab, "tab_cleaning.tex"))
-write_tex(longtab(wl, paste0("r>{\\raggedright}p{0.27\\textwidth}>{\\raggedright}p{0.25\\textwidth}",
-                             ">{\\raggedleft}p{0.06\\textwidth}>{\\raggedleft}p{0.06\\textwidth}>{\\raggedright\\arraybackslash}p{0.17\\textwidth}"),
+write_tex(longtab(wl, paste0("r>{\\raggedright}p{0.25\\textwidth}>{\\raggedright}p{0.23\\textwidth}",
+                             ">{\\raggedleft}p{0.065\\textwidth}>{\\raggedleft}p{0.065\\textwidth}>{\\raggedright\\arraybackslash}p{0.14\\textwidth}"),
                   caption = "Wrangling log: every step that changed rows or columns.", label = "tab:wrangling"),
           file.path(out_tab, "tab_wrangling_log.tex"))
 write_tex(md2tex(wl_lines[grepl("^\\*\\*Row accounting", wl_lines)][1]), file.path(out_txt, "row_accounting.tex"))
@@ -352,7 +353,7 @@ write_tex(md2tex(wl_lines[grepl("^\\*\\*Row accounting", wl_lines)][1]), file.pa
 # Action taken (q02a)
 at <- csv("q02a_action_taken.csv")
 at[[2]] <- num(at[[2]]); at[[3]] <- num(at[[3]], 1)
-write_tex(tabular(at, "lrrl", header = c("Action taken", "Rows", "Share of all rows (\\%)", "Counted in the approval target as")),
+write_tex(tabular(at, ">{\\raggedright}p{0.32\\textwidth}r>{\\raggedleft}p{0.14\\textwidth}>{\\raggedright\\arraybackslash}p{0.30\\textwidth}", header = c("Action taken", "Rows", "Share of all rows (\\%)", "Counted in the approval target as")),
           file.path(out_tab, "tab_action_taken.tex"))
 
 # Predictors and the evidence behind them (model_candidates_evidence.csv)
@@ -364,7 +365,9 @@ pred_table <- function(target, vars, file) {
   stopifnot(!anyNA(e$variable))
   d <- data.frame(a = unname(var_label[e$variable]), b = paste0("`", e$variable, "`"), c = e$type, d = e$measure,
                   e = sub("^-", "\u2212", formatC(e$value, format = "f", digits = 3)), f = num(e$rows_n), stringsAsFactors = FALSE)
-  write_tex(tabular(d, "lllllr", header = c("Predictor", "Column", "Kind", "Measure", "With the target", "Rows"), size = "\\footnotesize"),
+  write_tex(tabular(d, paste0(">{\\raggedright}p{0.24\\textwidth}>{\\raggedright}p{0.20\\textwidth}l>{\\raggedright}p{0.14\\textwidth}",
+                              ">{\\raggedleft}p{0.08\\textwidth}r"),
+                    header = c("Predictor", "Column", "Kind", "Measure", "With the target", "Rows"), size = "\\footnotesize"),
             file.path(out_tab, file))
 }
 est_rate <- csv("model_rate_estimates.csv"); est_appr <- csv("model_approval_estimates.csv")
@@ -436,8 +439,8 @@ write_tex(tabular(scd, paste0(">{\\raggedright}p{0.27\\textwidth}", paste(rep(">
                   header = c("", md2tex(sc$case)), escape = FALSE), file.path(out_tab, "tab_scenarios.tex"))
 
 # Race side look
-race_align <- paste0(">{\\raggedright}p{0.30\\textwidth}", paste(rep(">{\\raggedleft}p{0.10\\textwidth}", 4), collapse = ""),
-                     ">{\\raggedleft\\arraybackslash}p{0.10\\textwidth}")
+race_align <- paste0(">{\\raggedright}p{0.27\\textwidth}", paste(rep(">{\\raggedleft}p{0.11\\textwidth}", 4), collapse = ""),
+                     ">{\\raggedleft\\arraybackslash}p{0.11\\textwidth}")
 rg <- csv("race_side_look_groups.csv")
 rgd <- data.frame(a = rg$derived_race, b = num(rg$decided_n), c = num(rg$approved_n), d = num(rg$approved_pct, 1),
                   e = num(rg$originated_n), f = formatC(rg$mean_rate, format = "f", digits = 3), stringsAsFactors = FALSE)
