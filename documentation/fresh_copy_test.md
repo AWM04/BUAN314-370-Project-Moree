@@ -4,6 +4,8 @@
 
 **Result.** All 16 steps ran with no edits, in 41 seconds. The run wrote 120 files. Each was compared byte for byte with the same file in the project folder: 94 are identical, 25 PDF figures differ only in the date stamp written inside every PDF, and 1 file (validation_results.md) differs only in the run date on one line. No file is missing and no output differs in content. 18 other files in the compared folders (documentation the run does not write) are also identical.
 
+
+**Austin's own run (2026-12-08).** Austin downloaded the ZIP from GitHub's main branch, opened RStudio without the project file, used `setwd()`, ran `renv::restore()` and chose to activate the project. Because that R session was not yet using the project's library, renv installed only the 2 packages whose versions differed from his own (systemfonts, textshaping), and `run_all.R` stopped at step 01 with "there is no package called 'data.table'". Step 00 had reported that it "could not reach the publisher", but the real cause was the same missing package (digest). After Session > Restart R, `renv::restore()` and `source("run_all.R")`, all 16 steps ran in 42 seconds and wrote 120 files. Fixes made: `run_all.R` now checks the project library first and runs `renv::restore()` itself if anything is missing (tested by repeating Austin's steps on a copy, which then ran all 16 steps with every output matching); step 00 is now skipped only when the error really is a network error; and the README asks readers to open the `.Rproj` file, or to restart R if they used `setwd()`.
 | Output file | Fresh copy matches? |
 | --- | --- |
 | data/processed/hmda_clean_preview.csv | Identical |

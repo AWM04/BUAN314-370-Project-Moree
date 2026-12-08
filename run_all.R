@@ -55,6 +55,33 @@ if (!file.exists("data/raw/county_06073.csv")) {
 }
 
 rscript  <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
+
+# ---- Package check (added 2026-12-08 after Austin's own fresh-copy run) ----
+# Each step runs in a fresh R session that starts in this folder, so renv switches it to the project's own
+# package library (the versions in renv.lock). Before step 00, check in such a session that the library is
+# complete; if it is not, run renv::restore() there to install the recorded versions, then check again.
+# This covers a reader who ran renv::restore() from an R session where the project was not yet active,
+# which installs only part of the library.
+needed  <- c("data.table", "digest", "ggplot2", "jsonlite", "ragg", "xml2")   # packages the scripts load
+in_child <- function(code) system2(rscript, c("-e", shQuote(code)))   # runs R code in a fresh session in this folder
+check_file <- gsub("\\\\", "/", tempfile(fileext = ".txt"))   # forward slashes, also on Windows
+check_code <- paste0("m <- c(", paste0("\"", needed, "\"", collapse = ", "), "); ",
+                     "writeLines(m[!vapply(m, requireNamespace, logical(1), quietly = TRUE)], \"", check_file, "\")")
+check_lacking <- function() { unlink(check_file); in_child(check_code)
+  if (file.exists(check_file)) readLines(check_file) else needed }
+lacking <- check_lacking()
+if (length(lacking) > 0) {
+  cat("The project's package library is missing: ", paste(lacking, collapse = ", "), ".\n",
+      "Installing the recorded package versions with renv::restore() (a few minutes the first time) ...\n\n", sep = "")
+  in_child("renv::restore(prompt = FALSE)")
+  lacking <- check_lacking()
+  if (length(lacking) > 0) {
+    stop("These packages are still missing after renv::restore(): ", paste(lacking, collapse = ", "), ".\n",
+         "Fix: in RStudio choose Session > Restart R, check that the Console shows this project folder, ",
+         "run renv::restore() and answer y, then run source(\"run_all.R\") again.", call. = FALSE)
+  }
+  cat("\nPackages installed. Starting the run.\n\n")
+}
 log_dir  <- "output/run_logs"
 dir.create(log_dir, showWarnings = FALSE, recursive = TRUE)
 watched  <- c("data/processed", "output", "documentation")      # folders whose new or changed files are listed at the end
@@ -75,9 +102,13 @@ for (i in seq_len(nrow(steps))) {
   secs <- round(as.numeric(difftime(Sys.time(), t0, units = "secs")), 1)
   if (status != 0) {
     tail_lines <- tail(readLines(log, warn = FALSE), 15)
-    if (s == "00_download_raw_files.R" && file.exists("data/raw/county_06073.csv")) {
-      cat(sprintf("Step %2d of %d  %-30s could not reach the publisher (no internet?). data/raw already has the files, so the run carries on.\n",
-                  i, nrow(steps), s))
+    # Step 00 is allowed to fail only when the publisher's website cannot be reached (it is a check, and
+    # data/raw already has the files). Any other error in it stops the run like any other step.
+    net_error <- any(grepl("cannot open URL|Could not resolve|resolve host|Timeout|timed out|cannot open the connection|HTTP status|internet",
+                           tail_lines, ignore.case = TRUE))
+    if (s == "00_download_raw_files.R" && net_error && file.exists("data/raw/county_06073.csv")) {
+      cat(sprintf("Step %2d of %d  %-30s could not reach the publisher's website, so the raw file was not compared with it.\n", i, nrow(steps), s))
+      cat("    data/raw already has the raw files, so the run carries on. Reason given: ", tail(tail_lines, 1), "\n", sep = "")
       next
     }
     cat(sprintf("Step %2d of %d  %-30s FAILED after %s s. Last lines of %s:\n", i, nrow(steps), s, secs, log))

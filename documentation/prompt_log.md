@@ -481,6 +481,11 @@
 **What I did:** Removed the "DRAFT" note so the README's AI-use statement stands as written (approved by Austin), then merged the Part 9 branch into main and pushed.
 **Files changed:** README.md, documentation/prompt_log.md
 
+### 2026-12-08: Austin's own stranger run stopped at step 2
+**Prompt:** (through the coordinator) this is what i got / i got this (screenshots of renv::restore() and run_all.R)
+**What I did:** Found the cause: renv::restore() was run from an R session that had not switched to the project's library, so only 2 packages were installed and step 01 could not find data.table; step 00's "could not reach the publisher" was the same missing package, not the internet. Made run_all.R check the project library first and run renv::restore() itself if anything is missing, let step 00 be skipped only for a real network error, and told README readers to open the .Rproj (or restart R after setwd). Tested by repeating Austin's steps on a copy: all 16 steps ran and every output matched. Austin's own rerun after restarting R also passed (42 s, 120 files). Recorded both in fresh_copy_test.md.
+**Files changed:** run_all.R, README.md, documentation/fresh_copy_test.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

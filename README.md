@@ -51,9 +51,9 @@ The project answers the descriptive statement in full and makes a first pass at 
 ## How to run everything
 
 1. **Download the project.** On this repository's GitHub page, click the green **Code** button, then **Download ZIP**, and unzip it anywhere on your computer.
-2. **Open it in RStudio.** Double-click `buan314-370-project-moree.Rproj` in the unzipped folder. This sets R to work in the project folder, which every script needs.
-3. **Install the same package versions.** In the RStudio Console, run `install.packages("renv")` and then `renv::restore()`, and answer `y` when asked. This installs the exact versions listed in `renv.lock`.
-4. **Run the master script.** In the Console, run `source("run_all.R")`. It runs the 16 numbered scripts in order, each in a fresh R session, prints a line as each one finishes, and stops with a message if one fails.
+2. **Open it in RStudio.** Double-click `buan314-370-project-moree.Rproj` in the unzipped folder (or in RStudio choose File > Open Project). This sets R to work in the project folder, which every script needs, and switches on the project's own package library. Please open the project this way rather than typing `setwd()`; if you already used `setwd()`, choose Session > Restart R before step 3.
+3. **Install the same package versions.** In the RStudio Console, run `renv::restore()` and answer `y` when asked. This installs the exact versions listed in `renv.lock`. If R says renv is not installed, run `install.packages("renv")` first. If R shows a menu asking whether to activate the project, type `1` and press Enter.
+4. **Run the master script.** In the Console, run `source("run_all.R")`. It first checks that the project's package library is complete and, if not, runs `renv::restore()` itself. Then it runs the 16 numbered scripts in order, each in a fresh R session, prints a line as each one finishes, and stops with a message if one fails.
 5. **Check the results.** When it ends it prints the total time and the list of files it wrote. The processed data are in `data/processed`, the tables in `output/tables`, the figures in `output/figures`, and what each step printed in `output/run_logs`.
 
 **Expected run time:** about 35 to 45 seconds for `run_all.R` on a 2026 Mac laptop, plus a few minutes the first time for `renv::restore()` to install packages.
