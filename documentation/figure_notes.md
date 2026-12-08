@@ -53,3 +53,14 @@ Each note has the one-sentence takeaway (the Part 7 checkpoint asks for one per 
 - **Numbers:** 46,668 originated loans with a rate; 25th percentile 6.25%, median 6.99%, 75th percentile 8.2%; minimum 1%, maximum 17.125%; 45,671 loans (97.9%) between 4% and 12%.
 - **Look first at:** the tall cluster between 5.5% and 8% and the smaller hump near 9% to 10%.
 - **Cannot show:** which loans sit in the tail (see Figures 3 and 4 for lien position and loan type).
+
+## Figure 7 (Q8, Q9). Reasons given for denied applications
+
+*Added 2026-12-07 at Austin's request ("lets add one so it is all the same"); DRAFT until Austin approves it.*
+
+- **File:** output/figures/fig_denial_reasons.png / .pdf (scripts/10_figures.R). Table: output/tables/fig_denial_reasons_data.csv. Interactive version: the denial reasons view in the HTML report (trial 9).
+- **Takeaway:** Debt-to-income is the first reason lenders gave for 39.9% of denied applications, more than twice as often as the next reason, an incomplete application (16.3%).
+- **Numbers:** 16,515 denied applications. First reason: debt-to-income 6,589 (39.9%), credit application incomplete 2,691 (16.3%), credit history 2,228 (13.5%), collateral 2,052 (12.4%), other 1,813 (11.0%), unverifiable information 559 (3.4%), insufficient cash 471 (2.9%), employment history 100 (0.6%), Exempt 8, mortgage insurance denied 4. Counting any of the four reasons listed: debt-to-income 7,183 (43.5%), credit application incomplete 2,898 (17.5%), credit history 2,835 (17.2%), collateral 2,598 (15.7%). 3,069 denied applications (18.6%) list more than one reason. Of the 5,246 denied applications with debt-to-income above 60%, 3,856 (73.5%) give debt-to-income as the first reason.
+- **Look first at:** the top bar against the second bar.
+- **Cannot show:** why an application was denied beyond the code the lender reported. Denial reasons are recorded at the decision, so they are described here and are never used as predictors. Approved applications have no reason, so this figure says nothing about them.
+

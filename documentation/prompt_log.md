@@ -346,6 +346,11 @@
 **What I did:** Added Figure 7, a bar chart of the first denial reason for the 16,515 denied applications (count and share on each bar; denial reasons described only, not used as predictors), to scripts/10_figures.R with its data table; tagged it in group C of the figure list; corrected the earlier note that said no static figure would be added.
 **Files changed:** scripts/10_figures.R, output/figures/fig_denial_reasons.png/.pdf, output/tables/fig_denial_reasons_data.csv, output/tables/fig_mappings.csv, documentation/figure_list.md, documentation/interaction_trials.md, documentation/prompt_log.md
 
+### 2026-12-07: Figure note for Figure 7
+**Prompt:** lets add one so it is all the same
+**What I did:** Drafted a Figure 7 entry in figure_notes.md in the same format as Figures 1-6 (takeaway, numbers with counts, look first at, cannot show), marked DRAFT for Austin's approval.
+**Files changed:** documentation/figure_notes.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
