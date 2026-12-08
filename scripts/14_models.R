@@ -13,12 +13,13 @@
 # Reads:  data/processed/hmda_model.rds  (built by scripts/13_build_model_data.R)
 # Writes (output/tables): model_rate_estimates.csv, model_approval_estimates.csv, model_fit.csv,
 #   model_equations.md, model_approval_confusion.csv, model_check_rows.csv
-# Writes (output/figures): fig_model_rate_pred_vs_actual, fig_model_rate_residuals,
+# Writes (output/figures): fig_model_rate_pred_vs_actual, fig_model_rate_residuals, fig_model_rate_sample_errors,
 #   fig_model_approval_pred_prob (png and pdf)
 #
 # How to run: open buan314-370-project-moree.Rproj in RStudio, then  source("scripts/14_models.R")
 # Packages used: data.table, ggplot2 (through scripts/09_figure_style.R).
-# The only random step is the choice of three example rows for the hand check (seed 314).
+# Random steps (seed 314): the three example rows for the hand check, the drawing order of the dots,
+# and the 200-loan sample in fig_model_rate_sample_errors.
 
 if (!file.exists("CLAUDE.md") || !dir.exists("scripts")) {
   stop("R is not working in the project folder (it is in ", getwd(), ").\n",
@@ -123,6 +124,7 @@ stopifnot(all(abs(ck$prediction_by_hand - ck$prediction_by_lm) < 1e-8))
 lien_short <- function(x) short_name("lien_status", x)
 fr <- data.table(predicted = pr, actual = yr, residual = residuals(fit_rate),
                  lien = lien_short(model.frame(fit_rate)$lien_status))
+fr_in_order <- copy(fr)                               # kept in model order for the 200-loan sample below
 fr <- fr[sample(.N)]                                   # random drawing order so neither lien hides the other (seed 314 above)
 n_lien <- fr[, .N, by = lien][order(lien)]
 lien_lab <- setNames(sprintf("%s (n = %s)", n_lien$lien, format(n_lien$N, big.mark = ",")), n_lien$lien)
@@ -146,6 +148,22 @@ p2 <- ggplot(fr, aes(predicted, residual, colour = lien)) +
        subtitle = sprintf("%s originated loans; error = actual minus predicted; dashed line = no error", format(nrow(fr), big.mark = ",")),
        x = "Predicted interest rate (%)", y = "Prediction error (percentage points)")
 save_figure(p2, "fig_model_rate_residuals", height = 5)
+
+# Companion view (Austin, 2026-12-07): a random sample of 200 loans, each error drawn as a line from the
+# perfect-prediction line to the loan's dot, so single errors are easy to see. The full figure above stays.
+set.seed(314)
+fs <- fr_in_order[sample(.N, 200)]
+p2b <- ggplot(fs, aes(predicted, actual, colour = lien)) +
+  geom_abline(slope = 1, intercept = 0, colour = fixed_colors$text, linewidth = 0.6, linetype = "dashed") +
+  geom_segment(aes(xend = predicted, yend = predicted), linewidth = 0.4, alpha = 0.6) +
+  geom_point(size = 1.8) +
+  scale_colour_manual(values = pal("lien_status"), name = NULL) +
+  labs(title = "Interest-rate model: how far each loan lands from its prediction",
+       subtitle = sprintf("Random sample of 200 of the %s loans (seed 314); vertical line = prediction error", format(nrow(fr), big.mark = ",")),
+       x = "Predicted interest rate (%)", y = "Actual interest rate (%)",
+       caption = sprintf("Average size of error: %.2f percentage points in this sample, %.2f across all %s loans.",
+                         mean(abs(fs$actual - fs$predicted)), mean(abs(fr$actual - fr$predicted)), format(nrow(fr), big.mark = ",")))
+save_figure(p2b, "fig_model_rate_sample_errors", height = 5)
 
 fa <- data.table(prob = pa, actual = factor(ya, 0:1, c("Denied", "Approved")))
 n_out <- fa[, .(n = .N, above1 = sum(prob > 1)), by = actual]

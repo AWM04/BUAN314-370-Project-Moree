@@ -426,6 +426,11 @@
 **What I did:** Drew a scratch trial: a random sample of 200 of the 40,715 loans (seed 314) with each loan's prediction error drawn as a line from the perfect-prediction line (sample mean absolute error 0.735 vs 0.769 for all loans). Suggested keeping the full figure and adding this one; not yet added to the model script.
 **Files changed:** scratch/model_trials/rate_snapshot.R and .png (scratch, not committed), documentation/prompt_log.md
 
+### 2026-12-07: Keep both predicted-vs-actual views
+**Prompt:** yes i ike this lets have both
+**What I did:** Added the 200-loan sample view (seed 314) to the model script as a finished figure next to the full one, with the average error in the sample (0.73) and across all 40,715 loans (0.77) in its caption.
+**Files changed:** scripts/14_models.R, output/figures/fig_model_rate_sample_errors.png/.pdf (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
