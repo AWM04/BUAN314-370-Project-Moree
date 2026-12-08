@@ -1,0 +1,96 @@
+# run_all.R
+# Part 9, Prompt 9.1: the master script. It reruns the whole project, from the raw data to every
+# processed file, table, figure and model result, by running the numbered scripts in scripts/ in order.
+#
+# Each numbered script runs in its own fresh R session (a separate Rscript process), so nothing left
+# over from one step or from your own R session can affect the next one. The master script prints a
+# line as each step finishes, with the time it took, and stops at the first step that fails.
+# Everything a step prints is saved in output/run_logs/NN_name.log (these logs are not on GitHub).
+# At the end it prints the total run time and the list of files the run wrote or changed.
+#
+# How to run: in RStudio choose File > Open Project, open buan314-370-project-moree.Rproj, then
+#   source("run_all.R")
+# or from a terminal in the project folder:
+#   Rscript run_all.R
+#
+# Step 00 compares data/raw with the publisher's website, so it needs an internet connection.
+# If there is no connection, the master script says so and carries on, because data/raw already
+# holds the raw files. Every other step works offline.
+# Packages used here: none beyond base R. Nothing here is random (seeds are set inside the scripts).
+
+if (!file.exists("CLAUDE.md") || !dir.exists("scripts")) {
+  stop("R is not working in the project folder (it is in ", getwd(), ").\n",
+       "Fix: in RStudio choose File > Open Project and open buan314-370-project-moree.Rproj, then run this again.",
+       call. = FALSE)
+}
+
+steps <- data.frame(
+  script = c("00_download_raw_files.R", "01_check_raw_files.R", "02_audit_raw_data.R",
+             "03_count_cleaning_options.R", "04_build_code_lists.R", "05_clean_data.R",
+             "06_build_codebook.R", "07_validate_data.R", "08_explore.R", "09_figure_style.R",
+             "10_figures.R", "11_question_figures.R", "12_model_candidates.R",
+             "13_build_model_data.R", "14_models.R", "15_race_side_look.R"),
+  what = c("Check the raw data against the publisher's website (needs internet)",
+           "Read-only check of the raw files",
+           "Audit of the raw data",
+           "Counts behind the cleaning options",
+           "Code lists in the codebook",
+           "Clean the data (writes data/processed/hmda_clean.rds)",
+           "Variable table of the codebook",
+           "Validation tests on the processed data",
+           "Exploration tables and correlation matrix",
+           "Figure style and palette",
+           "Report figures",
+           "One figure for every exploration question",
+           "Evidence for the model predictors",
+           "Slim analysis file for the models (writes data/processed/hmda_model.rds)",
+           "Fit the two regression models",
+           "Side look at applicant race (not part of the final models)"),
+  stringsAsFactors = FALSE)
+
+missing <- steps$script[!file.exists(file.path("scripts", steps$script))]
+if (length(missing) > 0) stop("These scripts are missing from scripts/: ", paste(missing, collapse = ", "), call. = FALSE)
+if (!file.exists("data/raw/county_06073.csv")) {
+  message("data/raw/county_06073.csv is not here, so step 00 will download it from the publisher (internet needed).")
+}
+
+rscript  <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
+log_dir  <- "output/run_logs"
+dir.create(log_dir, showWarnings = FALSE, recursive = TRUE)
+watched  <- c("data/processed", "output", "documentation")      # folders whose new or changed files are listed at the end
+snapshot <- function() {
+  f <- list.files(watched, recursive = TRUE, full.names = TRUE)
+  f <- f[!startsWith(f, log_dir)]
+  setNames(as.numeric(file.mtime(f)), f)
+}
+before   <- snapshot()
+t_start  <- Sys.time()
+
+cat("Running ", nrow(steps), " steps with ", R.version.string, "\n\n", sep = "")
+for (i in seq_len(nrow(steps))) {
+  s   <- steps$script[i]
+  log <- file.path(log_dir, sub("\\.R$", ".log", s))
+  t0  <- Sys.time()
+  status <- system2(rscript, file.path("scripts", s), stdout = log, stderr = log)
+  secs <- round(as.numeric(difftime(Sys.time(), t0, units = "secs")), 1)
+  if (status != 0) {
+    tail_lines <- tail(readLines(log, warn = FALSE), 15)
+    if (s == "00_download_raw_files.R" && file.exists("data/raw/county_06073.csv")) {
+      cat(sprintf("Step %2d of %d  %-30s could not reach the publisher (no internet?). data/raw already has the files, so the run carries on.\n",
+                  i, nrow(steps), s))
+      next
+    }
+    cat(sprintf("Step %2d of %d  %-30s FAILED after %s s. Last lines of %s:\n", i, nrow(steps), s, secs, log))
+    cat(paste0("    ", tail_lines), sep = "\n")
+    stop("The run stopped at ", s, ". Nothing after it was run.", call. = FALSE)
+  }
+  cat(sprintf("Step %2d of %d  %-30s done in %6.1f s   %s\n", i, nrow(steps), s, secs, steps$what[i]))
+}
+
+total <- as.numeric(difftime(Sys.time(), t_start, units = "secs"))
+after <- snapshot()
+written <- names(after)[is.na(before[names(after)]) | after > before[names(after)]]
+cat(sprintf("\nAll %d steps finished in %.1f minutes (%.0f seconds).\n", nrow(steps), total / 60, total))
+cat("\nFiles written or rewritten by this run (", length(written), "):\n", sep = "")
+cat(paste0("  ", sort(written)), sep = "\n")
+cat("\nThe log of each step is in ", log_dir, "/.\n", sep = "")

@@ -461,6 +461,16 @@
 **What I did:** Marked model_interpretation.md approved, checked for files over 50 MB, and merged the Part 8 branch (plus the earlier HTML-plan approval and 8.1 evidence commits) into main and pushed.
 **Files changed:** documentation/model_interpretation.md, documentation/prompt_log.md
 
+### 2026-12-08: Start Part 9, the replication package (Prompts 9.1 and 9.2)
+**Prompt:** (through the project coordinator) Start Part 9 (the replication package), following the Part 9 section of the course instructions.
+**What I did:** Wrote the master script run_all.R, which reruns all 16 numbered scripts in order, each in a fresh R session, and lists the files it wrote (about 35 to 45 seconds; processed data, tables and PNG figures came out byte-for-byte identical). Rewrote the README with the problem statements, data source and license, five run steps, folder map, a script table built from the scripts, run time and a draft AI-use statement. Found and fixed a documentation problem the rerun exposed: the codebook's "Model analysis file" section sat inside the part that scripts/04 rebuilds, so a rerun deleted it; it was moved just outside that part. Asked Austin about installing renv and which chat assistant he used.
+**Files changed:** run_all.R (new), README.md, documentation/codebook.md, documentation/prompt_log.md
+
+### 2026-12-08: Install renv; chat assistant was Claude.ai (Prompt 9.2)
+**Prompt:** i used claude ai and yes we can install the tool
+**What I did:** Installed renv 1.3.1 and set up the project with it: renv.lock records R 4.6.1 and 27 packages with exact versions (scratch/ left out of the scan through .renvignore). Named the ragg package in the two places figures are saved as PNG, so the record includes it (ggplot2 was already using it; the PNGs are unchanged). Wrote record_software_versions.R, which saves the plain-text copy documentation/software_versions.txt and checks that every package the scripts load is recorded (none missing). Named Claude.ai in the README's AI-use draft. Reran run_all.R under renv: all 16 steps pass and the outputs match.
+**Files changed:** renv.lock, renv/ (activate.R, settings.json, .gitignore), .Rprofile, .renvignore (all new), record_software_versions.R (new), documentation/software_versions.txt (new), scripts/08_explore.R, scripts/09_figure_style.R, README.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

@@ -1,0 +1,42 @@
+Software record for the project (Prompt 9.2)
+Written by record_software_versions.R from renv.lock on 2026-12-08.
+
+R version: 4.6.1
+Package repository: https://cloud.r-project.org
+Computer it was recorded on: aarch64-apple-darwin23
+
+How to restore these versions: open buan314-370-project-moree.Rproj in RStudio, run install.packages("renv")
+and then renv::restore(). renv reads renv.lock and installs exactly these versions into a library that
+belongs to this project only, so the reader's other R projects are not changed.
+
+Packages the scripts load directly (6): data.table, digest, ggplot2, jsonlite, ragg, xml2
+Of those, missing from the record: none
+
+All packages in the record (27; the ones above plus the packages they depend on):
+  base64enc      0.1-6      CRAN
+  cli            3.6.6      CRAN
+  cpp11          0.5.5      CRAN
+  data.table     1.18.6.1   CRAN
+  digest         0.6.39     CRAN
+  farver         2.1.2      CRAN
+  ggplot2        4.0.3      CRAN
+  glue           1.8.1      CRAN
+  gtable         0.3.6      CRAN
+  isoband        0.3.0      CRAN
+  jsonlite       2.0.0      CRAN
+  labeling       0.4.3      CRAN
+  lifecycle      1.0.5      CRAN
+  R6             2.6.1      CRAN
+  ragg           1.5.2      CRAN
+  RColorBrewer   1.1-3      CRAN
+  renv           1.3.1      CRAN
+  rlang          1.3.0      CRAN
+  S7             0.2.2      CRAN
+  scales         1.4.0      CRAN
+  stringi        1.8.9      CRAN
+  systemfonts    1.3.5      CRAN
+  textshaping    1.1.0      CRAN
+  vctrs          0.7.3      CRAN
+  viridisLite    0.4.3      CRAN
+  withr          3.0.3      CRAN
+  xml2           1.6.0      CRAN

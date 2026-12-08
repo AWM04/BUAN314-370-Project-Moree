@@ -309,7 +309,7 @@ p_hm <- ggplot(hm, aes(x, y, fill = r)) +
   theme_minimal(base_size = 9) +
   theme(axis.text.x = element_text(angle = 50, hjust = 1), panel.grid = element_blank(),
         plot.title.position = "plot", plot.caption = element_text(hjust = 0))
-ggsave("output/figures/corr_heatmap_all.png", p_hm, width = 13, height = 12, dpi = 300, bg = "white")
+ggsave("output/figures/corr_heatmap_all.png", p_hm, width = 13, height = 12, dpi = 300, bg = "white", device = ragg::agg_png)  # ragg named (Part 9)
 ggsave("output/figures/corr_heatmap_all.pdf", p_hm, width = 13, height = 12, bg = "white")
 cat("Saved output/figures/corr_heatmap_all.png and .pdf\n")
 

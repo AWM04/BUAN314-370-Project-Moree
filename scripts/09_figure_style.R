@@ -87,8 +87,11 @@ theme_project <- function(base_size = 11) {
           strip.text       = element_text(face = "bold", hjust = 0))
 }
 theme_set(theme_project())
+# PNG files are drawn with the ragg package (Part 9, 2026-12-08: named here so the package record lists it;
+# ggplot2 was already using ragg for PNG files, so the figures do not change).
 save_figure <- function(plot, name, height = 4.5, width = fig_width) {
-  ggsave(file.path("output/figures", paste0(name, ".png")), plot, width = width, height = height, dpi = 300, bg = "white")
+  ggsave(file.path("output/figures", paste0(name, ".png")), plot, width = width, height = height, dpi = 300, bg = "white",
+         device = ragg::agg_png)
   ggsave(file.path("output/figures", paste0(name, ".pdf")), plot, width = width, height = height, bg = "white")
   cat("Saved output/figures/", name, ".png and .pdf\n", sep = "")
 }

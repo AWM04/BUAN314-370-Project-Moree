@@ -1,0 +1,2 @@
+# Quick trials are not part of the project's run (renv skips them when listing packages)
+scratch/
