@@ -206,6 +206,11 @@ for (k in c("Descriptive", "Predictive", "Prescriptive")) {
   l <- proposal[grepl(paste0("^\\*\\*", k, "\\.\\*\\*"), proposal)][1]
   write_tex(md2tex(l), file.path(out_txt, paste0("statement_", tolower(k), ".tex")))
 }
+# The prescriptive statement again without its own bold label, for section 8, where the paragraph
+# already has the heading "The prescriptive statement." (the wording itself is unchanged).
+l <- proposal[grepl("^\\*\\*Prescriptive\\.\\*\\*", proposal)][1]
+write_tex(md2tex(sub("^\\*\\*Prescriptive\\.\\*\\*\\s*", "", l)),
+          file.path(out_txt, "statement_prescriptive_nolabel.tex"))
 scope <- proposal[grepl("^This project carries out the descriptive statement", proposal)][1]
 scope <- sub(" (see Room to grow)", " (see Section~\\ref{sec:next})", md2tex(scope), fixed = TRUE)
 write_tex(scope, file.path(out_txt, "scope.tex"))
