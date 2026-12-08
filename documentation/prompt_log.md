@@ -396,6 +396,11 @@
 **What I did:** Brought in the HTML-plan approval note (working branch includes it; main not changed). Wrote documentation/model_plan.md: six proposed predictors for the interest-rate model and six (plus race by exception) for the approval model, each with its evidence and row count, the rows each model would use under cleaning step 21, flags (timing, target copies, pairs above 0.8, tiny categories), what was left out and why, comparison categories, and the 17-column list for the slimmer analysis file. Nothing fitted or built.
 **Files changed:** documentation/model_plan.md (new), documentation/prompt_log.md
 
+### 2026-12-07: Breakdown of the models
+**Prompt:** give me breakdown of models we are creating
+**What I did:** Explained the two planned models (interest-rate regression and approval linear probability model): target, rows, proposed predictors, and what each will report. Nothing fitted.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
