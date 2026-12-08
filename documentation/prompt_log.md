@@ -316,6 +316,11 @@
 **What I did:** Gave the explorer's x axis the name "Debt-to-income ratio (%)" with room for it under the chart. While checking, found the chart had been showing only the 36-49 groups because plotly read the group names as numbers; fixed it so all 19 groups show in order (<20% to >60%), and moved the summary table above the chart so it is visible. Checked with a screenshot; the "All" line matches the Part 6 numbers (67.0% at <20%, 15.2% at >60%).
 **Files changed:** scratch/interaction_trials/trials2.R and trial5_explorer.html (scratch folder, not tracked by git); documentation/prompt_log.md
 
+### 2026-12-07: Drop the loan scatter trial
+**Prompt:** i don't like the loan scatte
+**What I did:** Recorded that trial 7 (loan-level scatter) is dropped from the HTML plan; noted that trial 8 reuses the same sampled loans and is still undecided.
+**Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
