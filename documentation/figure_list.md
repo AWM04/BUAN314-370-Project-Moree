@@ -33,3 +33,17 @@ So no figure is placed in the main report or an appendix yet. Each figure is tag
 | F. Data quality: missing and unusual values | fig_q12b_results_with_without_missing | Q12 | Question figure | scripts/11_question_figures.R |
 
 fig00_palette shows the project colors. It is a style reference, not a report figure.
+
+## Part 8 model outputs (added 2026-12-07)
+
+| Group | Figure or table file | Course item | Set | Script |
+| --- | --- | --- | --- | --- |
+| G. Predictive models | fig_model_rate_pred_vs_actual | Prompt 8.2 | Model figure (required) | scripts/14_models.R |
+| G. Predictive models | fig_model_rate_residuals | Prompt 8.2 | Model figure (required) | scripts/14_models.R |
+| G. Predictive models | fig_model_rate_sample_errors | Prompt 8.2 | Model figure (companion, 200-loan sample) | scripts/14_models.R |
+| G. Predictive models | fig_model_approval_pred_prob | Prompt 8.3 | Model figure (required) | scripts/14_models.R |
+| G. Predictive models | model_scenarios.csv (table) | Prompt 8.4 | Model table | scripts/14_models.R |
+| H. Side look: applicant race | race_side_look.md (tables) | none (Austin's choice) | Side look, with disclosure | scripts/15_race_side_look.R |
+
+Decided 2026-12-07 (Austin: "awesome i would like to include this just as a unique look"): the race side look goes in the report as its own clearly labelled side section, separate from the predictive models, with the race disclosure from documentation/proposal.md and the note that race is not in the final models. No wording may suggest a cause.
+

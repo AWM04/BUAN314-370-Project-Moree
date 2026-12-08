@@ -446,6 +446,11 @@
 **What I did:** Recorded the changes in model_plan.md's decision log, and added a separate script that shows, for each race group, the approval share and mean rate (with counts), and the race slopes when race is added to each final model (R-squared with and without race), all carrying the disclosure. The final models stay without race.
 **Files changed:** scripts/15_race_side_look.R (new), output/tables/race_side_look_groups.csv, race_side_look_slopes.csv, race_side_look.md (new), documentation/model_plan.md, documentation/prompt_log.md
 
+### 2026-12-07: Include the race side look in the report
+**Prompt:** awesome i would like to include this just as a unique look
+**What I did:** Recorded the decision in figure_list.md: the race side look goes in the report as its own labelled side section with the disclosure, separate from the models; also listed the Part 8 model figures and tables there.
+**Files changed:** documentation/figure_list.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
