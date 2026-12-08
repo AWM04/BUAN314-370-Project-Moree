@@ -311,6 +311,11 @@
 **What I did:** Moved the split buttons in trial 6 below the title (title pinned to the top, buttons placed under it, larger top margin) and checked with a screenshot that the title is fully visible; also set the explorer's x axis to keep the debt-to-income groups in their set order.
 **Files changed:** scratch/interaction_trials/trials2.R and the trial HTML files (scratch folder, not tracked by git); documentation/prompt_log.md
 
+### 2026-12-07: Add an x-axis name to the explorer
+**Prompt:** for the trial explorer we need an x axis name
+**What I did:** Gave the explorer's x axis the name "Debt-to-income ratio (%)" with room for it under the chart. While checking, found the chart had been showing only the 36-49 groups because plotly read the group names as numbers; fixed it so all 19 groups show in order (<20% to >60%), and moved the summary table above the chart so it is visible. Checked with a screenshot; the "All" line matches the Part 6 numbers (67.0% at <20%, 15.2% at >60%).
+**Files changed:** scratch/interaction_trials/trials2.R and trial5_explorer.html (scratch folder, not tracked by git); documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
