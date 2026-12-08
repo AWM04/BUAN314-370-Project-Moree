@@ -556,6 +556,11 @@
 **What I did:** Checked the new PDF (45 pages, 1,595,733 bytes; the same file Austin had already saved over report/Final Report.pdf). Its text is identical to my test compile of the corrected source, and section 8 now reads "The prescriptive statement. Given those predictions...". Committed the replaced PDF.
 **Files changed:** report/Final Report.pdf (replaced by Austin), documentation/prompt_log.md
 
+### 2026-12-08: Merge the label fix and new PDF to main
+**Prompt:** megre
+**What I did:** Merged the working branch (section 8 label fix, remade zip, replaced PDF) into main and pushed main to GitHub.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
