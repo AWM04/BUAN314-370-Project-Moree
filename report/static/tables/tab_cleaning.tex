@@ -1,0 +1,18 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+\footnotesize
+\begin{tabular}{r>{\raggedright}p{0.36\textwidth}>{\raggedright}p{0.30\textwidth}>{\raggedleft}p{0.07\textwidth}>{\raggedleft\arraybackslash}p{0.07\textwidth}}
+\toprule
+\textbf{Step} & \textbf{What changed} & \textbf{Why} & \textbf{Rows before} & \textbf{Rows after} \\
+\midrule
+2 & Added flag duplicate\_\allowbreak row = 1 on the 101 extra copies of identical rows (99 $\rightarrow$ 100 columns) & Decision 2A: no identifier, so identical rows may be different applications; flag allows checking both ways & 92,854 & 92,854 \\
+5 & Added flag exempt\_\allowbreak reporter (231 rows); set 2,573 ``Exempt'' cells in the 22 numeric columns and debt\_\allowbreak to\_\allowbreak income\_\allowbreak ratio to missing (100 $\rightarrow$ 101 columns) & Decision 5A: Exempt means the lender was not required to report (FIG); rest of each row is usable & 92,854 & 92,854 \\
+7 & Set blank discount\_\allowbreak points (20,041 cells) and lender\_\allowbreak credits (23,147 cells) to 0 & Decision 7A: FIG pp. 80-81 say blank means none paid or provided & 92,854 & 92,854 \\
+8 & Set 52 loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio values above 150 to missing; added flag ltv\_\allowbreak implausible (101 $\rightarrow$ 102 columns) & Decision 8B: such values cannot be real ratios & 92,854 & 92,854 \\
+9 & Set 1,915 income values at or below 0 to missing; added flag income\_\allowbreak nonpositive (102 $\rightarrow$ 103 columns) & Decision 9B: implausible incomes would distort averages and models; rows kept & 92,854 & 92,854 \\
+10 & Set the 1 property\_\allowbreak value of 2,147,483,647 to missing & Decision 10A: a computer placeholder, not a value & 92,854 & 92,854 \\
+12 & Set 76 interest\_\allowbreak rate values of 0 to missing & Decision 12B: a 0\% mortgage rate is implausible; rows still count for approval & 92,854 & 92,854 \\
+15 & debt\_\allowbreak to\_\allowbreak income\_\allowbreak ratio made an ordered category (NA and Exempt now missing); added dti\_\allowbreak num with exact values 36-49 and 15, 25, 33, 55, 65 for the ranges; 60,158 rows have a value (104 $\rightarrow$ 105 columns) & Decision 15 A and B: category for tables, number for models; open ends 15 and 65 chosen by Austin & 92,854 & 92,854 \\
+19 & Added approved (1: 50,300; 0: 16,515; missing: 26,039), originated (1: 46,847) and has\_\allowbreak coapplicant (0: 45,319; 1: 47,276; missing: 259) (105 $\rightarrow$ 108 columns) & Decision 19: targets as defined in the project rules; has\_\allowbreak coapplicant only where the four co-applicant columns agree & 92,854 & 92,854 \\
+21 & Added flag complete\_\allowbreak case on 56,042 decided applications with loan amount, LTV, DTI, income, property value and loan term all present (108 $\rightarrow$ 109 columns) & Decision 21: A plus flag; models use flagged rows, descriptive tables use all rows & 92,854 & 92,854 \\
+\bottomrule
+\end{tabular}

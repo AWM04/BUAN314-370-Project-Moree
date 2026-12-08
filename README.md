@@ -6,7 +6,7 @@ This repository is the replication package for the project: the raw data, every 
 
 | Deliverable | Link |
 | --- | --- |
-| Static report (PDF) | [TO ADD in Part 10] |
+| Static report (PDF) | [report/Final Report.pdf](report/Final%20Report.pdf) |
 | Interactive report | [TO ADD in Part 11: https://awm04.github.io/buan314-370-project-moree/] |
 | Recorded presentation | [TO ADD in Part 12] |
 | Slides (PDF) | [TO ADD in Part 12, in presentation/] |
@@ -53,7 +53,7 @@ The project answers the descriptive statement in full and makes a first pass at 
 1. **Download the project.** On this repository's GitHub page, click the green **Code** button, then **Download ZIP**, and unzip it anywhere on your computer.
 2. **Open it in RStudio.** Double-click `buan314-370-project-moree.Rproj` in the unzipped folder (or in RStudio choose File > Open Project). This sets R to work in the project folder, which every script needs, and switches on the project's own package library. Please open the project this way rather than typing `setwd()`; if you already used `setwd()`, choose Session > Restart R before step 3.
 3. **Install the same package versions.** In the RStudio Console, run `renv::restore()` and answer `y` when asked. This installs the exact versions listed in `renv.lock`. If R says renv is not installed, run `install.packages("renv")` first. If R shows a menu asking whether to activate the project, type `1` and press Enter.
-4. **Run the master script.** In the Console, run `source("run_all.R")`. It first checks that the project's package library is complete and, if not, runs `renv::restore()` itself. Then it runs the 16 numbered scripts in order, each in a fresh R session, prints a line as each one finishes, and stops with a message if one fails.
+4. **Run the master script.** In the Console, run `source("run_all.R")`. It first checks that the project's package library is complete and, if not, runs `renv::restore()` itself. Then it runs the 18 numbered scripts in order, each in a fresh R session, prints a line as each one finishes, and stops with a message if one fails.
 5. **Check the results.** When it ends it prints the total time and the list of files it wrote. The processed data are in `data/processed`, the tables in `output/tables`, the figures in `output/figures`, and what each step printed in `output/run_logs`.
 
 **Expected run time:** about 35 to 45 seconds for `run_all.R` on a 2026 Mac laptop, plus a few minutes the first time for `renv::restore()` to install packages.
@@ -69,13 +69,13 @@ The project answers the descriptive statement in full and makes a first pass at 
 | `record_software_versions.R` | Writes the plain-text copy of the package record, `documentation/software_versions.txt` |
 | `data/raw` | The raw data and the saved data dictionary, exactly as downloaded; never edited |
 | `data/processed` | Analysis-ready files written by the scripts (`hmda_clean.rds`, `hmda_model.rds`, a 300-row preview CSV). The full CSV copy, `hmda_clean.csv` (139 MB), is too big for GitHub and is rebuilt by `scripts/05_clean_data.R` |
-| `scripts` | The 16 numbered R scripts, run in order by `run_all.R` |
+| `scripts` | The 18 numbered R scripts, run in order by `run_all.R` |
 | `output/tables` | Summary tables (CSV and Markdown) and model results |
 | `output/figures` | Every figure, as PNG and PDF |
 | `output/run_logs` | What each step printed during the last run (made by `run_all.R`; not on GitHub) |
 | `documentation` | Proposal, provenance, audit, cleaning plan, codebook, wrangling log, validation results, exploration plan, figure and model notes, prompt log, software versions, postmortem |
 | `documentation/sources` | The 2024 HMDA Filing Instructions Guide (the publisher's rulebook used to explain codes) |
-| `report/static` | LaTeX source for Overleaf and the compiled PDF (Part 10) |
+| `report/static` | LaTeX source for Overleaf (Part 10): `main.tex`, one file per section in `sections`, the bibliography, and the `tables`, `text` and `figures` folders written by `scripts/16_report_tables.R`. `report/overleaf_upload.zip` is the same project packed for upload to Overleaf |
 | `docs` | `index.html`, the interactive report, served by GitHub Pages (Part 11) |
 | `presentation` | Slides and the link to the recording (Part 12) |
 | `scratch` | Quick trials; not on GitHub |
@@ -100,9 +100,11 @@ Every script reads only files inside this folder and changes nothing in `data/ra
 | 11 | `11_question_figures.R` | One figure for each other exploration question (Q2, Q3a–c, Q6, Q7, Q8a–b, Q10b, Q11, Q12a–b), with Austin's expectation marked | `data/processed/hmda_clean.rds` | `output/figures/fig_q02` … `fig_q12b`; `output/tables/fig_q*_data.csv` | data.table, ggplot2, jsonlite (through script 09) |
 | 12 | `12_model_candidates.R` | Evidence for the candidate predictors (correlation or correlation ratio with each target) and a check of pairs above 0.8. Fits no model | `data/processed/hmda_clean.rds` | `output/tables/model_candidates_evidence.csv`, `_groups.csv`, `_pairs.csv` | data.table |
 | 13 | `13_build_model_data.R` | Saves the slimmer analysis file for the models: all 92,854 rows, 17 columns, values unchanged | `data/processed/hmda_clean.rds` | `data/processed/hmda_model.rds` | data.table |
-| 14 | `14_models.R` | Fits the two ordinary linear regressions: interest rate, and approval (linear probability model); fit, classification table, predictions for cases A, C and E, model figures | `data/processed/hmda_model.rds` | `output/tables/model_*.csv`, `model_equations.md`; `output/figures/fig_model_*` | data.table, ggplot2 (through script 09) |
+| 14 | `14_models.R` | Fits the two ordinary linear regressions: interest rate, and approval (linear probability model); fit, classification table, predictions for cases A, C and E, model figures | `data/processed/hmda_model.rds` | `output/tables/model_*.csv` (including `model_approval_above_one.csv`), `model_equations.md`; `output/figures/fig_model_*` | data.table, ggplot2 (through script 09) |
 | 15 | `15_race_side_look.R` | Side look at applicant race, with the disclosure. Not part of the final models | `data/processed/hmda_model.rds` | `output/tables/race_side_look_groups.csv`, `race_side_look_slopes.csv`, `race_side_look.md` | data.table |
-| — | `run_all.R` (top folder) | Runs scripts 00 to 15 in this order, each in a fresh R session; reports each step, the total time and the files written | The scripts | `output/run_logs/*.log` | none (base R) |
+| 16 | `16_report_tables.R` | Builds the pieces of the LaTeX report from the project's own files, so no number is typed by hand: tables, Austin's approved wording copied from the documentation, and copies of the figures | `output/tables/*.csv`, `race_side_look.md`, `output/figures`, `documentation/proposal.md`, `figure_notes.md`, `expected_vs_found.md`, `eda_plan.md`, `model_interpretation.md`, `wrangling_log.md`, `codebook.md`, `data_provenance.md`, `README.md` | `report/static/tables/*.tex`, `report/static/text/*.tex`, `report/static/figures/*`; `output/tables/report_text_numbers.csv` (numbers quoted in the report text that no other table holds, counted from the two processed `.rds` files) | none (base R) |
+| 17 | `17_audit_report_numbers.R` | Number audit of the report (Prompt 10.2): finds every number in the report text and the table cell it comes from; lists numbers that do not match or have no source. Changes nothing in the report or data | `report/static/sections`, `report/static/text`, `output/tables/*.csv`, `documentation/wrangling_log.md` and other documentation | `documentation/number_audit.md`, `documentation/number_audit.csv` | none (base R) |
+| — | `run_all.R` (top folder) | Runs scripts 00 to 17 in this order, each in a fresh R session; reports each step, the total time and the files written | The scripts | `output/run_logs/*.log` | none (base R) |
 | — | `record_software_versions.R` (top folder, not part of the run) | Writes a plain-text copy of `renv.lock` and checks that every package the scripts load is in it | `renv.lock`, the scripts | `documentation/software_versions.txt` | jsonlite |
 
 Figures are saved as `.png` and `.pdf`. All PNG figures are saved through ggplot2, which uses the ragg package for them.
@@ -121,6 +123,7 @@ Figures are saved as `.png` and `.pdf`. All PNG figures are saved through ggplot
 | [model_plan.md](documentation/model_plan.md), [model_interpretation.md](documentation/model_interpretation.md) | Choice of predictors and the reading of both models |
 | [prompt_log.md](documentation/prompt_log.md) | Every prompt sent to the AI assistants and what they did |
 | [software_versions.txt](documentation/software_versions.txt) | R and package versions |
+| [number_audit.md](documentation/number_audit.md) | Every number in the static report traced to its source (Prompt 10.2) |
 | [fresh_copy_test.md](documentation/fresh_copy_test.md) | Proof that a fresh copy from GitHub rebuilds every output (Prompt 9.3) |
 | [postmortem.md](documentation/postmortem.md) | Assessment of the AI assistant as a partner (Part 13) |
 

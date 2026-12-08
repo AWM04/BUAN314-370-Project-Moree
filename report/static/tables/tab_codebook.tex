@@ -1,0 +1,127 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+{
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright}p{0.21\textwidth}>{\raggedright}p{0.28\textwidth}>{\raggedright}p{0.09\textwidth}>{\raggedright}p{0.09\textwidth}>{\raggedright}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}}
+\caption{Codebook: the 109 variables of the processed data.}\label{tab:codebook}\\
+\toprule
+\textbf{Name} & \textbf{Label} & \textbf{Type} & \textbf{Units} & \textbf{Observed} & \textbf{Missing: share (rows)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Name} & \textbf{Label} & \textbf{Type} & \textbf{Units} & \textbf{Observed} & \textbf{Missing: share (rows)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{activity\_\allowbreak year} & The calendar year the data submission covers (dictionary) & text & none & 1 distinct values & 0.0\% (0) \\
+\texttt{lei} & A financial institution's Legal Entity Identifier (dictionary) & text & none & 705 distinct values & 0.0\% (0) \\
+\texttt{derived\_\allowbreak msa\_\allowbreak md} & The 5 digit derived MSA (metropolitan statistical area) or MD (metropolitan division) code. An MSA/MD is an area that has at least one urbanized area of 50,000 or more population. (dictionary) & text & none & 1 distinct values & 0.0\% (0) \\
+\texttt{state\_\allowbreak code} & Two-letter state code (dictionary) & text & none & 2 distinct values & 0.0\% (0) \\
+\texttt{county\_\allowbreak code} & State-county FIPS code (dictionary) & text & none & 1 distinct values & 0.0\% (0) \\
+\texttt{census\_\allowbreak tract} & 11 digit census tract number (dictionary) & text & none & 727 distinct values & 0.0\% (0) \\
+\texttt{conforming\_\allowbreak loan\_\allowbreak limit} & Indicates whether the reported loan amount exceeds the GSE (government sponsored enterprise) conforming loan limit (dictionary) & category & none & 3 of 4 values occur & 0.0\% (0) \\
+\texttt{derived\_\allowbreak loan\_\allowbreak product\_\allowbreak type} & Derived loan product type from Loan Type and Lien Status fields for easier querying of specific records (dictionary) & category & none & 7 of 8 values occur & 0.0\% (0) \\
+\texttt{derived\_\allowbreak dwelling\_\allowbreak category} & Derived dwelling type from Construction Method and Total Units fields for easier querying of specific records (dictionary) & category & none & 4 of 6 values occur & 0.0\% (0) \\
+\texttt{derived\_\allowbreak ethnicity} & Single aggregated ethnicity categorization derived from applicant/borrower and co-applicant/co-borrower ethnicity fields (dictionary) & category & none & 5 of 5 values occur & 0.0\% (0) \\
+\texttt{derived\_\allowbreak race} & Single aggregated race categorization derived from applicant/borrower and co-applicant/co-borrower race fields (dictionary) & category & none & 9 of 9 values occur & 0.0\% (0) \\
+\texttt{derived\_\allowbreak sex} & Single aggregated sex categorization derived from applicant/borrower and co-applicant/co-borrower sex fields (dictionary) & category & none & 4 of 4 values occur & 0.0\% (0) \\
+\texttt{action\_\allowbreak taken} & The action taken on the covered loan or application (dictionary) & category & none & 8 of 8 values occur & 0.0\% (0) \\
+\texttt{purchaser\_\allowbreak type} & Type of entity purchasing a covered loan from the institution (dictionary) & category & none & 11 of 11 values occur & 0.0\% (0) \\
+\texttt{preapproval} & Whether the covered loan or application involved a request for a preapproval of a home purchase loan under a preapproval program (dictionary) & category & none & 2 of 2 values occur & 0.0\% (0) \\
+\texttt{loan\_\allowbreak type} & The type of covered loan or application (dictionary) & category & none & 4 of 4 values occur & 0.0\% (0) \\
+\texttt{loan\_\allowbreak purpose} & The purpose of covered loan or application (dictionary) & category & none & 6 of 6 values occur & 0.0\% (0) \\
+\texttt{lien\_\allowbreak status} & Lien status of the property securing the covered loan, or in the case of an application, proposed to secure the covered loan (dictionary) & category & none & 2 of 2 values occur & 0.0\% (0) \\
+\texttt{reverse\_\allowbreak mortgage} & Whether the covered loan or application is for a reverse mortgage (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{open\_\allowbreak end\_\allowbreak line\_\allowbreak of\_\allowbreak credit} & Whether the covered loan or application is for an open-end line of credit (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{business\_\allowbreak or\_\allowbreak commercial\_\allowbreak purpose} & Whether the covered loan or application is primarily for a business or commercial purpose (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{loan\_\allowbreak amount} & The amount of the covered loan, or the amount applied for (dictionary) & number & US dollars & 5,000 to 2,650,000,000 & 0.0\% (0) \\
+\texttt{loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio} & Combined loan-to-value ratio: total debt secured by the property as a percent of the property's value (assumed to be the dictionary's combined\_\allowbreak loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio; the publisher does not state this) (label chosen by Austin, 2026-12-06) & number & percent & 0.009 to 150 & 32.3\% (29,979) \\
+\texttt{interest\_\allowbreak rate} & The interest rate for the covered loan or application (dictionary) & number & percent & 1 to 17.125 & 38.2\% (35,477) \\
+\texttt{rate\_\allowbreak spread} & The difference between the covered loan's annual percentage rate (APR) and the average prime offer rate (APOR) for a comparable transaction as of the date the interest rate is set (dictionary) & number & percentage points & -8.22 to 9.616 & 52.0\% (48,309) \\
+\texttt{hoepa\_\allowbreak status} & Whether the covered loan is a high-cost mortgage (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{total\_\allowbreak loan\_\allowbreak costs} & The amount, in dollars, of total loan costs (dictionary) & number & US dollars & 0 to 239,772 & 59.7\% (55,448) \\
+\texttt{total\_\allowbreak points\_\allowbreak and\_\allowbreak fees} & The total points and fees, in dollars, charged in connection with the covered loan (dictionary) & number & US dollars & 0 to 89,955.1 & 98.5\% (91,466) \\
+\texttt{origination\_\allowbreak charges} & The total of all itemized amounts, in dollars, that are designated borrower-paid at or before closing (dictionary) & number & US dollars & 0 to 208,790 & 59.1\% (54,864) \\
+\texttt{discount\_\allowbreak points} & The points paid, in dollars, to the creditor to reduce the interest rate (dictionary) & number & US dollars & 0 to 99,120 & 59.5\% (55,243) \\
+\texttt{lender\_\allowbreak credits} & The amount, in dollars, of lender credits (dictionary) & number & US dollars & 0 to 121,514 & 59.6\% (55,369) \\
+\texttt{loan\_\allowbreak term} & The number of months after which the legal obligation will mature or terminate, or would have matured or terminated (dictionary) & number & months & 1 to 671 & 2.2\% (2,050) \\
+\texttt{prepayment\_\allowbreak penalty\_\allowbreak term} & The term, in months, of any prepayment penalty (dictionary) & number & months & 2 to 60 & 96.6\% (89,733) \\
+\texttt{intro\_\allowbreak rate\_\allowbreak period} & The number of months, or proposed number of months in the case of an application, until the first date the interest rate may change after closing or account opening (dictionary) & number & months & 1 to 360 & 75.0\% (69,629) \\
+\texttt{negative\_\allowbreak amortization} & Whether the contractual terms include, or would have included, a term that would cause the covered loan to be a negative amortization loan (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{interest\_\allowbreak only\_\allowbreak payment} & Whether the contractual terms include, or would have included, interest-only payments (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{balloon\_\allowbreak payment} & Whether the contractual terms include, or would have included, a balloon payment (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{other\_\allowbreak nonamortizing\_\allowbreak features} & Whether the contractual terms include, or would have included, any term, other than those described in Paragraphs 1003.4(a)(27)(i), (ii), and (iii) that would allow for payments other than fully amortizing payments during the loan term (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{property\_\allowbreak value} & The value of the property securing the covered loan or, in the case of an application, proposed to secure the covered loan, relied on in making the credit decision (dictionary) & number & US dollars (rounded by the publisher to the midpoint of a \$10,000 interval) & 5,000 to 959,005,000 & 22.6\% (21,014) \\
+\texttt{construction\_\allowbreak method} & Construction method for the dwelling (dictionary) & category & none & 2 of 2 values occur & 0.0\% (0) \\
+\texttt{occupancy\_\allowbreak type} & Occupancy type for the dwelling (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{manufactured\_\allowbreak home\_\allowbreak secured\_\allowbreak property\_\allowbreak type} & Whether the covered loan or application is, or would have been, secured by a manufactured home and land, or by a manufactured home and not land (dictionary) & category & none & 4 of 4 values occur & 0.0\% (0) \\
+\texttt{manufactured\_\allowbreak home\_\allowbreak land\_\allowbreak property\_\allowbreak interest} & The applicant's or borrower's land property interest in the land on which a manufactured home is, or will be, located (dictionary) & category & none & 6 of 6 values occur & 0.0\% (0) \\
+\texttt{total\_\allowbreak units} & The number of individual dwelling units related to the property securing the covered loan or, in the case of an application, proposed to secure the covered loan (dictionary) & text & dwelling units (5 and more grouped by the publisher) & 9 distinct values & 0.0\% (0) \\
+\texttt{multifamily\_\allowbreak affordable\_\allowbreak units} & Reported values as a percentage, rounded to the nearest whole number, of the value reported for Total Units (dictionary) & number & percent of total units & 0 to 100 & 99.6\% (92,520) \\
+\texttt{income} & The gross annual income, in thousands of dollars, relied on in making the credit decision, or if a credit decision was not made, the gross annual income relied on in processing the application (dictionary) & number & thousands of US dollars per year & 1 to 192,431 & 14.9\% (13,801) \\
+\texttt{debt\_\allowbreak to\_\allowbreak income\_\allowbreak ratio} & The ratio, as a percentage, of the applicant's or borrower's total monthly debt to the total monthly income relied on in making the credit decision (dictionary) & ordered category & none & 19 of 19 values occur & 35.2\% (32,696) \\
+\texttt{applicant\_\allowbreak credit\_\allowbreak score\_\allowbreak type} & The name and version of the credit scoring model used to generate the credit score, or scores, relied on in making the credit decision (dictionary) & category & none & 15 of 15 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak credit\_\allowbreak score\_\allowbreak type} & The name and version of the credit scoring model used to generate the credit score, or scores, relied on in making the credit decision (dictionary) & category & none & 16 of 16 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak ethnicity\_\allowbreak 1} & Ethnicity of the applicant or borrower (dictionary) & category & none & 9 of 9 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak ethnicity\_\allowbreak 2} & Ethnicity of the applicant or borrower (dictionary) & category & none & 7 of 7 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak ethnicity\_\allowbreak 3} & Ethnicity of the applicant or borrower (dictionary) & category & none & 7 of 7 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak ethnicity\_\allowbreak 4} & Ethnicity of the applicant or borrower (dictionary) & category & none & 3 of 7 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak ethnicity\_\allowbreak 5} & Ethnicity of the applicant or borrower (dictionary) & category & none & 1 of 7 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak ethnicity\_\allowbreak 1} & Ethnicity of the first co-applicant or co-borrower (dictionary) & category & none & 10 of 10 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak ethnicity\_\allowbreak 2} & Ethnicity of the first co-applicant or co-borrower (dictionary) & category & none & 7 of 7 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak ethnicity\_\allowbreak 3} & Ethnicity of the first co-applicant or co-borrower (dictionary) & category & none & 6 of 7 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak ethnicity\_\allowbreak 4} & Ethnicity of the first co-applicant or co-borrower (dictionary) & category & none & 3 of 7 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak ethnicity\_\allowbreak 5} & Ethnicity of the first co-applicant or co-borrower (dictionary) & category & none & 1 of 7 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak ethnicity\_\allowbreak observed} & Whether the ethnicity of the applicant or borrower was collected on the basis of visual observation or surname (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak ethnicity\_\allowbreak observed} & Whether the ethnicity of the first co-applicant or co-borrower was collected on the basis of visual observation or surname (dictionary) & category & none & 4 of 4 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak race\_\allowbreak 1} & Race of the applicant or borrower (dictionary) & category & none & 19 of 19 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak race\_\allowbreak 2} & Race of the applicant or borrower (dictionary) & category & none & 17 of 17 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak race\_\allowbreak 3} & Race of the applicant or borrower (dictionary) & category & none & 16 of 17 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak race\_\allowbreak 4} & Race of the applicant or borrower (dictionary) & category & none & 15 of 17 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak race\_\allowbreak 5} & Race of the applicant or borrower (dictionary) & category & none & 12 of 17 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak race\_\allowbreak 1} & Race of the first co-applicant or co-borrower (dictionary) & category & none & 20 of 20 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak race\_\allowbreak 2} & Race of the first co-applicant or co-borrower (dictionary) & category & none & 17 of 17 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak race\_\allowbreak 3} & Race of the first co-applicant or co-borrower (dictionary) & category & none & 16 of 17 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak race\_\allowbreak 4} & Race of the first co-applicant or co-borrower (dictionary) & category & none & 13 of 17 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak race\_\allowbreak 5} & Race of the first co-applicant or co-borrower (dictionary) & category & none & 5 of 17 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak race\_\allowbreak observed} & Whether the race of the applicant or borrower was collected on the basis of visual observation or surname (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak race\_\allowbreak observed} & Whether the race of the first co-applicant or co-borrower was collected on the basis of visual observation or surname (dictionary) & category & none & 4 of 4 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak sex} & Sex of the applicant or borrower (dictionary) & category & none & 5 of 5 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak sex} & Sex of the first co-applicant or co-borrower (dictionary) & category & none & 6 of 6 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak sex\_\allowbreak observed} & Whether the sex of the applicant or borrower was collected on the basis of visual observation or surname (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak sex\_\allowbreak observed} & Whether the sex of the first co-applicant or co-borrower was collected on the basis of visual observation or surname (dictionary) & category & none & 4 of 4 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak age} & The age of the applicant (dictionary) & category & none & 8 of 8 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak age} & The age, in years, of the first co-applicant or co-borrower (dictionary) & category & none & 9 of 9 values occur & 0.0\% (0) \\
+\texttt{applicant\_\allowbreak age\_\allowbreak above\_\allowbreak 62} & Whether the applicant or borrower age is 62 or above (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{co\_\allowbreak applicant\_\allowbreak age\_\allowbreak above\_\allowbreak 62} & Whether the co-applicant or co-borrower age is 62 or above (dictionary) & category & none & 3 of 3 values occur & 0.0\% (0) \\
+\texttt{submission\_\allowbreak of\_\allowbreak application} & Whether the applicant or borrower submitted the application directly to the financial institution (dictionary) & category & none & 4 of 4 values occur & 0.0\% (0) \\
+\texttt{initially\_\allowbreak payable\_\allowbreak to\_\allowbreak institution} & Whether the obligation arising from the covered loan was, or, in the case of an application, would have been, initially payable to the financial institution (dictionary) & category & none & 4 of 4 values occur & 0.0\% (0) \\
+\texttt{aus\_\allowbreak 1} & The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application (dictionary) & category & none & 8 of 8 values occur & 0.0\% (0) \\
+\texttt{aus\_\allowbreak 2} & The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application (dictionary) & category & none & 6 of 7 values occur & 0.0\% (0) \\
+\texttt{aus\_\allowbreak 3} & The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application (dictionary) & category & none & 6 of 7 values occur & 0.0\% (0) \\
+\texttt{aus\_\allowbreak 4} & The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application (dictionary) & category & none & 4 of 7 values occur & 0.0\% (0) \\
+\texttt{aus\_\allowbreak 5} & The automated underwriting system(s) (AUS) used by the financial institution to evaluate the application (dictionary) & category & none & 4 of 7 values occur & 0.0\% (0) \\
+\texttt{denial\_\allowbreak reason\_\allowbreak 1} & The principal reason, or reasons, for denial (dictionary) & category & none & 11 of 11 values occur & 0.0\% (0) \\
+\texttt{denial\_\allowbreak reason\_\allowbreak 2} & The principal reason, or reasons, for denial (dictionary) & category & none & 10 of 10 values occur & 0.0\% (0) \\
+\texttt{denial\_\allowbreak reason\_\allowbreak 3} & The principal reason, or reasons, for denial (dictionary) & category & none & 10 of 10 values occur & 0.0\% (0) \\
+\texttt{denial\_\allowbreak reason\_\allowbreak 4} & The principal reason, or reasons, for denial (dictionary) & category & none & 9 of 10 values occur & 0.0\% (0) \\
+\texttt{tract\_\allowbreak population} & Total population in tract (dictionary) & number & people & 1,008 to 37,892 & 0.2\% (141) \\
+\texttt{tract\_\allowbreak minority\_\allowbreak population\_\allowbreak percent} & Percentage of minority population to total population for tract, rounded to two decimal places (dictionary) & number & percent & 16.71 to 98.34 & 0.2\% (141) \\
+\texttt{ffiec\_\allowbreak msa\_\allowbreak md\_\allowbreak median\_\allowbreak family\_\allowbreak income} & FFIEC Median family income in dollars for the MSA/MD in which the tract is located (adjusted annually by FFIEC) (dictionary) & number & US dollars per year & 119,500 to 119,500 & 0.0\% (0) \\
+\texttt{tract\_\allowbreak to\_\allowbreak msa\_\allowbreak income\_\allowbreak percentage} & Percentage of tract median family income compared to MSA/MD median family income (dictionary) & number & percent & 0 to 261 & 0.2\% (141) \\
+\texttt{tract\_\allowbreak owner\_\allowbreak occupied\_\allowbreak units} & Number of dwellings, including individual condominiums, that are lived in by the owner (dictionary) & number & dwelling units & 0 to 2,863 & 0.2\% (141) \\
+\texttt{tract\_\allowbreak one\_\allowbreak to\_\allowbreak four\_\allowbreak family\_\allowbreak homes} & Dwellings that are built to houses with fewer than 5 families (dictionary) & number & homes & 0 to 7,708 & 0.2\% (141) \\
+\texttt{tract\_\allowbreak median\_\allowbreak age\_\allowbreak of\_\allowbreak housing\_\allowbreak units} & Tract median age of homes (dictionary) & number & years & 0 to 78 & 0.2\% (141) \\
+\texttt{duplicate\_\allowbreak row} & 1 if the row is an exact copy of an earlier row (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 2) & whole number (0/1) & none & 0 to 1 & 0.0\% (0) \\
+\texttt{exempt\_\allowbreak reporter} & 1 if any numeric column or debt\_\allowbreak to\_\allowbreak income\_\allowbreak ratio said Exempt (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 5) & whole number (0/1) & none & 0 to 1 & 0.0\% (0) \\
+\texttt{ltv\_\allowbreak implausible} & 1 if the raw loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio was above 150 (now missing) (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 8) & whole number (0/1) & none & 0 to 1 & 0.0\% (0) \\
+\texttt{income\_\allowbreak nonpositive} & 1 if the raw income was at or below 0 (now missing) (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 9) & whole number (0/1) & none & 0 to 1 & 0.0\% (0) \\
+\texttt{loan\_\allowbreak over\_\allowbreak 10m} & 1 if the loan amount is above \$10,000,000 (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 11) & whole number (0/1) & none & 0 to 1 & 0.0\% (0) \\
+\texttt{dti\_\allowbreak num} & Debt-to-income ratio as a number: exact for 36-49; 15, 25, 33, 55, 65 for the ranges (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 15) & number & percent & 15 to 65 & 35.2\% (32,696) \\
+\texttt{approved} & Classification target: 1 approved (action taken 1 or 2), 0 denied (3) (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 19) & whole number (0/1) & none & 0 to 1 & 28.0\% (26,039) \\
+\texttt{originated} & 1 if the loan was originated (action taken 1); rows for the interest-rate target (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 19) & whole number (0/1) & none & 0 to 1 & 0.0\% (0) \\
+\texttt{has\_\allowbreak coapplicant} & 1 if there is a co-applicant, 0 if not; missing where the co-applicant columns conflict (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 19) & whole number (0/1) & none & 0 to 1 & 0.3\% (259) \\
+\texttt{complete\_\allowbreak case} & 1 for decided applications with loan amount, LTV, dti\_\allowbreak num, income, property value and loan term all present; rows used to fit models (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 21) & whole number (0/1) & none & 0 to 1 & 0.0\% (0) \\
+\end{longtable}
+}

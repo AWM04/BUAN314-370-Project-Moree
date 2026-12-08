@@ -1,0 +1,13 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+\footnotesize
+\begin{tabular}{>{\raggedright}p{0.14\textwidth}>{\raggedright}p{0.16\textwidth}>{\raggedright}p{0.22\textwidth}>{\raggedright}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}}
+\toprule
+\textbf{Missing piece} & \textbf{Why the model needs it} & \textbf{Where it could come from} & \textbf{Access} & \textbf{Link to HMDA} \\
+\midrule
+Default or delinquency outcome & PD in the objective; a real definition of high risk & Freddie Mac Single-Family Loan-Level Dataset; Fannie Mae Single-Family Loan Performance Data & Free, registration required; redistribution restricted & No shared loan ID. Match by bands of debt-to-income, loan-to-value, loan purpose and year \\
+Loss when a loan defaults & LGD in the objective & Freddie Mac dataset's actual loss data & Same & Same banding \\
+Credit score & Strongest known risk driver, absent from public HMDA & Both GSE datasets above & Same & Same banding \\
+Lender's cost of funds and servicing cost & Turns interest income into profit & The lender's own records & Private & Lender's loan ID \\
+Performance of jumbo, second-lien and open-end loans & GSE data cover only loans they bought & The lender's own portfolio & Private & Lender's loan ID \\
+\bottomrule
+\end{tabular}

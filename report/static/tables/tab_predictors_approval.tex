@@ -1,0 +1,14 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+\footnotesize
+\begin{tabular}{>{\raggedright}p{0.24\textwidth}>{\raggedright}p{0.20\textwidth}l>{\raggedright}p{0.14\textwidth}>{\raggedleft}p{0.08\textwidth}r}
+\toprule
+\textbf{Predictor} & \textbf{Column} & \textbf{Kind} & \textbf{Measure} & \textbf{With the target} & \textbf{Rows} \\
+\midrule
+Debt-to-income ratio (percent) & \texttt{dti\_\allowbreak num} & numeric & Pearson r & $-$0.319 & 59,918 \\
+Loan purpose & \texttt{loan\_\allowbreak purpose} & categorical & correlation ratio (eta) & 0.277 & 66,815 \\
+Lien position & \texttt{lien\_\allowbreak status} & categorical & correlation ratio (eta) & 0.232 & 66,815 \\
+Open-end line of credit & \texttt{open\_\allowbreak end\_\allowbreak line\_\allowbreak of\_\allowbreak credit} & categorical & correlation ratio (eta) & 0.147 & 66,815 \\
+Has a co-applicant & \texttt{has\_\allowbreak coapplicant} & categorical & correlation ratio (eta) & 0.120 & 66,672 \\
+Loan-to-value ratio (percent) & \texttt{loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio} & numeric & Pearson r & 0.103 & 62,636 \\
+\bottomrule
+\end{tabular}

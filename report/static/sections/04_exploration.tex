@@ -1,0 +1,146 @@
+\section{Exploratory analysis}\label{sec:eda}
+
+This section follows the twelve exploration sub-questions, grouped by topic. For each one it gives
+what I expected before any analysis was run, what the data show, and how the two compare. The
+figures chosen for the report appear here with their notes. One further figure was made for every
+other sub-question; those additional figures are marked as such and are grouped by the same topics
+in Appendix~\ref{app:figures}. Approval questions use decided applications, and interest-rate
+questions use originated loans that have an interest rate. The figures describe 2024 applications
+and cannot show cause.
+
+% ---------------------------------------------------------------------------------------------
+\subsection{The data: who applied and what happened}
+
+\question{2}
+\input{text/qexp_2}
+
+\input{text/qshow_2}
+See Figure~\ref{fig:q02} (additional figure, Appendix~\ref{app:figures}).
+
+\input{text/qcmp_2}
+
+\question{3}
+\input{text/qexp_3}
+
+\input{text/qshow_3}
+See Figures~\ref{fig:q03a}, \ref{fig:q03b} and \ref{fig:q03c} (additional figures, Appendix~\ref{app:figures}).
+
+\input{text/qcmp_3}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Interest rates: how loans are priced}
+
+\question{1}
+\input{text/qexp_1}
+
+\onefig{fig_q01_interest_rate_distribution}{Distribution of interest rates on originated loans.}{fig:q01}
+
+\input{text/fignote_6}
+
+\input{text/qcmp_1}
+
+\question{5}
+\input{text/qexp_5}
+
+\input{text/qshow_5}
+
+\onefig{fig_q05_rate_by_loan_type_lien}{Interest rate by loan type and lien position.}{fig:q05}
+
+\input{text/fignote_4}
+
+\input{text/qcmp_5}
+
+\question{6}
+\input{text/qexp_6}
+
+\input{text/qshow_6}
+See Figure~\ref{fig:q06} (additional figure, Appendix~\ref{app:figures}).
+
+\input{text/qcmp_6}
+
+\question{10}
+\input{text/qexp_10}
+
+\input{text/qshow_10}
+See Figure~\ref{fig:q10a} below and Figure~\ref{fig:q10b} (additional figure, Appendix~\ref{app:figures}).
+
+\onefig{fig_q10a_rate_by_loan_amount_lien}{Interest rate by loan amount, first liens and subordinate liens.}{fig:q10a}
+
+\input{text/fignote_3}
+
+\input{text/qcmp_10}
+
+\question{7}
+\input{text/qexp_7}
+
+\input{text/qshow_7}
+See Figure~\ref{fig:q07} (additional figure, Appendix~\ref{app:figures}).
+
+\input{text/qcmp_7}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Approval: which applications get approved}
+
+\question{4}
+\input{text/qexp_4}
+
+\input{text/qshow_4}
+
+\onefig{fig_q04_approval_by_purpose}{Approval rate by loan purpose.}{fig:q04}
+
+\input{text/fignote_5}
+
+\input{text/qcmp_4}
+
+\question{8}
+\input{text/qexp_8}
+
+\input{text/qshow_8}
+See Figures~\ref{fig:q08a} and \ref{fig:q08b} (additional figures, Appendix~\ref{app:figures}).
+
+\input{text/qcmp_8}
+
+\question{9}
+\input{text/qexp_9}
+
+\onefig{fig_q09_approval_by_dti_loan_type}{Approval rate by debt-to-income ratio within each loan type.}{fig:q09}
+
+\input{text/fignote_2}
+
+\input{text/qcmp_9}
+
+\subsubsection*{Reasons given for denied applications (Questions 8 and 9)}
+
+\onefig{fig_denial_reasons}{Reasons lenders gave for denied applications.}{fig:denial}
+
+\input{text/fignote_7}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Place: census tract income level}
+
+\question{11}
+\input{text/qexp_11}
+
+\input{text/qshow_11}
+See Figure~\ref{fig:q11} (additional figure, Appendix~\ref{app:figures}).
+
+\input{text/qcmp_11}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Data quality: missing and unusual values}
+
+\question{12}
+\input{text/qexp_12}
+
+\input{text/qshow_12}
+See Figures~\ref{fig:q12a} and \ref{fig:q12b} (additional figures, Appendix~\ref{app:figures}).
+
+\input{text/qcmp_12}
+
+% ---------------------------------------------------------------------------------------------
+\subsection{Relationships among the numeric variables: the correlation matrix}
+
+\onefig{corr_heatmap}{Correlation heat map: the two targets and eight applicant and loan variables.
+The version with all 31 numeric variables is Figure~\ref{fig:corrall} in Appendix~\ref{app:figures}.}{fig:corr}
+
+\input{text/fignote_1}

@@ -47,3 +47,14 @@ fig00_palette shows the project colors. It is a style reference, not a report fi
 
 Decided 2026-12-07 (Austin: "awesome i would like to include this just as a unique look"): the race side look goes in the report as its own clearly labelled side section, separate from the predictive models, with the race disclosure from documentation/proposal.md and the note that race is not in the final models. No wording may suggest a cause.
 
+
+## Placement in the static report (decided 2026-12-08, Part 10)
+
+Austin left the layout to Claude (2026-12-07, above). Layout used in report/static:
+
+- **Section 4 (Exploratory analysis)** follows topic groups A, B, C, D, F and ends with E (the correlation matrix). Every sub-question has its text there. The seven report figures appear in the body, each followed by its approved note: Q1, Q5, Q10a (group B); Q4, Q9, denial reasons (group C); corr_heatmap (group E).
+- **Appendix D (Additional figures)** holds the 12 question figures, captioned "Additional figure", grouped by the same topics and placed side by side in pairs, then corr_heatmap_all and fig_model_rate_sample_errors. Each is referred to from the text of its sub-question.
+- **Section 5 (Predictive models)** holds group G: predicted vs actual and residuals side by side, the predicted-probability figure, the three-case table, and group H (race side look) as its own subsection with the disclosure.
+- Reason for the appendix: the course asks for 10 to 14 pages before the references and appendices; 24 figures in the body would not fit. To move a figure, change report/static/sections/04_exploration.tex and appendix_d_figures.tex.
+- The report copies of fig_model_rate_pred_vs_actual and fig_model_rate_residuals are the PNG files (the PDFs are about 2 MB each because they draw every loan).
+- 2026-12-08 later (Austin: "okay lets make those changes"): to shorten the body, Appendix E (Supporting tables) now holds the two estimate tables, the data source table, and the expected-income formula, example and missing-data table. No figure moved. Report figures are set at 0.68 of the text width, model figures at 0.62.

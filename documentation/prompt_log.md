@@ -491,6 +491,61 @@
 **What I did:** Merged the Part 9 branch (run_all.R package check, README and fresh-copy notes) into main and pushed.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-08: Delete the test folders; README test done
+**Prompt:** lets delete temporary test folders and i did the readme we are good there
+**What I did:** Deleted the two temporary test copies (and their run output) outside the project folder; nothing inside the project or in ~/Downloads was touched. Recorded that Austin followed the README himself as the classmate check.
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-08: Start Part 10, the static LaTeX report (Prompt 10.1 layout, Prompt 10.3 zip)
+**Prompt:** okay lets go with part 10
+**What I did:** Built the LaTeX project in report/static (main file, one file per section, bibliography, figures) and scripts/16_report_tables.R, which writes every table from output/tables and copies Austin's approved wording word for word from the documentation, so no number is typed by hand. The 7 report figures and 3 model figures sit in the body; the 12 extra question figures, the full heat map and the sample-errors figure are grouped by topic in an appendix. The executive summary, section 6 and parts of sections 5, 7 and 8 are marked TO WRITE for Austin. Packed report/overleaf_upload.zip. Not yet compiled: this Mac has no LaTeX, so the first compile is in Overleaf.
+**Files changed:** scripts/16_report_tables.R, report/static/ (main.tex, references.bib, sections/, tables/, text/, figures/), report/overleaf_upload.zip, run_all.R, README.md, documentation/figure_list.md, documentation/prompt_log.md
+
+### 2026-12-08: Test-compile the report on this Mac
+**Prompt:** ok lets test before full scale
+**What I did:** Read this as the OK to install TinyTeX (a small LaTeX program, 234 MB, in ~/Library/TinyTeX, outside the project; no system settings changed) plus its caption and enumitem packages. Compiled report/static: 0 errors, 44 pages, of which 26 are before the appendices (the course aims for 10 to 14). Fixed tables that ran past the margin, let long column names wrap, let the equations break across pages, and enlarged the two model scatter figures. Remade the Overleaf zip. The test PDF is not saved in the repository; the official PDF will come from Overleaf.
+**Files changed:** scripts/16_report_tables.R, report/static/main.tex, report/static/sections/05_models.tex, report/static/tables/, report/static/text/, report/overleaf_upload.zip, documentation/prompt_log.md
+
+### 2026-12-08: Drafts for the report sections still to write
+**Prompt:** show me drafts on things to fill these areas
+**What I did:** Wrote drafts of the five missing pieces (executive summary, section 6 findings and recommendations, notes for the three model figures, additions to section 7 limitations, section 8 next steps) in documentation/report_draft.md, each with its sources. They are marked as drafts and are not in the report until Austin approves them.
+**Files changed:** documentation/report_draft.md, documentation/prompt_log.md
+
+### 2026-12-08: Approve the drafted report sections and add them
+**Prompt:** lets go ahead with these i like them. Add and send me another zip file.
+**What I did:** Marked documentation/report_draft.md as approved, had scripts/16_report_tables.R copy its five parts word for word into the report (executive summary, section 6, the three model-figure notes, section 7 additions, section 8 next steps), and removed the TO WRITE boxes. Test compile: 0 errors, 46 pages, 27 before the appendices. Remade report/overleaf_upload.zip.
+**Files changed:** documentation/report_draft.md, scripts/16_report_tables.R, report/static/sections/ (00_summary, 05_models, 06_findings, 07_limitations, 08_next_steps), report/static/text/, report/overleaf_upload.zip, documentation/prompt_log.md
+
+### 2026-12-08: Number audit of the report (Prompt 10.2)
+**Prompt:** lets run the audit
+**What I did:** Wrote scripts/17_audit_report_numbers.R, which finds all 600 numbers in the report text and traces each to a cell in output/tables, the wrangling log or other documentation, allowing for rounding. Result in documentation/number_audit.md: 410 found in tables, 4 in the wrangling log, 25 derived by arithmetic, 133 labels (category names, dates, cutoffs, expectations), 5 that do not match their source, and 23 saved in no table (21 of those recomputed from the processed data and correct). Nothing in the report was changed.
+**Files changed:** scripts/17_audit_report_numbers.R, documentation/number_audit.md, documentation/number_audit.csv, run_all.R, README.md, documentation/prompt_log.md
+
+### 2026-12-08: Fix both audit lists
+**Prompt:** fix both
+**What I did:** (1) Corrected five counts in documentation/model_interpretation.md so they are counted on the 55,919 rows the approval model used (7,474 to 7,456; 20,813 to 20,776; 18.0% to 17.9%; 16,543 to 16,542; 15,209 to 15,208), with a note of the change. (2) Gave the 23 numbers a source: scripts/16_report_tables.R now writes output/tables/report_text_numbers.csv (18 rows) and scripts/14_models.R writes output/tables/model_approval_above_one.csv. Reran the audit: 600 numbers, 0 that do not match, 0 with no source. Test compile 0 errors; Overleaf zip remade.
+**Files changed:** documentation/model_interpretation.md, scripts/14_models.R, scripts/16_report_tables.R, scripts/17_audit_report_numbers.R, output/tables/report_text_numbers.csv, output/tables/model_approval_above_one.csv, documentation/number_audit.md, documentation/number_audit.csv, report/static/text/model_approval.tex, report/overleaf_upload.zip, README.md, documentation/prompt_log.md
+
+### 2026-12-08: Shorten the report body without moving findings; clear old zip files
+**Prompt:** okay lets make those changes and give e a new zip file. Also remove all other zip files from my folder i do not need
+**What I did:** Moved back-up detail to a new Appendix E (the two estimate tables, the data source table, and the expected-income formula, worked example and missing-data table from section 8); every finding, figure note, equation, slope reading, fit measure, classification table and case stays in the body. Made figures a little smaller, put the executive summary and contents on one page, and let two large tables float. Body is now 22 pages (was 27); 43 pages in all; 0 compile errors; audit still 0 and 0. Remade report/overleaf_upload.zip, the only zip in the project folder, and deleted my temporary copies outside it. No other zip on the Mac was touched.
+**Files changed:** report/static/main.tex, report/static/sections/ (00_summary, 02_data, 03_preparing, 05_models, 08_next_steps, appendix_e_supporting), report/static/text/, scripts/16_report_tables.R, documentation/number_audit.md, documentation/number_audit.csv, documentation/figure_list.md, report/overleaf_upload.zip, documentation/prompt_log.md
+
+### 2026-12-08: Appendix headings
+**Prompt:** i do not see a heading for the appendix
+**What I did:** Added an "Appendices" heading page entry and contents line, titled each appendix "Appendix A: Codebook" and so on, and started each on a new page. Widened the Units column of the codebook table so "percentage points" no longer runs into the next column. 0 compile errors, 45 pages, body still 22. Remade the Overleaf zip.
+**Files changed:** report/static/main.tex, scripts/16_report_tables.R, report/static/tables/tab_codebook.tex, report/overleaf_upload.zip, documentation/prompt_log.md
+
+### 2026-12-08: Check the Overleaf PDF
+**Prompt:** okay i have added the final report pdf into the report section of this folder. Check it over and tell me what you see
+**What I did:** Checked report/Final Report.pdf (45 pages, 1,595,732 bytes, made by Overleaf's pdfTeX). Its text is identical to my last test compile of report/static; looked at 32 of the 45 pages as images; no red "to write" boxes and no broken "??" references; the only placeholder is the recording link on the title page (Part 12). Linked the PDF in the README and committed it.
+**Files changed:** report/Final Report.pdf (added by Austin), README.md, documentation/prompt_log.md
+
+### 2026-12-08: Merge Part 10 to main
+**Prompt:** merge lets get everything on github
+**What I did:** Merged the working branch (Part 10: static LaTeX report, number audit, Overleaf PDF) into main and pushed main to GitHub.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

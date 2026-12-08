@@ -1,0 +1,14 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+\footnotesize
+\begin{tabular}{>{\raggedright}p{0.24\textwidth}>{\raggedright}p{0.20\textwidth}l>{\raggedright}p{0.14\textwidth}>{\raggedleft}p{0.08\textwidth}r}
+\toprule
+\textbf{Predictor} & \textbf{Column} & \textbf{Kind} & \textbf{Measure} & \textbf{With the target} & \textbf{Rows} \\
+\midrule
+Lien position & \texttt{lien\_\allowbreak status} & categorical & correlation ratio (eta) & 0.606 & 46,668 \\
+Loan purpose & \texttt{loan\_\allowbreak purpose} & categorical & correlation ratio (eta) & 0.537 & 46,668 \\
+Open-end line of credit & \texttt{open\_\allowbreak end\_\allowbreak line\_\allowbreak of\_\allowbreak credit} & categorical & correlation ratio (eta) & 0.481 & 46,668 \\
+Loan type & \texttt{loan\_\allowbreak type} & categorical & correlation ratio (eta) & 0.384 & 46,668 \\
+Loan term (months) & \texttt{loan\_\allowbreak term} & numeric & Pearson r & $-$0.291 & 45,965 \\
+Loan-to-value ratio (percent) & \texttt{loan\_\allowbreak to\_\allowbreak value\_\allowbreak ratio} & numeric & Pearson r & $-$0.176 & 44,447 \\
+\bottomrule
+\end{tabular}

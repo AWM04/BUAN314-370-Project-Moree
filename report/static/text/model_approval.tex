@@ -1,0 +1,31 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+
+Fitted on 55,919 decided applications (complete cases; 123 left out because the co-applicant columns disagree), judged on those same applications. Race is not in this model. Comparison application: home purchase, first lien, not open-end, no co-applicant.
+
+Each sentence holds the other predictors fixed. Slopes are in percentage points of probability.
+
+\begin{enumerate}
+\item \textbf{Debt-to-income.} Each 1-point higher DTI goes with a 1.14 percentage point lower chance of approval. For example, 50\% DTI against 40\% is about 11 points lower.
+\item \textbf{Purpose.} Compared with home purchase, the chance of approval is 24.0 points lower for ``other purpose'', 18.1 lower for home improvement, 12.2 lower for refinancing and 10.5 lower for cash-out refinancing. The ``not applicable'' group ($-$40.3) rests on 21 applications.
+\item \textbf{Lien.} A subordinate lien goes with a 1.4 point lower chance of approval.
+\item \textbf{Open-end.} An open-end line of credit goes with a 1.3 point higher chance of approval.
+\item \textbf{Co-applicant.} Having a co-applicant goes with a 4.3 point higher chance of approval.
+\item \textbf{Loan-to-value.} Each 1-point higher loan-to-value goes with a 0.06 point higher chance of approval. For example, 90 against 60 is about 1.9 points higher.
+\end{enumerate}
+
+\textbf{Fit.} R-squared is 0.174. At a cutoff of 0.5, the model classifies 82.9\% of applications correctly (46,360 of 55,919). Always guessing ``approved'' would be right 77.5\% of the time (43,318 of 55,919). This is measured on the same rows it was fitted to.
+
+\textbf{Known limits.}
+\begin{itemize}
+\item 4,709 predicted probabilities (8.4\%) are above 1, which is not a possible probability. None is below 0.
+\item The model calls 8,818 of the 12,601 denied applications ``approved''.
+\end{itemize}
+
+\textbf{Against the expected directions.} Two slopes came out the other way.
+\begin{itemize}
+\item Loan-to-value: lower was expected, higher came out.
+\item Open-end: lower was expected, higher came out.
+\end{itemize}
+
+One possible reason, a guess the models cannot confirm, is that both go together with other predictors. Among the approval model's rows, 86.1\% of applications with loan-to-value above 90 are first-lien purchases (of 7,456), against 17.9\% of those at 60 or below (of 20,776). And 91.9\% of open-end lines are second liens (15,208 of 16,542). Once those predictors are held fixed, the remaining difference can change sign.
+

@@ -1,0 +1,22 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+
+\textbf{The answer to the descriptive statement.} Approval and interest rates both differed across every driver in the statement, but not equally.
+
+\begin{itemize}
+\item \emph{Approval.} 75.3\% of decided applications were approved (50,300 of 66,815). The largest gap was by loan purpose: 87.5\% for home purchase (26,417 applications) against 54.2\% for other-purpose loans (9,558). First liens were approved 83.2\% of the time (40,924) and subordinate liens 62.7\% (25,891). Approval stayed between 83.6\% and 88.2\% for debt-to-income from 20\% up to 49, then fell to 63.2\% at 50\%-60\% (7,203) and 15.2\% above 60\% (6,183). That drop was not the same in every loan type: above 60\%, conventional loans were approved 8.0\% of the time (5,208) and VA loans 63.9\% (770). Debt-to-income was also the first reason lenders gave for 39.9\% of the 16,515 denied applications.
+\item \emph{Interest rates.} The median rate was 6.99\%, and half of originated loans fell between 6.25\% and 8.2\% (46,668 loans). Lien position went with the largest difference: a median of 8.75\% for subordinate liens (14,791) against 6.624\% for first liens (31,877). By loan type the medians were 7.25\% for conventional, 6.2\% for FHA and 5.99\% for VA. Smaller loans carried higher rates: the median fell from 8.75\% in the smallest fifth of loans to 6.5\% in the fourth fifth. Debt-to-income did not move with the rate (correlation -0.035 on 42,228 loans).
+\end{itemize}
+
+\textbf{What the models add.} The models put these drivers together and hold the others fixed. In the interest-rate model a subordinate lien goes with a rate 1.38 points higher, an open-end line of credit with 0.70 points higher, and FHA and VA loans with 0.85 and 0.95 points lower than conventional loans. In the approval model each extra point of debt-to-income goes with a 1.14 percentage point lower chance of approval, and every purpose other than home purchase goes with a lower chance, from 10.5 points lower for cash-out refinancing to 24.0 points lower for other-purpose loans. The rate model accounts for 51.6\% of the variation in rates. The approval model is weaker: R-squared is 0.174, and it is right 82.9\% of the time against 77.5\% from always guessing approved.
+
+\textbf{What the credit manager should do or look at next.}
+
+\begin{enumerate}
+\item Review the approval guidelines for debt-to-income of 50\% and above. This is where approval changes most, and it changes differently by loan type.
+\item Review pricing by lien position and loan purpose, the two drivers that go with the largest rate differences, and compare the lender's own rates with the county medians reported here.
+\item Use the interest-rate model as a rough starting quote only. Its typical error is 1.13 percentage points.
+\item Do not use the approval model to flag likely denials yet. It calls 8,818 of the 12,601 denied applications approved.
+\item Look at the lender's own files for what the public data lack, starting with credit score.
+\end{enumerate}
+
+

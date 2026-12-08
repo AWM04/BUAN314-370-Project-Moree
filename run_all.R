@@ -29,7 +29,8 @@ steps <- data.frame(
              "03_count_cleaning_options.R", "04_build_code_lists.R", "05_clean_data.R",
              "06_build_codebook.R", "07_validate_data.R", "08_explore.R", "09_figure_style.R",
              "10_figures.R", "11_question_figures.R", "12_model_candidates.R",
-             "13_build_model_data.R", "14_models.R", "15_race_side_look.R"),
+             "13_build_model_data.R", "14_models.R", "15_race_side_look.R", "16_report_tables.R",
+             "17_audit_report_numbers.R"),
   what = c("Check the raw data against the publisher's website (needs internet)",
            "Read-only check of the raw files",
            "Audit of the raw data",
@@ -45,7 +46,9 @@ steps <- data.frame(
            "Evidence for the model predictors",
            "Slim analysis file for the models (writes data/processed/hmda_model.rds)",
            "Fit the two regression models",
-           "Side look at applicant race (not part of the final models)"),
+           "Side look at applicant race (not part of the final models)",
+           "Tables, approved wording and figure copies for the LaTeX report (writes report/static)",
+           "Number audit of the report text (writes documentation/number_audit.md)"),
   stringsAsFactors = FALSE)
 
 missing <- steps$script[!file.exists(file.path("scripts", steps$script))]
@@ -84,7 +87,7 @@ if (length(lacking) > 0) {
 }
 log_dir  <- "output/run_logs"
 dir.create(log_dir, showWarnings = FALSE, recursive = TRUE)
-watched  <- c("data/processed", "output", "documentation")      # folders whose new or changed files are listed at the end
+watched  <- c("data/processed", "output", "documentation", "report/static")      # folders whose new or changed files are listed at the end
 snapshot <- function() {
   f <- list.files(watched, recursive = TRUE, full.names = TRUE)
   f <- f[!startsWith(f, log_dir)]

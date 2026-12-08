@@ -1,0 +1,36 @@
+\section{Additional figures}\label{app:figures}
+
+These figures are extras: one for each exploration sub-question that has no figure in
+Section~\ref{sec:eda}, grouped by the same topics, followed by the full correlation heat map and a
+companion model figure. Each shows my expectation in its subtitle.
+
+\subsection*{The data: who applied and what happened}
+\twofigs{fig_q02_approval_share}{Additional figure, Question 2: share of decided applications approved.}{fig:q02}
+        {fig_q03a_application_mix}{Additional figure, Question 3: applications by loan type, loan purpose and lien position.}{fig:q03a}
+\twofigs{fig_q03b_loan_amount_distribution}{Additional figure, Question 3: distribution of loan amount.}{fig:q03b}
+        {fig_q03c_dti_distribution}{Additional figure, Question 3: distribution of debt-to-income ratio.}{fig:q03c}
+
+\subsection*{Interest rates: how loans are priced}
+\twofigs{fig_q06_rate_by_loan_amount}{Additional figure, Question 6: interest rate by loan amount.}{fig:q06}
+        {fig_q07_rate_by_dti}{Additional figure, Question 7: interest rate by debt-to-income ratio.}{fig:q07}
+\onefig{fig_q10b_rate_by_loan_amount_within_purpose}{Additional figure, Question 10: interest rate by loan amount within each loan purpose.}{fig:q10b}
+
+\subsection*{Approval: which applications get approved}
+\twofigs{fig_q08a_approval_by_dti}{Additional figure, Question 8: approval rate by debt-to-income ratio.}{fig:q08a}
+        {fig_q08b_approval_by_loan_amount}{Additional figure, Question 8: approval rate by loan amount.}{fig:q08b}
+
+\subsection*{Place: census tract income level}
+\onefig{fig_q11_by_tract_income}{Additional figure, Question 11: approval rate and interest rate by census tract income level.}{fig:q11}
+
+\subsection*{Data quality: missing and unusual values}
+\twofigs{fig_q12a_missing_values}{Additional figure, Question 12: missing values by variable.}{fig:q12a}
+        {fig_q12b_results_with_without_missing}{Additional figure, Question 12: results with and without the rows that have missing or unusual values.}{fig:q12b}
+
+\subsection*{Relationships among the numeric variables}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{corr_heatmap_all}
+\caption{Correlation heat map of all 31 numeric variables.}\label{fig:corrall}
+\end{figure}
+
+\subsection*{Predictive models}
+\onefig{fig_model_rate_sample_errors}{Interest-rate model: predicted and actual rate for a sample of 200 loans.}{fig:ratesample}

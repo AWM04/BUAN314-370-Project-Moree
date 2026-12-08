@@ -1,0 +1,35 @@
+\section{Supporting tables}\label{app:support}
+
+These tables back up statements made in the body of the report.
+
+\subsection*{The data source (Section~\ref{sec:data})}
+
+\begin{table}[H]\centering
+\caption{The data source.}\label{tab:source}
+\input{tables/tab_data_source}
+\end{table}
+
+\subsection*{Model estimates (Section~\ref{sec:models})}
+
+\begin{table}[H]\centering
+\caption{Interest-rate model: estimates.}\label{tab:estrate}
+\input{tables/tab_rate_estimates}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Approval model (linear probability model): estimates.}\label{tab:estappr}
+\input{tables/tab_approval_estimates}
+\end{table}
+
+\subsection*{The prescriptive question: expected income and the data it needs (Section~\ref{sec:next})}
+
+\input{text/room_formula_lead}
+\[
+E[\text{income}] = (1 - PD) \times r \times L - PD \times LGD \times L
+\]
+\input{text/room_where}
+
+\begin{table}[H]\centering
+\caption{Data the prescriptive question would need.}\label{tab:missing}
+\input{tables/tab_missing_pieces}
+\end{table}

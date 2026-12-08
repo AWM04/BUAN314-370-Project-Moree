@@ -1,0 +1,19 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+
+Fitted on 40,715 originated loans (complete cases), judged on those same loans. Comparison loan: first lien, home purchase, not open-end, conventional.
+
+Each sentence holds the other predictors fixed.
+
+\begin{enumerate}
+\item \textbf{Lien.} Loans secured by a subordinate (second) lien carry rates 1.38 percentage points higher than first-lien loans.
+\item \textbf{Purpose.} Compared with home purchase loans, rates are 0.93 points higher for ``other purpose'' loans, 0.65 higher for cash-out refinancing and 0.15 higher for home improvement. They are 0.16 points lower for plain refinancing. The ``not applicable'' group (+1.42) rests on 12 loans.
+\item \textbf{Open-end.} Open-end lines of credit carry rates 0.70 points higher than other loans.
+\item \textbf{Loan type.} Compared with conventional loans, rates are 0.85 points lower for FHA loans and 0.95 points lower for VA loans. The USDA figure ($-$4.28) rests on 15 loans.
+\item \textbf{Term.} Each extra month of term goes with a rate 0.0002 points lower, which is about 0.07 points lower for 30 years against 0 years. This slope is not clearly different from zero (p = 0.051).
+\item \textbf{Loan-to-value.} Each 1-point increase in loan-to-value goes with a rate 0.0085 points higher. Going from 52 to 80, the middle half of these loans, is about 0.24 points.
+\end{enumerate}
+
+\textbf{Fit.} The model accounts for 51.6\% of the variation in rates (R-squared 0.516). Its typical prediction error is 1.13 percentage points, measured on the same 40,715 loans it was fitted to.
+
+\textbf{Against the expected directions.} All match what was expected before fitting except plain refinancing. That was expected to be about the same as purchase, and it came out 0.16 points lower.
+
