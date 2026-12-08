@@ -326,6 +326,11 @@
 **What I did:** Built trial 9, an interactive bar chart of the reasons given for the 16,515 denied applications, with menus for loan type, debt-to-income group and first-versus-any reason; hides slices under 30; checked totals and one filtered slice against the data and with screenshots.
 **Files changed:** scratch/interaction_trials/trials3.R and trial9_denial_reasons.html (scratch folder, not tracked by git); documentation/interaction_trials.md; documentation/prompt_log.md
 
+### 2026-12-07: Keep the denial reasons trial
+**Prompt:** okAY I LIKE THIS
+**What I did:** Recorded that trial 9 (denial reasons breakdown) is kept, and listed the four views chosen for the HTML report (trials 5, 6, 8, 9).
+**Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

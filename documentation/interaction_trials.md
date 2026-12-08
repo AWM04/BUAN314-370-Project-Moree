@@ -30,7 +30,7 @@ Austin kept trial 8 (heat map with click-through) and chose the denial reasons b
 
 | Trial | What the reader can do | What it shows that a still image cannot | Question it helps answer | Worth building in the HTML report? |
 | --- | --- | --- | --- | --- |
-| 9. Denial reasons breakdown (scratch/interaction_trials/trial9_denial_reasons.html, built by trials3.R) | Pick a loan type (All, Conventional, FHA, VA), a debt-to-income group (All, <20%, 20%-<30%, 30%-<36%, 36%-49%, 50%-60%, >60%, Not reported) and whether to count the first reason or any of the four reasons listed. Hover for the count and share. | The mix of reasons for any of 32 slices of the 16,515 denied applications, with the count and share on every bar. Bars are hidden when a slice has fewer than 30 denied applications. | Q8 and Q9 (why approval falls at high debt-to-income) as a description of the reasons lenders recorded. | Awaiting Austin's view |
+| 9. Denial reasons breakdown (scratch/interaction_trials/trial9_denial_reasons.html, built by trials3.R) | Pick a loan type (All, Conventional, FHA, VA), a debt-to-income group (All, <20%, 20%-<30%, 30%-<36%, 36%-49%, 50%-60%, >60%, Not reported) and whether to count the first reason or any of the four reasons listed. Hover for the count and share. | The mix of reasons for any of 32 slices of the 16,515 denied applications, with the count and share on every bar. Bars are hidden when a slice has fewer than 30 denied applications. | Q8 and Q9 (why approval falls at high debt-to-income) as a description of the reasons lenders recorded. | Yes (Austin, 2026-12-07: "okAY I LIKE THIS") |
 
 Notes:
 - Denied applications are those with approved = 0 (action_taken 3): 16,515. With all choices on "All", first reasons sum to 16,515 (Debt-to-income ratio 6,589, 39.9%).
@@ -39,3 +39,4 @@ Notes:
 - The 36%-49% group and the "Not reported" group are display groups for the menu only; the data are not changed.
 - USDA/FSA (5 denied applications) is left out of the loan-type menu, as in the explorer, and is counted in "All".
 
+**Views chosen for the HTML report (Austin, 2026-12-07):** trial 5 (explorer), trial 6 (switchable rate chart), trial 8 (heat map with click-through) and trial 9 (denial reasons breakdown). Trial 7 (loan scatter) is dropped.
