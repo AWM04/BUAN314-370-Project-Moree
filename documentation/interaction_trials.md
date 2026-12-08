@@ -40,3 +40,6 @@ Notes:
 - USDA/FSA (5 denied applications) is left out of the loan-type menu, as in the explorer, and is counted in "All".
 
 **Views chosen for the HTML report (Austin, 2026-12-07):** trial 5 (explorer), trial 6 (switchable rate chart), trial 8 (heat map with click-through) and trial 9 (denial reasons breakdown). Trial 7 (loan scatter) is dropped.
+
+**Counting toward the course rule (Austin, 2026-12-07: "no we can add i already have so many it is fine"):** no static denial-reasons figure is added to the report, because the report already has many figures. The three interactive report figures counted toward the rule are Figure 1 (heat map with click-through, trial 8), Figure 3 (switchable rate chart, trial 6) and Figure 2 (hover for counts and click to hide a loan type, trial 1), plus the explorer (trial 5). The denial reasons view (trial 9) is kept as an extra view in the HTML page.
+

@@ -336,6 +336,11 @@
 **What I did:** Answered that four interactive views look sufficient (no required number found in the project files; the course PDFs could not be read here) and that every report figure is also rebuilt in the HTML report, some with light hover interactions.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: No extra static figure for denial reasons
+**Prompt:** no we can add i already have so many it is fine
+**What I did:** Read this as "don't add a static denial-reasons figure"; recorded that Figure 2 hover counts as the third interactive report figure and the denial reasons view stays as an extra.
+**Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
