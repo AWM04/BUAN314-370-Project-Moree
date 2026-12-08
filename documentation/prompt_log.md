@@ -361,6 +361,11 @@
 **What I did:** Explained that Austin only needs to confirm the verdict and difference wording in expected_vs_found.md (written by Claude), and resent the file.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Approve expected vs found
+**Prompt:** approve
+**What I did:** Marked documentation/expected_vs_found.md as approved.
+**Files changed:** documentation/expected_vs_found.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

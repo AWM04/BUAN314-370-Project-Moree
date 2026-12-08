@@ -1,6 +1,6 @@
 # What I expected vs what the data show
 
-Written 2026-12-07 at Austin's request: "i also want to make sure i have visualizations for the questions I addressed in an earlier part ... if there are differences in what i expected vs what we see address those". DRAFT for Austin to approve or edit.
+Written 2026-12-07 at Austin's request: "i also want to make sure i have visualizations for the questions I addressed in an earlier part ... if there are differences in what i expected vs what we see address those". Approved by Austin on 2026-12-07 ("approve").
 
 The expectations are Austin's own words from documentation/eda_plan.md ("What I expect"), written before any analysis was run. The results come from the Part 6 tables in output/tables (q01 to q12) and the data table saved beside each figure. Each verdict compares only the expectation with the numbers. It does not say why a pattern exists, because these data describe 2024 applications and cannot show cause.
 
