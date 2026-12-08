@@ -1,10 +1,10 @@
-# Report text: drafts for Austin's approval
+# Report text written for sections 5 to 8 and the executive summary
 
-Status: **DRAFT written by Claude at Austin's request (2026-12-08: "show me drafts on things to fill these areas"). Not approved, and not in the report yet.** Austin approves, edits or rewrites each part. Only approved text is copied into report/static.
+Status: **Drafted by Claude at Austin's request (2026-12-08: "show me drafts on things to fill these areas"); APPROVED by Austin 2026-12-08 as written ("lets go ahead with these i like them. Add and send me another zip file.").** scripts/16_report_tables.R copies each part word for word into report/static/text, so edit the wording here and rerun that script.
 
 Every number below comes from a file in output/tables or from an approved documentation file; the source is named under each part. Every sentence describes an association in 2024 applications. None says that one thing causes another.
 
-## 1. Executive summary (limit 250 words; this draft is 243)
+## 1. Executive summary (limit 250 words; 243 words)
 
 The credit manager of a San Diego County mortgage lender wants to know how approval rates and interest rates differed across the county's 2024 mortgage applications, and whether both can be estimated when an application is turned in. I used the 2024 Home Mortgage Disclosure Act data for the county: 92,854 application and loan records from 705 lenders.
 
@@ -65,4 +65,4 @@ Both models were judged on the same rows they were fitted to. The first step in 
 
 ## Austin's decision
 
-(To fill in: approve, edit or rewrite each of the five parts.)
+- 2026-12-08: "lets go ahead with these i like them. Add and send me another zip file." All five parts approved as written and added to the report.

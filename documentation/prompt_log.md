@@ -511,6 +511,11 @@
 **What I did:** Wrote drafts of the five missing pieces (executive summary, section 6 findings and recommendations, notes for the three model figures, additions to section 7 limitations, section 8 next steps) in documentation/report_draft.md, each with its sources. They are marked as drafts and are not in the report until Austin approves them.
 **Files changed:** documentation/report_draft.md, documentation/prompt_log.md
 
+### 2026-12-08: Approve the drafted report sections and add them
+**Prompt:** lets go ahead with these i like them. Add and send me another zip file.
+**What I did:** Marked documentation/report_draft.md as approved, had scripts/16_report_tables.R copy its five parts word for word into the report (executive summary, section 6, the three model-figure notes, section 7 additions, section 8 next steps), and removed the TO WRITE boxes. Test compile: 0 errors, 46 pages, 27 before the appendices. Remade report/overleaf_upload.zip.
+**Files changed:** documentation/report_draft.md, scripts/16_report_tables.R, report/static/sections/ (00_summary, 05_models, 06_findings, 07_limitations, 08_next_steps), report/static/text/, report/overleaf_upload.zip, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

@@ -1,0 +1,11 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+
+Both models were judged on the same rows they were fitted to. The first step in BUAN 381 would be to test them on applications they have not seen, by setting part of the data aside before fitting or by using the 2025 HMDA data when it is published. Three improvements could then be tested the same way:
+
+\begin{enumerate}
+\item A model built for yes-or-no outcomes, so that every predicted probability stays between 0 and 1. The linear probability model gave 4,709 predictions above 1.
+\item Relationships that are not straight lines. Approval is flat across most debt-to-income values and then falls sharply above 50\%, and rates fall with loan amount and then level off. A straight line fits neither well.
+\item A different cutoff than 0.5 for calling an application approved, chosen for the purpose of flagging likely denials, since the current one misses 8,818 of 12,601.
+\end{enumerate}
+
+

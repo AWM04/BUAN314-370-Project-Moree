@@ -1,0 +1,11 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+
+The credit manager of a San Diego County mortgage lender wants to know how approval rates and interest rates differed across the county's 2024 mortgage applications, and whether both can be estimated when an application is turned in. I used the 2024 Home Mortgage Disclosure Act data for the county: 92,854 application and loan records from 705 lenders.
+
+Three findings stand out. First, 75.3\% of decided applications were approved (50,300 of 66,815), and approval fell sharply at high debt-to-income: 63.2\% at 50\%-60\% and 15.2\% above 60\%. Second, approval differed most by loan purpose, from 87.5\% for home purchase to 54.2\% for other-purpose loans. Third, the median interest rate was 6.99\%, and subordinate-lien loans carried a median of 8.75\% against 6.624\% for first liens.
+
+The interest-rate model accounts for 51.6\% of the variation in rates, with a typical error of 1.13 percentage points. The approval model classifies 82.9\% of applications correctly, against 77.5\% from always guessing approved, but it calls 8,818 of 12,601 denied applications approved and gives 8.4\% of applications a probability above 1. Both models were judged on the rows they were fitted to, and the data have no credit score.
+
+I recommend that the credit manager review the approval guidelines for debt-to-income of 50\% and above, review pricing by lien position and loan purpose, use the rate model only as a rough starting quote, and not use the approval model to flag denials until it has been tested on new data.
+
+

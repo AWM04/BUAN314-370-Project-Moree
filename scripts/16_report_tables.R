@@ -8,7 +8,7 @@
 #          3. Figures: the PDF figures the report uses are copied from output/figures.
 # Reads:   output/tables/*.csv, output/tables/race_side_look.md, output/figures/*.pdf,
 #          documentation/proposal.md, figure_notes.md, expected_vs_found.md, eda_plan.md,
-#          model_interpretation.md, wrangling_log.md, codebook.md, data_provenance.md, README.md
+#          model_interpretation.md, report_draft.md, wrangling_log.md, codebook.md, data_provenance.md, README.md
 # Writes:  report/static/tables/*.tex, report/static/text/*.tex, report/static/figures/*.pdf
 # Changes no data. Nothing here is random. Packages: none beyond base R.
 
@@ -66,6 +66,7 @@ md2tex_one <- function(s) {
   s <- stash(s, "`[^`]+`", function(h) paste0("\\texttt{", gsub("/", "/\\\\allowbreak ", esc(gsub("`", "", h))), "}"))
   s <- esc(s)
   s <- gsub("\\*\\*(.+?)\\*\\*", "\\\\textbf{\\1}", s, perl = TRUE)
+  s <- gsub("(?<![*\\\\])\\*([^*]+)\\*(?!\\*)", "\\\\emph{\\1}", s, perl = TRUE)     # *italic*
   s <- gsub("\"([^\"]*)\"", "``\\1''", s)
   uni <- c("−" = "$-$", "→" = "$\\\\rightarrow$", "×" = "$\\\\times$", "≥" = "$\\\\geq$",
            "≤" = "$\\\\leq$", "–" = "--", "—" = "---", "“" = "``", "”" = "''",
@@ -300,6 +301,20 @@ write_tex(md2tex(prov[prov[[1]] == "What it covers", 2]), file.path(out_txt, "da
 kl <- prov[prov[[1]] == "Known limits", 2]
 items <- trimws(strsplit(kl, "\\(\\d\\) ")[[1]]); items <- items[nzchar(items)][1:5]
 write_tex(c("\\begin{itemize}", paste0("\\item ", md2tex(items)), "\\end{itemize}"), file.path(out_txt, "data_limits.tex"))
+
+# Austin's approved text for the executive summary and sections 5 to 8 (report_draft.md)
+rd <- read_lines("documentation/report_draft.md")
+if (!any(grepl("APPROVED by Austin", rd))) stop("documentation/report_draft.md is not marked as approved.", call. = FALSE)
+rd_part <- function(heading) { x <- md_section(rd, heading); x[!grepl("^\\*Sources:", x)] }
+write_tex(block2tex(rd_part("^## 1\\. Executive summary")), file.path(out_txt, "summary.tex"))
+write_tex(block2tex(rd_part("^## 2\\. Section 6")), file.path(out_txt, "findings.tex"))
+mf <- rd_part("^## 3\\. Section 5")
+mf_one <- function(start) { l <- mf[grepl(start, mf, fixed = TRUE)]; stopifnot(length(l) == 1); md2tex(l) }
+write_tex(mf_one("**Predicted against actual rate"), file.path(out_txt, "modelfig_pred_actual.tex"))
+write_tex(mf_one("**Prediction errors against predicted rate"), file.path(out_txt, "modelfig_residuals.tex"))
+write_tex(mf_one("**Predicted probability of approval"), file.path(out_txt, "modelfig_pred_prob.tex"))
+write_tex(block2tex(rd_part("^## 4\\. Section 7")), file.path(out_txt, "limits_more.tex"))
+write_tex(block2tex(rd_part("^## 5\\. Section 8")), file.path(out_txt, "next_steps.tex"))
 
 # AI-use statement (README.md)
 readme <- read_lines("README.md")
