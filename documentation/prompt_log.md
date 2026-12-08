@@ -421,6 +421,11 @@
 **What I did:** Redrew the three model figures: the two interest-rate figures now color each loan by lien position (project palette, with counts in the legend); the approval figure colors denied and approved applications (new Tol blue/rose pair added to the project style as fixed_colors$outcome, also saved to palette.json), shades the region above 1 and labels the counts above 1 and the 0.5 cutoff. Model numbers unchanged.
 **Files changed:** scripts/09_figure_style.R, scripts/14_models.R, output/palette.json, output/figures/fig_model_*.png/.pdf, documentation/prompt_log.md
 
+### 2026-12-07: Smaller snapshot of predicted vs actual
+**Prompt:** okay i know that this shows the total, would it be benficial to have a smaller snap shot so it is easier to see the actual difference from predicted?
+**What I did:** Drew a scratch trial: a random sample of 200 of the 40,715 loans (seed 314) with each loan's prediction error drawn as a line from the perfect-prediction line (sample mean absolute error 0.735 vs 0.769 for all loans). Suggested keeping the full figure and adding this one; not yet added to the model script.
+**Files changed:** scratch/model_trials/rate_snapshot.R and .png (scratch, not committed), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
