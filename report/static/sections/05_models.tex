@@ -1,0 +1,123 @@
+\section{Predictive models}\label{sec:models}
+
+The predictive statement asks for two estimates when an application is turned in: the interest
+rate the loan would carry (a regression problem) and whether the application will be approved (a
+yes-or-no, or classification, problem). Both models are ordinary linear regressions fitted on all
+complete rows of the processed data; the approval model is a linear probability model. Every
+predictor is something the application itself states. Columns recorded at or after the decision
+are never used as predictors.
+
+% AUSTIN: the paragraph above is plain description taken from the project rules and the model plan.
+% Replace it with your own words if you prefer.
+
+\subsection{Interest-rate model}
+
+\textbf{Target.} The interest rate, in percent, of originated loans.
+
+\textbf{Predictors.} Table~\ref{tab:predrate} lists the predictors with the measure used to choose
+them: the correlation with the target for a number, and the correlation ratio for a category. The
+rule from my instructor is to keep columns whose measure is above 0.1 in magnitude.
+
+\begin{table}[H]\centering
+\caption{Interest-rate model: predictors and the evidence for each.}\label{tab:predrate}
+\input{tables/tab_predictors_rate}
+\end{table}
+
+\textbf{Fitted equation.} Each bracket is 1 when the loan is in that category and 0 otherwise, or
+the value of the variable for a number.
+\input{tables/eq_rate}
+
+\begin{table}[H]\centering
+\caption{Interest-rate model: estimates.}\label{tab:estrate}
+\input{tables/tab_rate_estimates}
+\end{table}
+
+\textbf{What each slope means, and how well the model fits.}
+\input{text/model_rate}
+
+Figure~\ref{fig:ratepred} plots the predicted rate against the actual rate, and
+Figure~\ref{fig:rateres} plots the prediction errors against the predicted rate. A companion view
+of 200 sampled loans is Figure~\ref{fig:ratesample} in Appendix~\ref{app:figures}.
+
+\twofigs{fig_model_rate_pred_vs_actual}{Interest-rate model: predicted against actual rate, with a 45-degree line.}{fig:ratepred}
+        {fig_model_rate_residuals}{Interest-rate model: prediction errors against predicted rate.}{fig:rateres}
+
+\towrite{What Figures~\ref{fig:ratepred} and \ref{fig:rateres} show, in your words. There is no approved note for these two figures yet.}
+
+\subsection{Approval model}
+
+\textbf{Target.} Approved, coded 1 for an approved application and 0 for a denied one
+(Table~\ref{tab:action}).
+
+\textbf{Predictors.} Table~\ref{tab:predappr} lists the predictors and the evidence for each.
+
+\begin{table}[H]\centering
+\caption{Approval model: predictors and the evidence for each.}\label{tab:predappr}
+\input{tables/tab_predictors_approval}
+\end{table}
+
+\textbf{Fitted equation.}
+\input{tables/eq_approval}
+
+\begin{table}[H]\centering
+\caption{Approval model (linear probability model): estimates.}\label{tab:estappr}
+\input{tables/tab_approval_estimates}
+\end{table}
+
+\textbf{What each slope means, and how well the model fits.}
+\input{text/model_approval}
+
+Table~\ref{tab:confusion} is the classification table, Table~\ref{tab:fit} gives the fit measures
+of both models, including the predictions outside 0 to 1, and Figure~\ref{fig:apprprob} shows the
+predicted probabilities for the approved and the denied applications.
+
+\begin{table}[H]\centering
+\caption{Approval model: predicted against actual, calling a predicted probability of 0.5 or more
+``approved''.}\label{tab:confusion}
+\input{tables/tab_confusion}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Fit of the two models, measured on the rows each was fitted to.}\label{tab:fit}
+\input{tables/tab_model_fit}
+\end{table}
+
+\onefig{fig_model_approval_pred_prob}{Approval model: predicted probability for applications that were approved and for those that were denied.}{fig:apprprob}
+
+\towrite{What Figure~\ref{fig:apprprob} shows, in your words. There is no approved note for this figure yet.}
+
+\subsection{Predictions for three cases}
+
+Table~\ref{tab:cases} gives both models' predictions for three applications.
+\input{text/model_cases_note}
+
+\begin{table}[H]\centering
+\caption{Predictions for three cases.}\label{tab:cases}
+\input{tables/tab_scenarios}
+\end{table}
+
+\subsection{Side look: applicant race}\label{sec:race}
+
+\emph{\input{text/race_disclosure}}
+
+\input{text/race_note}
+% AUSTIN: the sentence above is copied from output/tables/race_side_look.md and speaks of you in
+% the third person ("Austin excluded race"). You may want to reword it to "I excluded race".
+Table~\ref{tab:racegroups} shows each group as it is, with nothing held fixed.
+Table~\ref{tab:raceslopes} shows the slopes when race is added to each final model, compared with
+the White group.
+
+\begin{table}[H]\centering
+\caption{Side look: approval and mean interest rate by race group, nothing held fixed.}\label{tab:racegroups}
+\input{tables/tab_race_groups}
+\end{table}
+
+\input{text/race_fit}
+
+\begin{table}[H]\centering
+\caption{Side look: race added to each final model, other predictors held fixed, compared with
+the White group.}\label{tab:raceslopes}
+\input{tables/tab_race_slopes}
+\end{table}
+
+\input{text/race_slope_note}

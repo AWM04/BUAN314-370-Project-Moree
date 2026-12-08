@@ -1,0 +1,22 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+\footnotesize
+\begin{tabular}{>{\raggedright}p{0.20\textwidth}>{\raggedright}p{0.35\textwidth}>{\raggedright}p{0.10\textwidth}>{\raggedright}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}}
+\toprule
+\textbf{Name} & \textbf{Label} & \textbf{Type} & \textbf{Units} & \textbf{Missing: share (rows)} \\
+\midrule
+\texttt{action\_taken} & The action taken on the covered loan or application (dictionary) & category & none & 0.0\% (0) \\
+\texttt{approved} & Classification target: 1 approved (action taken 1 or 2), 0 denied (3) (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 19) & whole number (0/1) & none & 28.0\% (26,039) \\
+\texttt{interest\_rate} & The interest rate for the covered loan or application (dictionary) & number & percent & 38.2\% (35,477) \\
+\texttt{loan\_type} & The type of covered loan or application (dictionary) & category & none & 0.0\% (0) \\
+\texttt{loan\_purpose} & The purpose of covered loan or application (dictionary) & category & none & 0.0\% (0) \\
+\texttt{lien\_status} & Lien status of the property securing the covered loan, or in the case of an application, proposed to secure the covered loan (dictionary) & category & none & 0.0\% (0) \\
+\texttt{open\_end\_line\_of\_credit} & Whether the covered loan or application is for an open-end line of credit (dictionary) & category & none & 0.0\% (0) \\
+\texttt{loan\_amount} & The amount of the covered loan, or the amount applied for (dictionary) & number & US dollars & 0.0\% (0) \\
+\texttt{loan\_term} & The number of months after which the legal obligation will mature or terminate, or would have matured or terminated (dictionary) & number & months & 2.2\% (2,050) \\
+\texttt{loan\_to\_value\_ratio} & Combined loan-to-value ratio: total debt secured by the property as a percent of the property's value (assumed to be the dictionary's combined\_loan\_to\_value\_ratio; the publisher does not state this) (label chosen by Austin, 2026-12-06) & number & percent & 32.3\% (29,979) \\
+\texttt{debt\_to\_income\_ratio} & The ratio, as a percentage, of the applicant's or borrower's total monthly debt to the total monthly income relied on in making the credit decision (dictionary) & ordered category & none & 35.2\% (32,696) \\
+\texttt{dti\_num} & Debt-to-income ratio as a number: exact for 36-49; 15, 25, 33, 55, 65 for the ranges (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 15) & number & percent & 35.2\% (32,696) \\
+\texttt{has\_coapplicant} & 1 if there is a co-applicant, 0 if not; missing where the co-applicant columns conflict (created in cleaning; not in the publisher's dictionary; definition in the cleaning plan, step 19) & whole number (0/1) & none & 0.3\% (259) \\
+\texttt{derived\_race} & Single aggregated race categorization derived from applicant/borrower and co-applicant/co-borrower race fields (dictionary) & category & none & 0.0\% (0) \\
+\bottomrule
+\end{tabular}

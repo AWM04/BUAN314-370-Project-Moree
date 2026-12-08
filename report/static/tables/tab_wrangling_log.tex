@@ -1,0 +1,40 @@
+% Written by scripts/16_report_tables.R. Do not edit by hand: rerun the script.
+{
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{r>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.25\textwidth}>{\raggedleft}p{0.06\textwidth}>{\raggedleft}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}}
+\caption{Wrangling log: every step that changed rows or columns.}\label{tab:wrangling}\\
+\toprule
+\textbf{Step} & \textbf{What changed} & \textbf{Why} & \textbf{Rows before} & \textbf{Rows after} & \textbf{Script} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Step} & \textbf{What changed} & \textbf{Why} & \textbf{Rows before} & \textbf{Rows after} & \textbf{Script} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & No rows removed; all 92,854 kept (columns 99 $\rightarrow$ 99) & Austin's decision 1A: keep every row; targets are blank where they do not apply & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+2 & Added flag duplicate\_row = 1 on the 101 extra copies of identical rows (99 $\rightarrow$ 100 columns) & Decision 2A: no identifier, so identical rows may be different applications; flag allows checking both ways & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+3 & Renamed 38 columns: ``-'' changed to ``\_'' (for example co-applicant\_age $\rightarrow$ co\_applicant\_age) & Decision 3A: names still match the dictionary and work in R without backticks & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+5 & Added flag exempt\_reporter (231 rows); set 2,573 ``Exempt'' cells in the 22 numeric columns and debt\_to\_income\_ratio to missing (100 $\rightarrow$ 101 columns) & Decision 5A: Exempt means the lender was not required to report (FIG); rest of each row is usable & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+7 & Set blank discount\_points (20,041 cells) and lender\_credits (23,147 cells) to 0 & Decision 7A: FIG pp. 80-81 say blank means none paid or provided & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+4 & Converted 22 amount columns to numbers; 710,459 cells holding the text NA became missing & Decision 4A: numbers are needed for averages and models; FIG says NA means the field does not apply. Runs after steps 5 and 7, which act on the text values & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+8 & Set 52 loan\_to\_value\_ratio values above 150 to missing; added flag ltv\_implausible (101 $\rightarrow$ 102 columns) & Decision 8B: such values cannot be real ratios & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+9 & Set 1,915 income values at or below 0 to missing; added flag income\_nonpositive (102 $\rightarrow$ 103 columns) & Decision 9B: implausible incomes would distort averages and models; rows kept & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+10 & Set the 1 property\_value of 2,147,483,647 to missing & Decision 10A: a computer placeholder, not a value & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+11 & Added flag loan\_over\_10m on 57 loans above \$10,000,000 (103 $\rightarrow$ 104 columns) & Decision 11A: mostly 5+ unit properties; keep and allow results with and without them & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+12 & Set 76 interest\_rate values of 0 to missing & Decision 12B: a 0\% mortgage rate is implausible; rows still count for approval & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+13 & On the 141 rows with census\_tract NA, set the 6 tract\_ columns (which were 0) to missing & Decision 13A: the 0s are placeholders for an unknown tract. ffiec\_msa\_md\_median\_family\_income was left as is because it is never 0 (see correction note in the cleaning plan) & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+14 & No change: state\_code left as written (46 rows say NA) & Decision 14A: no analysis uses state\_code & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+15 & debt\_to\_income\_ratio made an ordered category (NA and Exempt now missing); added dti\_num with exact values 36-49 and 15, 25, 33, 55, 65 for the ranges; 60,158 rows have a value (104 $\rightarrow$ 105 columns) & Decision 15 A and B: category for tables, number for models; open ends 15 and 65 chosen by Austin & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+16 & Age codes labelled: applicant\_age 8888 $\rightarrow$ Not applicable (8,198); co\_applicant\_age 9999 $\rightarrow$ No co-applicant (45,522), 8888 $\rightarrow$ Not applicable (7,018) & Decision 16A: FIG p. 71 meanings; no co-applicant is real information & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+6 & Code 1111 labelled ``Exempt'' in the coded columns (190 rows) & Decision 6A: a real reported answer (FIG); label stops it being read as a number & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+17 & 69 coded columns turned into labelled categories using documentation/code\_labels.csv (publisher's labels); blanks kept as the level ``(blank)'' & Decision 17A: tables read in words; codes are never averaged by mistake & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+18 & No change: 2,772 values left in the file's spelling (Multifamily labels without ``(5+ Units)'', \textless{}25 and \textgreater{}74) & Decision 18A: one spelling per column, so no category is split & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+19 & Added approved (1: 50,300; 0: 16,515; missing: 26,039), originated (1: 46,847) and has\_coapplicant (0: 45,319; 1: 47,276; missing: 259) (105 $\rightarrow$ 108 columns) & Decision 19: targets as defined in the project rules; has\_coapplicant only where the four co-applicant columns agree & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+20 & No change: all 99 original columns kept & Decision 20A: the codebook marks which columns may not be predictors & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+21 & Added flag complete\_case on 56,042 decided applications with loan amount, LTV, DTI, income, property value and loan term all present (108 $\rightarrow$ 109 columns) & Decision 21: A plus flag; models use flagged rows, descriptive tables use all rows & 92,854 & 92,854 & scripts/05\_clean\_data.R \\
+M1 & Saved data/processed/hmda\_model.rds with 17 of the 109 columns (targets, row flags, the approved predictors, derived\_race, debt\_to\_income\_ratio, duplicate\_row, loan\_over\_10m); values identical to hmda\_clean.rds; no rows removed (109 $\rightarrow$ 17 columns in the new file) & Approved by Austin 2026-12-07 (documentation/model\_plan.md): lowers the risk of using a banned or duplicate column in the models & 92,854 & 92,854 & scripts/13\_build\_model\_data.R \\
+\end{longtable}
+}

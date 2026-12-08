@@ -496,6 +496,11 @@
 **What I did:** Deleted the two temporary test copies (and their run output) outside the project folder; nothing inside the project or in ~/Downloads was touched. Recorded that Austin followed the README himself as the classmate check.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-08: Start Part 10, the static LaTeX report (Prompt 10.1 layout, Prompt 10.3 zip)
+**Prompt:** okay lets go with part 10
+**What I did:** Built the LaTeX project in report/static (main file, one file per section, bibliography, figures) and scripts/16_report_tables.R, which writes every table from output/tables and copies Austin's approved wording word for word from the documentation, so no number is typed by hand. The 7 report figures and 3 model figures sit in the body; the 12 extra question figures, the full heat map and the sample-errors figure are grouped by topic in an appendix. The executive summary, section 6 and parts of sections 5, 7 and 8 are marked TO WRITE for Austin. Packed report/overleaf_upload.zip. Not yet compiled: this Mac has no LaTeX, so the first compile is in Overleaf.
+**Files changed:** scripts/16_report_tables.R, report/static/ (main.tex, references.bib, sections/, tables/, text/, figures/), report/overleaf_upload.zip, run_all.R, README.md, documentation/figure_list.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

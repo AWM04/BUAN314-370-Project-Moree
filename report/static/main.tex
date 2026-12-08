@@ -1,0 +1,79 @@
+% Static report for BUAN 314-370. Compile in Overleaf with pdfLaTeX (the default).
+% Layout: this main file, one file per section in sections/, tables in tables/ and approved
+% wording in text/ (both written by scripts/16_report_tables.R), figures in figures/.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small, labelfont=bf}
+\setlist{itemsep=2pt, topsep=4pt}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+
+% A red box that marks text Austin still has to write. Search the project for \towrite to find them all.
+\newcommand{\towrite}[1]{\par\medskip\noindent\fcolorbox{red}{red!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{TO WRITE (Austin):} #1}}\par\medskip}
+
+% One full-width figure: \onefig{file}{caption}{label}
+\newcommand{\onefig}[3]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=0.78\textwidth]{#1}
+  \caption{#2}\label{#3}
+  \end{figure}}
+% Two figures side by side, each with its own number: \twofigs{file}{caption}{label}{file}{caption}{label}
+\newcommand{\twofigs}[6]{%
+  \begin{figure}[H]\centering
+  \begin{minipage}[t]{0.49\textwidth}\centering
+    \includegraphics[width=\linewidth]{#1}
+    \caption{#2}\label{#3}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}\centering
+    \includegraphics[width=\linewidth]{#4}
+    \caption{#5}\label{#6}
+  \end{minipage}
+  \end{figure}}
+% The heading of one exploration sub-question: \question{number}
+\newcommand{\question}[1]{\subsubsection*{Question #1}\emph{\input{text/qtitle_#1}}\par}
+
+\begin{document}
+
+\input{sections/00_title}
+\input{sections/00_summary}
+\tableofcontents
+\newpage
+
+\input{sections/01_business_problem}
+\input{sections/02_data}
+\input{sections/03_preparing}
+\input{sections/04_exploration}
+\input{sections/05_models}
+\input{sections/06_findings}
+\input{sections/07_limitations}
+\input{sections/08_next_steps}
+
+\nocite{*}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/appendix_a_codebook}
+\input{sections/appendix_b_wrangling}
+\input{sections/appendix_c_ai_use}
+\input{sections/appendix_d_figures}
+
+\end{document}
