@@ -31,6 +31,12 @@ use_race <- TRUE    # Austin chose to use race (2026-12-07), instructor-approved
 
 m <- readRDS("data/processed/hmda_model.rds")
 
+# Race disclosure (documentation/proposal.md); carried on every output of the approval model when race is used
+disclosure <- if (use_race) paste(
+  "Disclosure: this model includes applicant race (derived_race) under an instructor-approved exception (it scores 0.055 here, below the 0.1 rule)",
+  "to describe patterns in public data for a course project. It is not a lending tool. U.S. fair-lending law prohibits lenders from using",
+  "race in credit decisions, and any differences shown are associations that may reflect variables the data do not contain, such as credit score.") else ""
+
 # ---- Comparison categories (approved in model_plan.md). Sets the baseline only; no value changes ----
 base <- c(lien_status = "Secured by a first lien", loan_purpose = "Home purchase",
           loan_type = "Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)",
@@ -54,11 +60,11 @@ fit_appr <- lm(reformulate(appr_x, "approved"), data = appr_rows)
 est <- function(fit) { s <- summary(fit)$coefficients
   data.table(term = rownames(s), estimate = s[, 1], std_error = s[, 2], t_value = s[, 3], p_value = s[, 4]) }
 er <- est(fit_rate); ea <- est(fit_appr)
-fwrite(er, "output/tables/model_rate_estimates.csv"); fwrite(ea, "output/tables/model_approval_estimates.csv")
+fwrite(er, "output/tables/model_rate_estimates.csv"); fwrite(if (use_race) ea[, note := c(disclosure, rep("", .N - 1))] else ea, "output/tables/model_approval_estimates.csv")
 
 # ---- Fitted equations, written out ---------------------------------------------------------------
-eq <- function(e, y, digits) { b <- round(e$estimate, digits)
-  paste0(y, " = ", b[1], paste0(ifelse(b[-1] < 0, " - ", " + "), abs(b[-1]), " x [", e$term[-1], "]", collapse = "")) }
+eq <- function(e, y, digits) { b <- format(round(e$estimate, digits), scientific = FALSE, drop0trailing = TRUE, trim = TRUE); s <- sign(e$estimate)
+  paste0(y, " = ", b[1], paste0(ifelse(s[-1] < 0, " - ", " + "), sub("^-", "", b[-1]), " x [", e$term[-1], "]", collapse = "")) }
 
 # ---- Fit measures ---------------------------------------------------------------------------------
 pr <- fitted(fit_rate); yr <- rate_rows[as.integer(names(pr)), interest_rate]
@@ -97,7 +103,7 @@ writeLines(c("# Fitted equations (written by scripts/14_models.R)", "",
          ". RMSE ", round(rmse, 4), " percentage points."), "",
   "## Approval model (linear probability model; 1 = approved)", "", eq(ea, "approved", 5), "",
   paste0("Rows used: ", nobs(fit_appr), ". R-squared ", round(summary(fit_appr)$r.squared, 4), "."),
-  if (use_race) c("", "derived_race is included under the instructor-approved exception (eta 0.055, below the 0.1 rule). The race disclosure in documentation/proposal.md applies.")),
+  if (use_race) c("", disclosure)),
   "output/tables/model_equations.md")
 
 # ---- Hand check: three rows, prediction worked out from the equation --------------------------------
@@ -130,7 +136,8 @@ p3 <- ggplot(fa, aes(prob)) + geom_histogram(binwidth = 0.02, fill = fixed_color
   geom_vline(xintercept = 0.5, linetype = "dashed") + facet_wrap(~actual, ncol = 1, scales = "free_y") +
   labs(title = "Approval model: predicted probability of approval",
        subtitle = sprintf("%s decided applications; dashed line = 0.5 cutoff", format(nrow(fa), big.mark = ",")),
-       x = "Predicted probability of approval", y = "Applications")
+       x = "Predicted probability of approval", y = "Applications",
+       caption = if (use_race) "Model includes applicant race (instructor-approved exception). Course project, not a lending tool;\nassociations only, which may reflect variables the data lack, such as credit score." else NULL)
 save_figure(p3, "fig_model_approval_pred_prob", height = 5)
 
 print(fit_tbl); print(conf)

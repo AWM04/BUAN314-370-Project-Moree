@@ -1,0 +1,5 @@
+predicted,actual,N
+Denied (< 0.5),Denied,3777
+Approved (>= 0.5),Denied,8824
+Denied (< 0.5),Approved,771
+Approved (>= 0.5),Approved,42547
