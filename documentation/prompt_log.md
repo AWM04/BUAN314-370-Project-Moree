@@ -306,6 +306,11 @@
 **What I did:** Took USDA/FSA out of the explorer's loan-type menu (23 decided applications, all points under 30; they still count in "All") and rebuilt the trial; recorded the decision for the HTML plan. No data changed.
 **Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md (trial script in the git-ignored scratch folder)
 
+### 2026-12-07: Fix covered title on the rate-split trial
+**Prompt:** for the rate split the title is covered lets fix it
+**What I did:** Moved the split buttons in trial 6 below the title (title pinned to the top, buttons placed under it, larger top margin) and checked with a screenshot that the title is fully visible; also set the explorer's x axis to keep the debt-to-income groups in their set order.
+**Files changed:** scratch/interaction_trials/trials2.R and the trial HTML files (scratch folder, not tracked by git); documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
