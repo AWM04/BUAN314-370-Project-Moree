@@ -1,0 +1,39 @@
+target,variable,type,measure,value,rows_n,rows_of_target,above_0.1
+approved,dti_num,numeric,Pearson r,-0.319,59918,66815,TRUE
+approved,loan_purpose,categorical,correlation ratio (eta),0.277,66815,66815,TRUE
+approved,lien_status,categorical,correlation ratio (eta),0.232,66815,66815,TRUE
+approved,intro_rate_period,numeric,Pearson r,0.197,18689,66815,TRUE
+approved,prepayment_penalty_term,numeric,Pearson r,-0.169,2484,66815,TRUE
+approved,open_end_line_of_credit,categorical,correlation ratio (eta),0.147,66815,66815,TRUE
+approved,applicant_age,categorical,correlation ratio (eta),0.121,66815,66815,TRUE
+approved,has_coapplicant_f,categorical,correlation ratio (eta),0.12,66672,66815,TRUE
+approved,loan_to_value_ratio,numeric,Pearson r,0.103,62636,66815,TRUE
+approved,derived_sex,categorical,correlation ratio (eta),0.098,66815,66815,FALSE
+approved,loan_type,categorical,correlation ratio (eta),0.08,66815,66815,FALSE
+approved,preapproval,categorical,correlation ratio (eta),0.079,66815,66815,FALSE
+approved,derived_race,categorical,correlation ratio (eta),0.055,66815,66815,FALSE
+approved,business_or_commercial_purpose,categorical,correlation ratio (eta),0.026,66815,66815,FALSE
+approved,income,numeric,Pearson r,0.023,60784,66815,FALSE
+approved,loan_term,numeric,Pearson r,0.017,65376,66815,FALSE
+approved,occupancy_type,categorical,correlation ratio (eta),0.016,66815,66815,FALSE
+approved,loan_amount,numeric,Pearson r,0.011,66815,66815,FALSE
+approved,property_value,numeric,Pearson r,-0.006,64597,66815,FALSE
+interest_rate,lien_status,categorical,correlation ratio (eta),0.606,46668,46668,TRUE
+interest_rate,intro_rate_period,numeric,Pearson r,-0.559,12051,46668,TRUE
+interest_rate,loan_purpose,categorical,correlation ratio (eta),0.537,46668,46668,TRUE
+interest_rate,open_end_line_of_credit,categorical,correlation ratio (eta),0.481,46668,46668,TRUE
+interest_rate,loan_type,categorical,correlation ratio (eta),0.384,46668,46668,TRUE
+interest_rate,loan_term,numeric,Pearson r,-0.291,45965,46668,TRUE
+interest_rate,applicant_age,categorical,correlation ratio (eta),0.264,46668,46668,TRUE
+interest_rate,loan_to_value_ratio,numeric,Pearson r,-0.176,44447,46668,TRUE
+interest_rate,business_or_commercial_purpose,categorical,correlation ratio (eta),0.15,46668,46668,TRUE
+interest_rate,occupancy_type,categorical,correlation ratio (eta),0.144,46668,46668,TRUE
+interest_rate,derived_sex,categorical,correlation ratio (eta),0.143,46668,46668,TRUE
+interest_rate,prepayment_penalty_term,numeric,Pearson r,0.125,1291,46668,TRUE
+interest_rate,has_coapplicant_f,categorical,correlation ratio (eta),0.119,46541,46668,TRUE
+interest_rate,preapproval,categorical,correlation ratio (eta),0.082,46668,46668,FALSE
+interest_rate,derived_race,categorical,correlation ratio (eta),0.081,46668,46668,FALSE
+interest_rate,dti_num,numeric,Pearson r,-0.035,42228,46668,FALSE
+interest_rate,loan_amount,numeric,Pearson r,-0.016,46668,46668,FALSE
+interest_rate,income,numeric,Pearson r,-0.012,42558,46668,FALSE
+interest_rate,property_value,numeric,Pearson r,-0.01,45815,46668,FALSE

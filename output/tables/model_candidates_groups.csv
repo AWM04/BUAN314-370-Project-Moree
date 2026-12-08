@@ -1,0 +1,93 @@
+target,variable,measure,category,n,avg
+interest_rate,lien_status,mean interest rate (%),Secured by a first lien,31877,6.72
+interest_rate,lien_status,mean interest rate (%),Secured by a subordinate lien,14791,8.933
+interest_rate,loan_purpose,mean interest rate (%),Home purchase,21826,6.736
+interest_rate,loan_purpose,mean interest rate (%),Cash-out refinancing,7569,8.017
+interest_rate,loan_purpose,mean interest rate (%),Home improvement,6347,8.563
+interest_rate,loan_purpose,mean interest rate (%),Refinancing,6322,6.658
+interest_rate,loan_purpose,mean interest rate (%),Other purpose,4557,9.17
+interest_rate,loan_purpose,mean interest rate (%),Not applicable,47,8.417
+interest_rate,loan_type,mean interest rate (%),"Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)",38538,7.719
+interest_rate,loan_type,mean interest rate (%),Veterans Affairs guaranteed (VA),4955,5.89
+interest_rate,loan_type,mean interest rate (%),Federal Housing Administration insured (FHA),3160,6.209
+interest_rate,loan_type,mean interest rate (%),USDA Rural Housing Service or Farm Service Agency guaranteed (RHS or FSA),15,3.55
+interest_rate,open_end_line_of_credit,mean interest rate (%),Not an open-end line of credit,35922,6.974
+interest_rate,open_end_line_of_credit,mean interest rate (%),Open-end line of credit,10744,8.916
+interest_rate,open_end_line_of_credit,mean interest rate (%),Exempt,2,8.375
+interest_rate,occupancy_type,mean interest rate (%),Principal residence,41494,7.335
+interest_rate,occupancy_type,mean interest rate (%),Investment property,4520,8.138
+interest_rate,occupancy_type,mean interest rate (%),Second residence,654,7.949
+interest_rate,business_or_commercial_purpose,mean interest rate (%),Not primarily for a business or commercial purpose,43205,7.349
+interest_rate,business_or_commercial_purpose,mean interest rate (%),Primarily for a business or commercial purpose,3461,8.324
+interest_rate,business_or_commercial_purpose,mean interest rate (%),Exempt,2,8.375
+interest_rate,preapproval,mean interest rate (%),Preapproval not requested,45483,7.444
+interest_rate,preapproval,mean interest rate (%),Preapproval requested,1185,6.56
+interest_rate,has_coapplicant_f,mean interest rate (%),Has co-applicant,24818,7.234
+interest_rate,has_coapplicant_f,mean interest rate (%),No co-applicant,21723,7.639
+interest_rate,applicant_age,mean interest rate (%),35-44,12511,7.28
+interest_rate,applicant_age,mean interest rate (%),45-54,10152,7.699
+interest_rate,applicant_age,mean interest rate (%),25-34,8600,6.73
+interest_rate,applicant_age,mean interest rate (%),55-64,7309,7.727
+interest_rate,applicant_age,mean interest rate (%),65-74,4270,7.679
+interest_rate,applicant_age,mean interest rate (%),>74,2086,7.642
+interest_rate,applicant_age,mean interest rate (%),Not applicable,1103,8.967
+interest_rate,applicant_age,mean interest rate (%),<25,637,6.476
+interest_rate,derived_sex,mean interest rate (%),Joint,19888,7.166
+interest_rate,derived_sex,mean interest rate (%),Male,14253,7.588
+interest_rate,derived_sex,mean interest rate (%),Female,8120,7.497
+interest_rate,derived_sex,mean interest rate (%),Sex Not Available,4407,7.898
+interest_rate,derived_race,mean interest rate (%),White,25231,7.449
+interest_rate,derived_race,mean interest rate (%),Race Not Available,11210,7.557
+interest_rate,derived_race,mean interest rate (%),Asian,6079,7.162
+interest_rate,derived_race,mean interest rate (%),Joint,2218,7.12
+interest_rate,derived_race,mean interest rate (%),Black or African American,1285,7.326
+interest_rate,derived_race,mean interest rate (%),American Indian or Alaska Native,334,7.739
+interest_rate,derived_race,mean interest rate (%),Native Hawaiian or Other Pacific Islander,181,7.536
+interest_rate,derived_race,mean interest rate (%),2 or more minority races,126,7.556
+interest_rate,derived_race,mean interest rate (%),Free Form Text Only,4,7.851
+approved,lien_status,approved (%),Secured by a first lien,40924,83.2
+approved,lien_status,approved (%),Secured by a subordinate lien,25891,62.7
+approved,loan_purpose,approved (%),Home purchase,26417,87.5
+approved,loan_purpose,approved (%),Cash-out refinancing,11266,71.7
+approved,loan_purpose,approved (%),Home improvement,10723,65.1
+approved,loan_purpose,approved (%),Other purpose,9558,54.2
+approved,loan_purpose,approved (%),Refinancing,8793,78.4
+approved,loan_purpose,approved (%),Not applicable,58,82.8
+approved,loan_type,approved (%),"Conventional (not insured or guaranteed by FHA, VA, RHS, or FSA)",56354,73.9
+approved,loan_type,approved (%),Veterans Affairs guaranteed (VA),6182,85.5
+approved,loan_type,approved (%),Federal Housing Administration insured (FHA),4256,78.5
+approved,loan_type,approved (%),USDA Rural Housing Service or Farm Service Agency guaranteed (RHS or FSA),23,78.3
+approved,open_end_line_of_credit,approved (%),Not an open-end line of credit,48238,79.2
+approved,open_end_line_of_credit,approved (%),Open-end line of credit,18466,65
+approved,open_end_line_of_credit,approved (%),Exempt,111,92.8
+approved,occupancy_type,approved (%),Principal residence,59482,75.2
+approved,occupancy_type,approved (%),Investment property,6325,76.9
+approved,occupancy_type,approved (%),Second residence,1008,71.3
+approved,business_or_commercial_purpose,approved (%),Not primarily for a business or commercial purpose,62068,75
+approved,business_or_commercial_purpose,approved (%),Primarily for a business or commercial purpose,4634,78.5
+approved,business_or_commercial_purpose,approved (%),Exempt,113,92
+approved,preapproval,approved (%),Preapproval not requested,65555,74.8
+approved,preapproval,approved (%),Preapproval requested,1260,100
+approved,has_coapplicant_f,approved (%),No co-applicant,34095,70.2
+approved,has_coapplicant_f,approved (%),Has co-applicant,32577,80.6
+approved,applicant_age,approved (%),35-44,17331,77.5
+approved,applicant_age,approved (%),45-54,14937,73.3
+approved,applicant_age,approved (%),55-64,11297,70.2
+approved,applicant_age,approved (%),25-34,11145,82.7
+approved,applicant_age,approved (%),65-74,6710,69.4
+approved,applicant_age,approved (%),>74,3325,68.7
+approved,applicant_age,approved (%),Not applicable,1263,91.9
+approved,applicant_age,approved (%),<25,807,83.4
+approved,derived_sex,approved (%),Joint,26066,80.5
+approved,derived_sex,approved (%),Male,21894,71.4
+approved,derived_sex,approved (%),Female,12301,72
+approved,derived_sex,approved (%),Sex Not Available,6554,73.8
+approved,derived_race,approved (%),White,35585,75.9
+approved,derived_race,approved (%),Race Not Available,16778,73.2
+approved,derived_race,approved (%),Asian,8537,76.6
+approved,derived_race,approved (%),Joint,2844,82.2
+approved,derived_race,approved (%),Black or African American,2016,69.9
+approved,derived_race,approved (%),American Indian or Alaska Native,532,68.6
+approved,derived_race,approved (%),Native Hawaiian or Other Pacific Islander,299,67.9
+approved,derived_race,approved (%),2 or more minority races,214,63.6
+approved,derived_race,approved (%),Free Form Text Only,10,40

@@ -1,0 +1,43 @@
+target,var1,var2,measure,value,rows_n,above_0.8
+interest_rate,lien_status,loan_purpose,Cramer's V,0.754,46668,FALSE
+interest_rate,lien_status,loan_type,Cramer's V,0.313,46668,FALSE
+interest_rate,lien_status,open_end_line_of_credit,Cramer's V,0.665,46668,FALSE
+interest_rate,lien_status,loan_term,eta,0.24,45965,FALSE
+interest_rate,lien_status,loan_to_value_ratio,eta,0.28,44447,FALSE
+interest_rate,lien_status,intro_rate_period,eta,0.691,12051,FALSE
+interest_rate,loan_purpose,loan_type,Cramer's V,0.158,46668,FALSE
+interest_rate,loan_purpose,open_end_line_of_credit,Cramer's V,0.45,46668,FALSE
+interest_rate,loan_purpose,loan_term,eta,0.229,45965,FALSE
+interest_rate,loan_purpose,loan_to_value_ratio,eta,0.455,44447,FALSE
+interest_rate,loan_purpose,intro_rate_period,eta,0.658,12051,FALSE
+interest_rate,loan_type,open_end_line_of_credit,Cramer's V,0.142,46668,FALSE
+interest_rate,loan_type,loan_term,eta,0.161,45965,FALSE
+interest_rate,loan_type,loan_to_value_ratio,eta,0.421,44447,FALSE
+interest_rate,loan_type,intro_rate_period,eta,0.109,12051,FALSE
+interest_rate,open_end_line_of_credit,loan_term,eta,0.067,45965,FALSE
+interest_rate,open_end_line_of_credit,loan_to_value_ratio,eta,0.29,44447,FALSE
+interest_rate,open_end_line_of_credit,intro_rate_period,eta,0.868,12051,TRUE
+interest_rate,loan_term,loan_to_value_ratio,Pearson r,0.116,44402,FALSE
+interest_rate,loan_term,intro_rate_period,Pearson r,0.039,11561,FALSE
+interest_rate,loan_to_value_ratio,intro_rate_period,Pearson r,0.206,11375,FALSE
+approved,dti_num,loan_purpose,eta,0.108,59918,FALSE
+approved,dti_num,lien_status,eta,0.09,59918,FALSE
+approved,dti_num,open_end_line_of_credit,eta,0.054,59918,FALSE
+approved,dti_num,has_coapplicant_f,eta,0.058,59787,FALSE
+approved,dti_num,loan_to_value_ratio,Pearson r,0.148,58131,FALSE
+approved,dti_num,derived_race,eta,0.081,59918,FALSE
+approved,loan_purpose,lien_status,Cramer's V,0.744,66815,FALSE
+approved,loan_purpose,open_end_line_of_credit,Cramer's V,0.436,66815,FALSE
+approved,loan_purpose,has_coapplicant_f,Cramer's V,0.167,66672,FALSE
+approved,loan_purpose,loan_to_value_ratio,eta,0.433,62636,FALSE
+approved,loan_purpose,derived_race,Cramer's V,0.052,66815,FALSE
+approved,lien_status,open_end_line_of_credit,Cramer's V,0.639,66815,FALSE
+approved,lien_status,has_coapplicant_f,Cramer's V,0.114,66672,FALSE
+approved,lien_status,loan_to_value_ratio,eta,0.241,62636,FALSE
+approved,lien_status,derived_race,Cramer's V,0.065,66815,FALSE
+approved,open_end_line_of_credit,has_coapplicant_f,Cramer's V,0.119,66672,FALSE
+approved,open_end_line_of_credit,loan_to_value_ratio,eta,0.264,62636,FALSE
+approved,open_end_line_of_credit,derived_race,Cramer's V,0.056,66815,FALSE
+approved,has_coapplicant_f,loan_to_value_ratio,eta,0.139,62495,FALSE
+approved,has_coapplicant_f,derived_race,Cramer's V,0.227,66672,FALSE
+approved,loan_to_value_ratio,derived_race,eta,0.11,62636,FALSE

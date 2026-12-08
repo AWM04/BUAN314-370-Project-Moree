@@ -386,6 +386,11 @@
 **What I did:** Checked the plan against Prompt 7.5, the Part 7 checkpoint and the interactive-report rubric; added a requirement-by-requirement check to the plan and marked it approved. Not yet merged to main (needs Austin's go-ahead).
 **Files changed:** documentation/interactive_plan.md, documentation/prompt_log.md
 
+### 2026-12-07: Start Part 8 (Prompt 8.1 evidence)
+**Prompt:** okay lets push on to part 8
+**What I did:** Read the Part 8 instructions and added scripts/12_model_candidates.R, which computes the evidence for candidate predictors of both targets (Pearson r or correlation ratio with row counts, target average per category, and a check of every pair of proposed candidates for association above 0.8). No model fitted; predictors not yet proposed to Austin.
+**Files changed:** scripts/12_model_candidates.R (new), output/tables/model_candidates_evidence.csv, model_candidates_groups.csv, model_candidates_pairs.csv (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
