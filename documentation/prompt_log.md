@@ -392,7 +392,7 @@
 **Files changed:** scripts/12_model_candidates.R (new), output/tables/model_candidates_evidence.csv, model_candidates_groups.csv, model_candidates_pairs.csv (new), documentation/prompt_log.md
 
 ### 2026-12-07: Propose the predictors for both models (Prompt 8.1)
-**Prompt:** (relayed) Start Part 8: propose the predictor list and the slimmer analysis file, and wait for approval before fitting
+**Prompt:** lets start part 8 i beliee everything is ready for that step
 **What I did:** Brought in the HTML-plan approval note (working branch includes it; main not changed). Wrote documentation/model_plan.md: six proposed predictors for the interest-rate model and six (plus race by exception) for the approval model, each with its evidence and row count, the rows each model would use under cleaning step 21, flags (timing, target copies, pairs above 0.8, tiny categories), what was left out and why, comparison categories, and the 17-column list for the slimmer analysis file. Nothing fitted or built.
 **Files changed:** documentation/model_plan.md (new), documentation/prompt_log.md
 
