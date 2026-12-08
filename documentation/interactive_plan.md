@@ -1,6 +1,6 @@
 # Plan for the HTML versions of the figures (Prompt 7.5)
 
-Written 2026-12-07 after Austin said "go". This is a plan only, and nothing is built yet. The HTML report is one hand-written file. Its CSS and JavaScript are inside it, it loads no libraries from the web, and the data it needs are written into the page by a script (Part 11).
+Written 2026-12-07 after Austin said "go". Approved by Austin on 2026-12-07 ("i approve the html as long as it fits in the instruction parameters"), after a check against Prompt 7.5 and the course rules (see "Check against the course instructions" at the end). This is a plan only, and nothing is built yet. The HTML report is one hand-written file. Its CSS and JavaScript are inside it, it loads no libraries from the web, and the data it needs are written into the page by a script (Part 11).
 
 - **Decision-maker:** the credit manager of a San Diego County mortgage lender.
 - **Interactions chosen in Prompt 7.4** (documentation/interaction_trials.md, Austin's decisions of 2026-12-07):
@@ -99,3 +99,23 @@ Written 2026-12-07 after Austin said "go". This is a plan only, and nothing is b
   - All other views use tables already saved in output/tables.
 - **Colors and numbers:** each view uses the project palette (scripts/09_figure_style.R), so the HTML and static reports match.
 - **Sex and race:** no view uses applicant sex or race, so the disclosure in documentation/proposal.md is not needed here.
+
+## Check against the course instructions
+
+Checked 2026-12-07 against Prompt 7.5, the Part 7 checkpoint and the interactive-report rubric in the course instructions.
+
+| Requirement | Where the plan meets it |
+| --- | --- |
+| A table with one row for every report figure plus the explorer | 20 figure rows plus row E |
+| Each row: sub-question, static or interactive, what the reader can do, what changes, which rows or summary tables | The table's columns |
+| The explorer: name the controls, their starting values and the summary that updates | "The explorer" section. It has three controls, where at least two are required. |
+| At most about 5,000 data points per view; where data are larger, a summary or a sample and what is lost | "Size check" section |
+| A one-sentence reason for each interaction | "Reason for each interaction" section |
+| Flag views that work as well without interaction | "Views flagged" section |
+| Confirm that no report figure is missing | "Completeness check" section |
+| At least three interactive figures plus one explorer | Figures 1, 3 and 7, plus the explorer |
+| One hand-written HTML file, its own CSS and JavaScript, no web libraries, data written in by a script | Stated at the top. Building happens in Part 11. |
+| Numbers and colors consistent with the static report | Same summary tables and the project palette |
+
+One reading to note: the Figure 1 sample is 5,000 rows, and each scatter draws at most 5,000 points. The page stores 10 values per sampled row so that any pair can be drawn. If "data points" is read as values rather than points drawn, the sample can be cut to 500 rows per pair. The plan uses the first reading.
+
