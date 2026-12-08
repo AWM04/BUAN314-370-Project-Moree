@@ -321,6 +321,11 @@
 **What I did:** Recorded that trial 7 (loan-level scatter) is dropped from the HTML plan; noted that trial 8 reuses the same sampled loans and is still undecided.
 **Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md
 
+### 2026-12-07: Build the denial reasons breakdown trial
+**Prompt:** lets do the denial reasons breakdown
+**What I did:** Built trial 9, an interactive bar chart of the reasons given for the 16,515 denied applications, with menus for loan type, debt-to-income group and first-versus-any reason; hides slices under 30; checked totals and one filtered slice against the data and with screenshots.
+**Files changed:** scratch/interaction_trials/trials3.R and trial9_denial_reasons.html (scratch folder, not tracked by git); documentation/interaction_trials.md; documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

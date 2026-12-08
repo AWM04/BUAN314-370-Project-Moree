@@ -23,3 +23,19 @@ Austin found that the first four trials showed little that the static figures di
 **Decision (Austin, 2026-12-07):** "i don't like the loan scatte". Trial 7, the loan-level scatter, is dropped and will not be built in the HTML report. Trial 8 uses the same 5,000 sampled loans for its click-through scatter, so it is still open for Austin to keep or drop.
 
 **Decision (Austin, 2026-12-07):** "for the explorer there is no usda/fsa so we should remove it". USDA/FSA is left out of the explorer's loan-type menu. It has 23 decided applications, and every debt-to-income point is under 30. Those 23 applications still count in "All". The menu now offers All, Conventional, FHA and VA, which leaves 4 × 7 × 3 = 84 combinations, each choice counted with "All".
+
+## Replacement for trial 7 (Austin, 2026-12-07: "lets do the denial reasons breakdown")
+
+Austin kept trial 8 (heat map with click-through) and chose the denial reasons breakdown from four options to replace the loan scatter.
+
+| Trial | What the reader can do | What it shows that a still image cannot | Question it helps answer | Worth building in the HTML report? |
+| --- | --- | --- | --- | --- |
+| 9. Denial reasons breakdown (scratch/interaction_trials/trial9_denial_reasons.html, built by trials3.R) | Pick a loan type (All, Conventional, FHA, VA), a debt-to-income group (All, <20%, 20%-<30%, 30%-<36%, 36%-49%, 50%-60%, >60%, Not reported) and whether to count the first reason or any of the four reasons listed. Hover for the count and share. | The mix of reasons for any of 32 slices of the 16,515 denied applications, with the count and share on every bar. Bars are hidden when a slice has fewer than 30 denied applications. | Q8 and Q9 (why approval falls at high debt-to-income) as a description of the reasons lenders recorded. | Awaiting Austin's view |
+
+Notes:
+- Denied applications are those with approved = 0 (action_taken 3): 16,515. With all choices on "All", first reasons sum to 16,515 (Debt-to-income ratio 6,589, 39.9%).
+- Spot check: VA with debt-to-income >60% has 278 denied applications; 204 (73.4%) list debt-to-income among their reasons.
+- Denial reasons are recorded at the decision and are never used as a predictor. This view only describes them.
+- The 36%-49% group and the "Not reported" group are display groups for the menu only; the data are not changed.
+- USDA/FSA (5 denied applications) is left out of the loan-type menu, as in the explorer, and is counted in "All".
+
