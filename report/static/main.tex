@@ -79,11 +79,24 @@
 \bibliographystyle{plainnat}
 \bibliography{references}
 
+% ---- Appendices: a heading page entry, each appendix on a new page and titled "Appendix A: ..." ----
+\clearpage
 \appendix
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\ifcsname appprefix@#1\endcsname\csname appprefix@#1\endcsname\fi\csname the#1\endcsname\ifcsname appprefix@#1\endcsname:\fi\quad}
+\newcommand{\appprefix@section}{Appendix~}
+\makeatother
+\addtocontents{toc}{\protect\vspace{8pt}\protect\noindent\protect\textbf{Appendices}\protect\par}
+\begin{center}\LARGE\bfseries Appendices\end{center}
+\bigskip
 \input{sections/appendix_a_codebook}
+\clearpage
 \input{sections/appendix_b_wrangling}
+\clearpage
 \input{sections/appendix_c_ai_use}
+\clearpage
 \input{sections/appendix_d_figures}
+\clearpage
 \input{sections/appendix_e_supporting}
 
 \end{document}

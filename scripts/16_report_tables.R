@@ -342,8 +342,8 @@ write_tex(tabular(kv, paste0(">{\\raggedright}p{0.20\\textwidth}>{\\raggedright}
           file.path(out_tab, "tab_key_variables.tex"))
 cba <- cb[, c("Name", "Label", "Type", "Units", "Observed", "Missing")]
 cba$Name <- paste0("`", cba$Name, "`")
-write_tex(longtab(cba, paste0(">{\\raggedright}p{0.21\\textwidth}>{\\raggedright}p{0.30\\textwidth}>{\\raggedright}p{0.09\\textwidth}",
-                              ">{\\raggedright}p{0.07\\textwidth}>{\\raggedright}p{0.12\\textwidth}>{\\raggedright\\arraybackslash}p{0.09\\textwidth}"),
+write_tex(longtab(cba, paste0(">{\\raggedright}p{0.21\\textwidth}>{\\raggedright}p{0.28\\textwidth}>{\\raggedright}p{0.09\\textwidth}",
+                              ">{\\raggedright}p{0.09\\textwidth}>{\\raggedright}p{0.12\\textwidth}>{\\raggedright\\arraybackslash}p{0.09\\textwidth}"),
                   caption = paste0("Codebook: the ", nrow(cba), " variables of the processed data."), label = "tab:codebook",
                   header = c("Name", "Label", "Type", "Units", "Observed", "Missing: share (rows)")),
           file.path(out_tab, "tab_codebook.tex"))

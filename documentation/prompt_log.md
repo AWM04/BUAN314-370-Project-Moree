@@ -531,6 +531,11 @@
 **What I did:** Moved back-up detail to a new Appendix E (the two estimate tables, the data source table, and the expected-income formula, worked example and missing-data table from section 8); every finding, figure note, equation, slope reading, fit measure, classification table and case stays in the body. Made figures a little smaller, put the executive summary and contents on one page, and let two large tables float. Body is now 22 pages (was 27); 43 pages in all; 0 compile errors; audit still 0 and 0. Remade report/overleaf_upload.zip, the only zip in the project folder, and deleted my temporary copies outside it. No other zip on the Mac was touched.
 **Files changed:** report/static/main.tex, report/static/sections/ (00_summary, 02_data, 03_preparing, 05_models, 08_next_steps, appendix_e_supporting), report/static/text/, scripts/16_report_tables.R, documentation/number_audit.md, documentation/number_audit.csv, documentation/figure_list.md, report/overleaf_upload.zip, documentation/prompt_log.md
 
+### 2026-12-08: Appendix headings
+**Prompt:** i do not see a heading for the appendix
+**What I did:** Added an "Appendices" heading page entry and contents line, titled each appendix "Appendix A: Codebook" and so on, and started each on a new page. Widened the Units column of the codebook table so "percentage points" no longer runs into the next column. 0 compile errors, 45 pages, body still 22. Remade the Overleaf zip.
+**Files changed:** report/static/main.tex, scripts/16_report_tables.R, report/static/tables/tab_codebook.tex, report/overleaf_upload.zip, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
