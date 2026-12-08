@@ -581,6 +581,11 @@
 **What I did:** Ran the five checks of Prompt 11.5 (all pass: 24 of 24 figures, 0 of 319 numbers mismatched, nothing loaded from outside, works copied alone, every control works at phone width) and wrote documentation/page_audit.md. Put back about 50 figure PDFs and documentation/validation_results.md that a stopped rerun of run_all.R had rewritten with only a new date inside. Committed and pushed the branch. GitHub Pages (Prompt 11.5 "Do this") and Prompt 11.6 come after the merge to main.
 **Files changed:** documentation/page_audit.md (new), documentation/prompt_log.md
 
+### 2026-12-08: Merge Part 11 into main
+**Prompt:** lets merge
+**What I did:** Merged the Part 11 branch into main (merge commit) and pushed main to GitHub, so docs/index.html is on main for GitHub Pages.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
