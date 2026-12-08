@@ -291,6 +291,16 @@
 **What I did:** Built four quick plotly trials in R in scratch/interaction_trials (Figure 2 hover and legend toggle, Figure 6 zoom, heat map hover, Figure 3 hover) and recorded what each adds and which exploration question it answers faster. Trials 1 and 2 are worth building, 3 maybe, 4 no.
 **Files changed:** documentation/interaction_trials.md (new), documentation/prompt_log.md (the trials are in the git-ignored scratch folder)
 
+### 2026-12-07: Why those figures for interaction?
+**Prompt:** "why did you chose these figures i feel they do not show much in the inetractice view"
+**What I did:** Explained that they were picked because they were existing report figures, agreed they hold too few points to gain much, and proposed four views that hold more (explorer, switchable rate chart, sampled loan scatter, clickable heat map).
+**Files changed:** documentation/prompt_log.md
+
+### 2026-12-07: Build the four new interaction trials
+**Prompt:** "i like those lets do it"
+**What I did:** Built all four as plotly trials in R (scratch/interaction_trials/trials2.R; sample seed 314), spot-checked the explorer numbers against the Part 6 tables, and recorded what each adds in documentation/interaction_trials.md.
+**Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md (trials are in the git-ignored scratch folder)
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
