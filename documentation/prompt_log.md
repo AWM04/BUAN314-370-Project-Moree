@@ -516,6 +516,11 @@
 **What I did:** Marked documentation/report_draft.md as approved, had scripts/16_report_tables.R copy its five parts word for word into the report (executive summary, section 6, the three model-figure notes, section 7 additions, section 8 next steps), and removed the TO WRITE boxes. Test compile: 0 errors, 46 pages, 27 before the appendices. Remade report/overleaf_upload.zip.
 **Files changed:** documentation/report_draft.md, scripts/16_report_tables.R, report/static/sections/ (00_summary, 05_models, 06_findings, 07_limitations, 08_next_steps), report/static/text/, report/overleaf_upload.zip, documentation/prompt_log.md
 
+### 2026-12-08: Number audit of the report (Prompt 10.2)
+**Prompt:** lets run the audit
+**What I did:** Wrote scripts/17_audit_report_numbers.R, which finds all 600 numbers in the report text and traces each to a cell in output/tables, the wrangling log or other documentation, allowing for rounding. Result in documentation/number_audit.md: 410 found in tables, 4 in the wrangling log, 25 derived by arithmetic, 133 labels (category names, dates, cutoffs, expectations), 5 that do not match their source, and 23 saved in no table (21 of those recomputed from the processed data and correct). Nothing in the report was changed.
+**Files changed:** scripts/17_audit_report_numbers.R, documentation/number_audit.md, documentation/number_audit.csv, run_all.R, README.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
