@@ -121,6 +121,7 @@ Figures are saved as `.png` and `.pdf`. All PNG figures are saved through ggplot
 | [model_plan.md](documentation/model_plan.md), [model_interpretation.md](documentation/model_interpretation.md) | Choice of predictors and the reading of both models |
 | [prompt_log.md](documentation/prompt_log.md) | Every prompt sent to the AI assistants and what they did |
 | [software_versions.txt](documentation/software_versions.txt) | R and package versions |
+| [fresh_copy_test.md](documentation/fresh_copy_test.md) | Proof that a fresh copy from GitHub rebuilds every output (Prompt 9.3) |
 | [postmortem.md](documentation/postmortem.md) | Assessment of the AI assistant as a partner (Part 13) |
 
 ## AI use

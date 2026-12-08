@@ -471,6 +471,11 @@
 **What I did:** Installed renv 1.3.1 and set up the project with it: renv.lock records R 4.6.1 and 27 packages with exact versions (scratch/ left out of the scan through .renvignore). Named the ragg package in the two places figures are saved as PNG, so the record includes it (ggplot2 was already using it; the PNGs are unchanged). Wrote record_software_versions.R, which saves the plain-text copy documentation/software_versions.txt and checks that every package the scripts load is recorded (none missing). Named Claude.ai in the README's AI-use draft. Reran run_all.R under renv: all 16 steps pass and the outputs match.
 **Files changed:** renv.lock, renv/ (activate.R, settings.json, .gitignore), .Rprofile, .renvignore (all new), record_software_versions.R (new), documentation/software_versions.txt (new), scripts/08_explore.R, scripts/09_figure_style.R, README.md, documentation/prompt_log.md
 
+### 2026-12-08: Fresh-copy test (Prompt 9.3)
+**Prompt:** (part of the Part 9 request) Download a fresh copy from GitHub, follow only the README, run the master script, and compare every output.
+**What I did:** Downloaded the pushed branch from GitHub as a ZIP into a temporary folder outside the project, ran renv::restore() and run_all.R there with no edits (41 seconds), and compared the 120 files the run wrote with the project's: 94 identical, 25 PDFs differ only in their internal date stamp, validation_results.md differs only in the run date. Nothing failed, so nothing needed fixing. Checked the repository for passwords, keys and personal data (none; renv.lock lists the public e-mail addresses of R package maintainers, as every renv.lock does) and for files over 50 MB (largest is the 35 MB raw CSV). The temporary folder is kept until Austin says to delete it.
+**Files changed:** documentation/fresh_copy_test.md (new), README.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
