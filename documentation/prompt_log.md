@@ -376,6 +376,11 @@
 **What I did:** Listed the remaining steps: approve the HTML plan, say "merge" to bring Part 7 into main, then Part 8 (the two linear models), and confirmed the Part 7 checkpoint items are met.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-07: Merge Part 7 into main
+**Prompt:** okay can we merge everything new into my github
+**What I did:** Checked for files over 50 MB (none in the changes) and that main had no commits the branch lacked, then brought main on GitHub up to the working branch (29 commits, Part 7 work through Prompt 7.5).
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
