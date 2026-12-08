@@ -56,7 +56,7 @@ Each note has the one-sentence takeaway (the Part 7 checkpoint asks for one per 
 
 ## Figure 7 (Q8, Q9). Reasons given for denied applications
 
-*Added 2026-12-07 at Austin's request ("lets add one so it is all the same"); DRAFT until Austin approves it.*
+*Added 2026-12-07 at Austin's request ("lets add one so it is all the same"); approved by Austin on 2026-12-07 ("i approve").*
 
 - **File:** output/figures/fig_denial_reasons.png / .pdf (scripts/10_figures.R). Table: output/tables/fig_denial_reasons_data.csv. Interactive version: the denial reasons view in the HTML report (trial 9).
 - **Takeaway:** Debt-to-income is the first reason lenders gave for 39.9% of denied applications, more than twice as often as the next reason, an incomplete application (16.3%).

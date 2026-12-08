@@ -351,6 +351,11 @@
 **What I did:** Drafted a Figure 7 entry in figure_notes.md in the same format as Figures 1-6 (takeaway, numbers with counts, look first at, cannot show), marked DRAFT for Austin's approval.
 **Files changed:** documentation/figure_notes.md, documentation/prompt_log.md
 
+### 2026-12-07: Approve the Figure 7 note
+**Prompt:** i approve
+**What I did:** Marked the Figure 7 note in figure_notes.md as approved.
+**Files changed:** documentation/figure_notes.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
