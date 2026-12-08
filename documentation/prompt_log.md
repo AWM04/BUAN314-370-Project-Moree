@@ -366,6 +366,11 @@
 **What I did:** Marked documentation/expected_vs_found.md as approved.
 **Files changed:** documentation/expected_vs_found.md, documentation/prompt_log.md
 
+### 2026-12-07: Plan the HTML versions (Prompt 7.5)
+**Prompt:** go
+**What I did:** Wrote documentation/interactive_plan.md: one row for each of the 20 figures plus the explorer (sub-question, static or interactive, what the reader can do, what changes, data needed, data points); explorer controls and starting values; a one-sentence reason for each interaction; flags where interaction adds little; the 5,000-point check (one sample of 5,000 rows for the heat map scatter, with what is lost); and a completeness check. Plan only, nothing built.
+**Files changed:** documentation/interactive_plan.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
