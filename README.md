@@ -6,7 +6,7 @@ This repository is the replication package for the project: the raw data, every 
 
 | Deliverable | Link |
 | --- | --- |
-| Static report (PDF) | [TO ADD in Part 10] |
+| Static report (PDF) | [report/Final Report.pdf](report/Final%20Report.pdf) |
 | Interactive report | [TO ADD in Part 11: https://awm04.github.io/buan314-370-project-moree/] |
 | Recorded presentation | [TO ADD in Part 12] |
 | Slides (PDF) | [TO ADD in Part 12, in presentation/] |

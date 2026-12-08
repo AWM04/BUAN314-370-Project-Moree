@@ -536,6 +536,11 @@
 **What I did:** Added an "Appendices" heading page entry and contents line, titled each appendix "Appendix A: Codebook" and so on, and started each on a new page. Widened the Units column of the codebook table so "percentage points" no longer runs into the next column. 0 compile errors, 45 pages, body still 22. Remade the Overleaf zip.
 **Files changed:** report/static/main.tex, scripts/16_report_tables.R, report/static/tables/tab_codebook.tex, report/overleaf_upload.zip, documentation/prompt_log.md
 
+### 2026-12-08: Check the Overleaf PDF
+**Prompt:** okay i have added the final report pdf into the report section of this folder. Check it over and tell me what you see
+**What I did:** Checked report/Final Report.pdf (45 pages, 1,595,732 bytes, made by Overleaf's pdfTeX). Its text is identical to my last test compile of report/static; looked at 32 of the 45 pages as images; no red "to write" boxes and no broken "??" references; the only placeholder is the recording link on the title page (Part 12). Linked the PDF in the README and committed it.
+**Files changed:** report/Final Report.pdf (added by Austin), README.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
