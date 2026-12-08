@@ -50,7 +50,10 @@ fixed_colors <- list(
   neutral   = "#4D5A6B",   # single-series marks, such as the histogram bars
   text      = "#222222",
   grid      = "#E6E6E6",
-  diverging = list(negative = "#2166AC", zero = "#FFFFFF", positive = "#B2182B", missing = "#D9D9D9")  # heat map
+  diverging = list(negative = "#2166AC", zero = "#FFFFFF", positive = "#B2182B", missing = "#D9D9D9"),  # heat map
+  # approval outcome in the model figures (added 2026-12-07, Part 8): Paul Tol's blue and rose,
+  # not used by any category above, so approved/denied never borrow a loan type or lien color
+  outcome   = list(approved = "#4477AA", denied = "#CC6677")
 )
 
 # Helpers: named color vectors and ggplot scales

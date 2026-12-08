@@ -118,27 +118,53 @@ fwrite(ck, "output/tables/model_check_rows.csv")
 stopifnot(all(abs(ck$prediction_by_hand - ck$prediction_by_lm) < 1e-8))
 
 # ---- Figures --------------------------------------------------------------------------------------
-fr <- data.table(predicted = pr, actual = yr, residual = residuals(fit_rate))
-p1 <- ggplot(fr, aes(predicted, actual)) + geom_point(alpha = 0.08, size = 0.6, colour = fixed_colors$neutral) +
-  geom_abline(slope = 1, intercept = 0, colour = fixed_colors$diverging$positive, linewidth = 0.7) +
+# Rate figures: each loan colored by lien position (project palette), because first and subordinate liens
+# sit in different rate ranges. Approval figure: approved and denied colored with fixed_colors$outcome.
+lien_short <- function(x) short_name("lien_status", x)
+fr <- data.table(predicted = pr, actual = yr, residual = residuals(fit_rate),
+                 lien = lien_short(model.frame(fit_rate)$lien_status))
+fr <- fr[sample(.N)]                                   # random drawing order so neither lien hides the other (seed 314 above)
+n_lien <- fr[, .N, by = lien][order(lien)]
+lien_lab <- setNames(sprintf("%s (n = %s)", n_lien$lien, format(n_lien$N, big.mark = ",")), n_lien$lien)
+lien_scale <- scale_colour_manual(values = pal("lien_status"), labels = lien_lab, name = NULL,
+                                  guide = guide_legend(override.aes = list(alpha = 1, size = 2.5)))
+
+p1 <- ggplot(fr, aes(predicted, actual, colour = lien)) +
+  geom_point(alpha = 0.2, size = 0.7, stroke = 0) +
+  geom_abline(slope = 1, intercept = 0, colour = fixed_colors$text, linewidth = 0.6, linetype = "dashed") +
+  lien_scale + coord_cartesian(xlim = c(2, 11), ylim = c(0, 16)) +
   labs(title = "Interest-rate model: predicted against actual rate",
-       subtitle = sprintf("%s originated loans; red line = perfect prediction", format(nrow(fr), big.mark = ",")),
+       subtitle = sprintf("%s originated loans; dashed line = perfect prediction", format(nrow(fr), big.mark = ",")),
        x = "Predicted interest rate (%)", y = "Actual interest rate (%)")
-save_figure(p1, "fig_model_rate_pred_vs_actual")
-p2 <- ggplot(fr, aes(predicted, residual)) + geom_point(alpha = 0.08, size = 0.6, colour = fixed_colors$neutral) +
-  geom_hline(yintercept = 0, colour = fixed_colors$diverging$positive, linewidth = 0.7) +
+save_figure(p1, "fig_model_rate_pred_vs_actual", height = 5)
+
+p2 <- ggplot(fr, aes(predicted, residual, colour = lien)) +
+  geom_point(alpha = 0.2, size = 0.7, stroke = 0) +
+  geom_hline(yintercept = 0, colour = fixed_colors$text, linewidth = 0.6, linetype = "dashed") +
+  lien_scale +
   labs(title = "Interest-rate model: prediction errors against predicted rate",
-       subtitle = sprintf("%s originated loans; error = actual minus predicted", format(nrow(fr), big.mark = ",")),
+       subtitle = sprintf("%s originated loans; error = actual minus predicted; dashed line = no error", format(nrow(fr), big.mark = ",")),
        x = "Predicted interest rate (%)", y = "Prediction error (percentage points)")
-save_figure(p2, "fig_model_rate_residuals")
-fa <- data.table(prob = pa, actual = factor(ya, 0:1, c("Actually denied", "Actually approved")))
-p3 <- ggplot(fa, aes(prob)) + geom_histogram(binwidth = 0.02, fill = fixed_colors$neutral, boundary = 0) +
-  geom_vline(xintercept = 0.5, linetype = "dashed") + facet_wrap(~actual, ncol = 1, scales = "free_y") +
+save_figure(p2, "fig_model_rate_residuals", height = 5)
+
+fa <- data.table(prob = pa, actual = factor(ya, 0:1, c("Denied", "Approved")))
+n_out <- fa[, .(n = .N, above1 = sum(prob > 1)), by = actual]
+strip_lab <- setNames(sprintf("Actually %s (n = %s; %s predicted above 1)", tolower(n_out$actual),
+                              format(n_out$n, big.mark = ",", trim = TRUE), format(n_out$above1, big.mark = ",", trim = TRUE)), n_out$actual)
+p3 <- ggplot(fa, aes(prob, fill = actual)) +
+  annotate("rect", xmin = 1, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fixed_colors$diverging$missing, alpha = 0.5) +
+  geom_histogram(binwidth = 0.02, boundary = 0, colour = "white", linewidth = 0.1) +
+  geom_vline(xintercept = 0.5, linetype = "dashed", colour = fixed_colors$text) +
+  annotate("text", x = 0.5, y = Inf, label = "  0.5 cutoff", hjust = 0, vjust = 1.5, size = 3, colour = fixed_colors$text) +
+  annotate("text", x = 1, y = Inf, label = "  above 1:\n  not a\n  possible probability", hjust = 0, vjust = 1.3, size = 2.7, colour = "#555555") +
+  facet_wrap(~actual, ncol = 1, scales = "free_y", labeller = as_labeller(strip_lab)) +
+  scale_fill_manual(values = c(Denied = fixed_colors$outcome$denied, Approved = fixed_colors$outcome$approved), guide = "none") +
+  scale_y_continuous(labels = function(x) format(x, big.mark = ",")) +
   labs(title = "Approval model: predicted probability of approval",
-       subtitle = sprintf("%s decided applications; dashed line = 0.5 cutoff", format(nrow(fa), big.mark = ",")),
+       subtitle = sprintf("%s decided applications, split by what actually happened", format(nrow(fa), big.mark = ",")),
        x = "Predicted probability of approval", y = "Applications",
        caption = if (use_race) "Model includes applicant race (instructor-approved exception). Course project, not a lending tool;\nassociations only, which may reflect variables the data lack, such as credit score." else NULL)
-save_figure(p3, "fig_model_approval_pred_prob", height = 5)
+save_figure(p3, "fig_model_approval_pred_prob", height = 5.2)
 
 print(fit_tbl); print(conf)
 cat("\nSaved: output/tables/model_*.csv, model_equations.md; output/figures/fig_model_*.png/.pdf\n")

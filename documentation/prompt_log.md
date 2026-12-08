@@ -416,6 +416,11 @@
 **What I did:** Recorded the choices in model_plan.md before fitting, set the model script to include race, added the race disclosure to every approval-model output, and ran scripts/14_models.R: both models fitted on all complete-case rows (rate 40,715; approval 55,919), estimates, equations, fit measures, the 2x2 table, a three-row hand check per model (matches lm) and three figures saved.
 **Files changed:** documentation/model_plan.md, scripts/14_models.R, output/tables/model_rate_estimates.csv, model_approval_estimates.csv, model_fit.csv, model_equations.md, model_approval_confusion.csv, model_check_rows.csv (new), output/figures/fig_model_rate_pred_vs_actual, fig_model_rate_residuals, fig_model_approval_pred_prob (.png/.pdf, new), documentation/prompt_log.md
 
+### 2026-12-07: Redo the model figures in color
+**Prompt:** i feel that these could be better displayed with better color graphics lets try again
+**What I did:** Redrew the three model figures: the two interest-rate figures now color each loan by lien position (project palette, with counts in the legend); the approval figure colors denied and approved applications (new Tol blue/rose pair added to the project style as fixed_colors$outcome, also saved to palette.json), shades the region above 1 and labels the counts above 1 and the 0.5 cutoff. Model numbers unchanged.
+**Files changed:** scripts/09_figure_style.R, scripts/14_models.R, output/palette.json, output/figures/fig_model_*.png/.pdf, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
