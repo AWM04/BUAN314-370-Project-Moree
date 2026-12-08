@@ -356,6 +356,11 @@
 **What I did:** Marked the Figure 7 note in figure_notes.md as approved.
 **Files changed:** documentation/figure_notes.md, documentation/prompt_log.md
 
+### 2026-12-07: What approval does expected vs found need?
+**Prompt:** what approval does expected vs found need?
+**What I did:** Explained that Austin only needs to confirm the verdict and difference wording in expected_vs_found.md (written by Claude), and resent the file.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
