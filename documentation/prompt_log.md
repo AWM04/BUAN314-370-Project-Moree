@@ -301,6 +301,11 @@
 **What I did:** Built all four as plotly trials in R (scratch/interaction_trials/trials2.R; sample seed 314), spot-checked the explorer numbers against the Part 6 tables, and recorded what each adds in documentation/interaction_trials.md.
 **Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md (trials are in the git-ignored scratch folder)
 
+### 2026-12-07: Remove USDA/FSA from the explorer
+**Prompt:** "for the explorer there is no usda/fsa so we should remove it"
+**What I did:** Took USDA/FSA out of the explorer's loan-type menu (23 decided applications, all points under 30; they still count in "All") and rebuilt the trial; recorded the decision for the HTML plan. No data changed.
+**Files changed:** documentation/interaction_trials.md, documentation/prompt_log.md (trial script in the git-ignored scratch folder)
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
