@@ -371,6 +371,11 @@
 **What I did:** Wrote documentation/interactive_plan.md: one row for each of the 20 figures plus the explorer (sub-question, static or interactive, what the reader can do, what changes, data needed, data points); explorer controls and starting values; a one-sentence reason for each interaction; flags where interaction adds little; the 5,000-point check (one sample of 5,000 rows for the heat map scatter, with what is lost); and a completeness check. Plan only, nothing built.
 **Files changed:** documentation/interactive_plan.md (new), documentation/prompt_log.md
 
+### 2026-12-07: What's next?
+**Prompt:** okay whats next
+**What I did:** Listed the remaining steps: approve the HTML plan, say "merge" to bring Part 7 into main, then Part 8 (the two linear models), and confirmed the Part 7 checkpoint items are met.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
