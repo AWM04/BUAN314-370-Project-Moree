@@ -281,6 +281,11 @@
 **What I did:** Added scripts/11_question_figures.R with 12 figures for the questions not yet drawn (Q2, Q3a-c, Q6, Q7, Q8a-b, Q10b, Q11, Q12a-b), each with my expectation in the subtitle and its data table; checked every number against the Part 6 tables. Wrote documentation/expected_vs_found.md comparing each expectation with the result (4 match, 1 matches with one exception, 1 close, 3 partly, 3 differ), without explaining causes. No data changed.
 **Files changed:** scripts/11_question_figures.R (new), output/figures/fig_q02 to fig_q12b (new, PNG and PDF), output/tables/fig_q02 to fig_q12b data tables (new), documentation/expected_vs_found.md (new), documentation/prompt_log.md
 
+### 2026-12-07: Mark the figures, group them later in Overleaf
+**Prompt:** "For now lets just mark them and when we use oveerleaf to create the full report i want it to group similar grpahs together and let it choose the best way to do that"
+**What I did:** Recorded the decision and tagged all 19 figures (6 report figures, 12 question figures, the full heat map) with a topic group in documentation/figure_list.md; placement in the report is left for the Overleaf step.
+**Files changed:** documentation/figure_list.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
