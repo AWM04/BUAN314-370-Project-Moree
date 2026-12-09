@@ -601,6 +601,11 @@
 **What I did:** Ran Prompt 13.1, the only Part 13 step the assistant does: counted from the prompt log, the wrangling log and the commit history, for each of the 15 postmortem tasks, the prompts, the times Austin asked again or corrected, checkpoints that failed on the first try, errors of the assistant Austin caught (each quoted with its date) and times a task sent work back to an earlier part. Saved as documentation/postmortem_evidence.md. No ratings and no postmortem text; documentation/postmortem.md is left for Austin to write.
 **Files changed:** documentation/postmortem_evidence.md (new), documentation/prompt_log.md
 
+### 2026-12-09: Fill the postmortem evidence columns from my ratings
+**Prompt:** "i am looking for you to fill the evidence and what i supplied or caught while i give the rating" / "then i will edit the things you put in" / "1. left more to be desired, 2. strong partner, 3. strong partner, 4. useful with supervision, 5. strong partner, 6. useful with supervision, 7. strong partner, 8. useful with supervision, 9. useful with supervision, 10. strong partner, 11. strong partner, 12. strong partner, 13.useful with supervision, 14. strong partner, 15. leave blank for now professor said we might not do this part"
+**What I did:** Put Austin's 14 ratings in the task table of documentation/postmortem.md (task 15 marked not rated yet) and, at his request, filled the Evidence and "What I had to supply or catch" columns from dated prompt-log entries only, with a note under the table saying so. The six answers are left blank for Austin.
+**Files changed:** documentation/postmortem.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
