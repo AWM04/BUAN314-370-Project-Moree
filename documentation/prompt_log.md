@@ -686,6 +686,11 @@
 **What I did:** The report already loaded hyperref with the hidelinks option, so the contents entries were links but looked like plain black text. Changed it to colorlinks with blue for section, figure, table, citation and web links so readers can see what is clickable. Updated main.tex in report/overleaf_upload.zip. The PDF must be recompiled in Overleaf.
 **Files changed:** report/static/main.tex, report/overleaf_upload.zip, documentation/prompt_log.md
 
+### 2026-12-09: Save the recompiled report with blue links
+**Prompt:** "this should be the updated pdf with the blue links"
+**What I did:** Checked the new PDF: it has the same 97 internal links as the previous build, and blue text now appears 88 times (none before). Saved it as report/Final Report.pdf and moved the identical copy in Downloads to the Trash, so only one copy is kept.
+**Files changed:** report/Final Report.pdf, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
