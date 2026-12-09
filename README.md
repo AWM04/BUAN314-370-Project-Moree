@@ -2,12 +2,14 @@
 
 Austin Moree · BUAN 314-370 (Dr. Levkoff) · University of San Diego · Fall 2026
 
+**Interactive report:** <https://awm04.github.io/BUAN314-370-Project-Moree/>
+
 This repository is the replication package for the project: the raw data, every script, the documentation, and every table, figure and model result. Anyone with R and RStudio can rebuild all of them from the raw data with one command (see [How to run everything](#how-to-run-everything)).
 
 | Deliverable | Link |
 | --- | --- |
 | Static report (PDF) | [report/Final Report.pdf](report/Final%20Report.pdf) |
-| Interactive report | [TO ADD in Part 11: https://awm04.github.io/buan314-370-project-moree/] |
+| Interactive report | <https://awm04.github.io/BUAN314-370-Project-Moree/> |
 | Recorded presentation | [TO ADD in Part 12] |
 | Slides (PDF) | [TO ADD in Part 12, in presentation/] |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |

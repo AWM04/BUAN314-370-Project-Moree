@@ -586,6 +586,11 @@
 **What I did:** Merged the Part 11 branch into main (merge commit) and pushed main to GitHub, so docs/index.html is on main for GitHub Pages.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-09: GitHub Pages turned on; Prompt 11.6
+**Prompt:** (screenshot of the GitHub Pages settings) / where will i see the address / i have saved
+**What I did:** Walked Austin through choosing main and /docs. Confirmed the page is live, that the published file is identical to docs/index.html, that all 25 figures draw with no errors, and that all 3 outside links and 10 contents links work. Put the address at the top of the README and added the 11.6 results to documentation/page_audit.md.
+**Files changed:** README.md, documentation/page_audit.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

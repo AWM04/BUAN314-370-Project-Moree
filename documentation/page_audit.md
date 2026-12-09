@@ -15,3 +15,17 @@ Done 2026-12-08 on docs/index.html, after the model figures were made interactiv
 **Interactive figures:** Figures 8 (switchable rate chart), 15 (denial reasons with filters), 19 (heat map with click-through), 21 to 23 (lien switch), 24 (cutoff slider with its classification table), the explorer, and the "Try an application" calculator. The others have hover or tap for exact counts.
 
 **Lists asked for in the Verify step:** mismatched numbers: none. Things the page loads from outside itself: none.
+
+## Published page (Prompt 11.6)
+
+Checked 2026-12-09 at <https://awm04.github.io/BUAN314-370-Project-Moree/> (GitHub Pages, main branch, /docs folder). Report only.
+
+- **Same version as docs/index.html:** yes. The published file and the project file have the same SHA-256 fingerprint (7d5a34bd...). In a browser all 25 figures draw and the console shows no errors.
+- **Links:**
+
+| Link | Result |
+| --- | --- |
+| https://github.com/AWM04/buan314-370-project-moree (repository) | working (the repository was renamed with capital letters; GitHub forwards the old address) |
+| https://github.com/AWM04/buan314-370-project-moree/blob/main/report/Final%20Report.pdf (static report) | working (forwarded the same way) |
+| https://ffiec.cfpb.gov/data-browser/ (data source) | working |
+| #summary, #problem, #data, #findings, #explorer, #models, #recommend, #limits, #ai, #links (contents) | working: each has its section on the page |
