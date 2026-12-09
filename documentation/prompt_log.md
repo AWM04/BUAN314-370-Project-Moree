@@ -696,6 +696,11 @@
 **What I did:** Merged the blue-links change and PDF into main and pushed. Searched the project folder, Downloads, Desktop and Documents for other copies of the final report PDF: report/Final Report.pdf (blue-links build) is the only one.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-09: Remove TinyTeX
+**Prompt:** "lets remove taht now"
+**What I did:** Checked that no project script compiles LaTeX (run_all.R and scripts/ only write .tex files; the PDF is built in Overleaf). Moved ~/Library/TinyTeX (255 MB) to the Trash. It had no links in ~/bin or /usr/local/bin and no line in the shell profile, and the tinytex R package was not installed.
+**Files changed:** documentation/prompt_log.md (TinyTeX itself was outside the project)
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
