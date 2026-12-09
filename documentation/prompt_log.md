@@ -651,6 +651,11 @@
 **What I did:** Saved Austin's recompiled Overleaf PDF as report/Final Report.pdf (its title page links to https://github.com/AWM04/BUAN314-370-Project-Moree and https://awm04.github.io/BUAN314-370-Project-Moree/), then merged the link-fix branch into main and pushed. The same PDF also sits in the folder as report/BUAN_314_Final_Report.pdf; it was left out of git.
 **Files changed:** report/Final Report.pdf, documentation/prompt_log.md
 
+### 2026-12-09: Delete the extra report PDF copy
+**Prompt:** "yes delete i only need one correct copy"
+**What I did:** Checked that report/BUAN_314_Final_Report.pdf was byte-for-byte the same as report/Final Report.pdf, then deleted the extra copy (it was never in git). Also pointed the local git remote at the renamed repository address.
+**Files changed:** report/BUAN_314_Final_Report.pdf (deleted, untracked), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
