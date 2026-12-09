@@ -641,6 +641,11 @@
 **What I did:** Gave Austin three counts from the evidence file with the log quotes to search for (task 5 asked again = 2, task 9 errors caught = 5, task 14 checkpoints failed = 1). He found all of them in the prompt log; recorded his check at the top of documentation/postmortem_evidence.md. The presentation row stays blank.
 **Files changed:** documentation/postmortem_evidence.md, documentation/prompt_log.md
 
+### 2026-12-09: Fix the interactive report link in the PDF
+**Prompt:** "https://awm04.github.io/buan314-370-project-moree/ is the link in the pdf" (the link to the interactive report in the PDF did not open)
+**What I did:** Found that the title page still had the old lowercase address. After the repository was renamed, the site moved to https://awm04.github.io/BUAN314-370-Project-Moree/ (200, working; GitHub Pages is still on, main branch, /docs folder), and the old lowercase address gives 404 because GitHub Pages addresses are case-sensitive and are not forwarded. Changed both addresses on the title page to the new capitalised name and updated that file in report/overleaf_upload.zip. The PDF must be recompiled in Overleaf. Nothing changed on GitHub.
+**Files changed:** report/static/sections/00_title.tex, report/overleaf_upload.zip, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
