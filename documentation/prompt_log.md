@@ -631,6 +631,11 @@
 **What I did:** Pointed out that race is still used in the side look (report section 5.4) and that sex and race appear in the Part 6 and 8 screens, so the disclosure is still needed. Removed the "(draft, to rewrite in my words)" label from the disclosure in documentation/proposal.md and added a note that Austin reviewed it on 2026-12-09 and kept it as written. No outputs read this line, so nothing else changed.
 **Files changed:** documentation/proposal.md, documentation/prompt_log.md
 
+### 2026-12-09: Merge Part 13 into main
+**Prompt:** "merge"
+**What I did:** Merged the Part 13 branch (evidence tally, postmortem with Austin's ratings and answers, 13.2 check, Part 6 review note, disclosure label) into main and pushed main to GitHub.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
