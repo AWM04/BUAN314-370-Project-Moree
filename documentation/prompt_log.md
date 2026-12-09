@@ -608,7 +608,7 @@
 
 ### 2026-12-09: Save my six postmortem answers
 **Prompt:** "okay now for the answers I am going to write in here and use your help to refine." / "no this writing will be mine" (then my six answers, one at a time, plus small changes I approved)
-**What I did:** Checked each of Austin's answers for typos and against the prompt log only, showed every change, and saved the six answers in documentation/postmortem.md in his words (513 words). Changes Austin approved: typo fixes, "costs" to "cost", "had given confirmed" to "had confirmed", "mostly" and two quoted example prompts added to answer 4. Austin also gave pairs of example moments from the log to choose from for answers 3 and 4.
+**What I did:** Checked each of Austin's answers for typos and against the prompt log only, showed every change, and saved the six answers in documentation/postmortem.md in his words (513 words). Changes Austin approved: typo fixes, "costs" to "cost", "had given confirmed" to "had confirmed", "mostly" and two quoted example prompts added to answer 4. At his request I also listed example moments from the log for him to choose from for answers 3 and 4.
 **Files changed:** documentation/postmortem.md, documentation/prompt_log.md
 
 ## Loops back from Part 2
