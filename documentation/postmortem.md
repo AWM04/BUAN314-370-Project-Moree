@@ -18,7 +18,7 @@
 | Version control and GitHub | strong partner | 2026-12-02: I sent the repository address ("https://github.com/AWM04/BAUN-314-Final-Project"); it set up git in the project folder, linked it to GitHub, made the first commit and pushed. After that, main was changed only when I wrote "merge". | I created and renamed the repository on GitHub, and decided when each part was merged into main. |
 | The replication package | useful with supervision | 2026-12-08: after its own fresh-copy test passed, my own run stopped at step 2 ("this is what i got / i got this"); it found that renv::restore() had run outside the project's library and made run_all.R install missing packages itself. | I followed the README myself as the outside tester, which found the failure its own test had missed, and confirmed my rerun passed (42 s, 120 files). |
 | The static report in LaTeX | strong partner | 2026-12-08: I wrote "lets run the audit"; it traced all 600 numbers in the report to their sources and found 5 that did not match and 23 with no source. After "fix both" the audit showed 0 and 0. | I compiled the report in Overleaf, caught the missing appendix heading ("i do not see a heading for the appendix"), and chose to shorten the body to 22 pages without moving any finding. |
-| Preparing the presentation | not rated yet: my professor said this part may not be required | | |
+| Preparing the presentation | not required: my professor dropped this part on 2026-12-09 | | |
 
 *I gave the ratings. The assistant filled in the Evidence and "What I had to supply or catch" columns from documentation/prompt_log.md at my request (2026-12-09), for me to review and edit.*
 

@@ -107,7 +107,7 @@ where PD is the probability of default, r the interest rate, L the loan amount a
 
 **Limits of the plan:** the GSE data cover conforming, fixed-rate first mortgages only, so the answer would not extend to jumbo loans, second liens or credit lines. Registration means the source would score a concern on Access, and its terms mean the repository would carry a download script, not the file.
 
-**Where this comes back later:** the Part 6 and Part 8 "Think about it" questions on what description and in-sample fit cannot support; report section 7 (Limitations) and section 8 (Next steps); and the closing 3 minutes of the presentation.
+**Where this comes back later:** the Part 6 and Part 8 "Think about it" questions on what description and in-sample fit cannot support; report section 7 (Limitations) and section 8 (Next steps); and the closing 3 minutes of the presentation (Part 12 presentation: not required: my professor dropped this part on 2026-12-09).
 
 Data that could fill the gap: the Freddie Mac Single-Family Loan-Level Dataset or Fannie Mae Single-Family Loan Performance Data (free with registration; loan-level performance and loss data), joined to HMDA by bands of debt-to-income, loan-to-value, loan purpose and year; plus the lender's own cost and portfolio records. These cover only conforming fixed-rate first mortgages.
 

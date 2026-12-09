@@ -661,6 +661,11 @@
 **What I did:** Removed the red "Recorded presentation: TO ADD in Part 12" line and an out-of-date comment from the report title page, and the two presentation rows plus the never-created presentation folder row from README.md. Updated that file in report/overleaf_upload.zip. The interactive report had no presentation mention. Postmortem row "Preparing the presentation" left for Austin to fill. The PDF must be recompiled in Overleaf.
 **Files changed:** report/static/sections/00_title.tex, report/overleaf_upload.zip, README.md, documentation/prompt_log.md
 
+### 2026-12-09: Mark the presentation as not required everywhere
+**Prompt:** "yes that is what it should say in the postmortem and anywhere else regarding the presentation aspect"
+**What I did:** Wrote "not required: my professor dropped this part on 2026-12-09" in the postmortem row "Preparing the presentation", the matching row of the postmortem check, the two notes in the postmortem evidence file, and after the presentation mention in the proposal. Left documentation/number_audit.md as it was, since it records what the title page said when that audit ran.
+**Files changed:** documentation/postmortem.md, documentation/postmortem_check.md, documentation/postmortem_evidence.md, documentation/proposal.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
