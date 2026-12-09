@@ -676,6 +676,16 @@
 **What I did:** Merged the branch (new PDF, README, postmortem and proposal wording) into main and pushed. In the project folder report/Final Report.pdf is the only copy of the final report. Two downloads sit outside the project in Downloads: BUAN_314_Final_Project (1).pdf (same as the corrected PDF) and BUAN_314_Final_Project.pdf (the earlier build that still had the presentation line); asked Austin before deleting either.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-09: Delete the Downloads copies
+**Prompt:** "yes you can delete the extras"
+**What I did:** Moved Downloads/BUAN_314_Final_Project.pdf and Downloads/BUAN_314_Final_Project (1).pdf to the Trash. Nothing in the project changed.
+**Files changed:** none in the project
+
+### 2026-12-09: Make the table of contents clickable
+**Prompt:** "okay now i have another change i wnat to make. I wish to hyperlink the table of contents so it will take any user to those sections of my report"
+**What I did:** The report already loaded hyperref with the hidelinks option, so the contents entries were links but looked like plain black text. Changed it to colorlinks with blue for section, figure, table, citation and web links so readers can see what is clickable. Updated main.tex in report/overleaf_upload.zip. The PDF must be recompiled in Overleaf.
+**Files changed:** report/static/main.tex, report/overleaf_upload.zip, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
