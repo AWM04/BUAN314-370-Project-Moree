@@ -691,6 +691,11 @@
 **What I did:** Checked the new PDF: it has the same 97 internal links as the previous build, and blue text now appears 88 times (none before). Saved it as report/Final Report.pdf and moved the identical copy in Downloads to the Trash, so only one copy is kept.
 **Files changed:** report/Final Report.pdf, documentation/prompt_log.md
 
+### 2026-12-09: Merge the blue links and check for other report copies
+**Prompt:** "i want to amke sure there is only the blue links pdf in my files and yes lets merge"
+**What I did:** Merged the blue-links change and PDF into main and pushed. Searched the project folder, Downloads, Desktop and Documents for other copies of the final report PDF: report/Final Report.pdf (blue-links build) is the only one.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
