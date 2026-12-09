@@ -591,6 +591,11 @@
 **What I did:** Walked Austin through choosing main and /docs. Confirmed the page is live, that the published file is identical to docs/index.html, that all 25 figures draw with no errors, and that all 3 outside links and 10 contents links work. Put the address at the top of the README and added the 11.6 results to documentation/page_audit.md.
 **Files changed:** README.md, documentation/page_audit.md, documentation/prompt_log.md
 
+### 2026-12-09: Merge the README address and 11.6 check into main
+**Prompt:** merge
+**What I did:** Merged the working branch (README address of the live page, 11.6 results in page_audit.md) into main and pushed main to GitHub.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
