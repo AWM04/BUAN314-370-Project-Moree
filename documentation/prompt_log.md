@@ -611,6 +611,11 @@
 **What I did:** Checked each of Austin's answers for typos and against the prompt log only, showed every change, and saved the six answers in documentation/postmortem.md in his words (513 words). Changes Austin approved: typo fixes, "costs" to "cost", "had given confirmed" to "had confirmed", "mostly" and two quoted example prompts added to answer 4. At his request I also listed example moments from the log for him to choose from for answers 3 and 4.
 **Files changed:** documentation/postmortem.md, documentation/prompt_log.md
 
+### 2026-12-09: Check my postmortem against the record (Prompt 13.2)
+**Prompt:** "go"
+**What I did:** For each of Austin's 14 ratings, listed the dated, quoted log entries that support it and those that point the other way, and listed every claim in his six answers with nothing in the record behind it (10, mostly opinions the record cannot confirm). Saved in documentation/postmortem_check.md. The postmortem itself was not changed.
+**Files changed:** documentation/postmortem_check.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
