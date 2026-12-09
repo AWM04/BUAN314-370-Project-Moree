@@ -616,6 +616,11 @@
 **What I did:** For each of Austin's 14 ratings, listed the dated, quoted log entries that support it and those that point the other way, and listed every claim in his six answers with nothing in the record behind it (10, mostly opinions the record cannot confirm). Saved in documentation/postmortem_check.md. The postmortem itself was not changed.
 **Files changed:** documentation/postmortem_check.md (new), documentation/prompt_log.md
 
+### 2026-12-09: Remove "that I was interested in" from answer 2
+**Prompt:** "yah lets change the interest in" / "yes that is great"
+**What I did:** Changed the last sentence of answer 2 to "I had to drop four other topics because I could not see making them work for the entire project.", the wording Austin approved, after the 13.2 check found the log does not record interest in all four topics.
+**Files changed:** documentation/postmortem.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

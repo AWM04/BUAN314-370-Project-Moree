@@ -32,7 +32,7 @@ I found that the assistant was the biggest help in the code writing and github u
 
 **2. Where did it leave the most to be desired, and what did that cost me?**
 
-I think it left the most to be desired in the brainstorming area. I found it particularly challenging to write prompts that conveyed my interests so the assistant could come up with useable ideas that could be backed up by data. I felt that I spent more time focusing on ideas that the assistant presented rather than looking for things that were actually important and interesting to me. It cost me extra time when I think I would have had more success just brainstorming on my own and then pointing the AI in a certain predetermined direction. I had to drop four other topics that I was interested in but could not see making them work for the entire project.
+I think it left the most to be desired in the brainstorming area. I found it particularly challenging to write prompts that conveyed my interests so the assistant could come up with useable ideas that could be backed up by data. I felt that I spent more time focusing on ideas that the assistant presented rather than looking for things that were actually important and interesting to me. It cost me extra time when I think I would have had more success just brainstorming on my own and then pointing the AI in a certain predetermined direction. I had to drop four other topics because I could not see making them work for the entire project.
 
 **3. One mistake I caught and how; one I nearly missed.**
 
