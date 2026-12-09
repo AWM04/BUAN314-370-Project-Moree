@@ -666,6 +666,11 @@
 **What I did:** Wrote "not required: my professor dropped this part on 2026-12-09" in the postmortem row "Preparing the presentation", the matching row of the postmortem check, the two notes in the postmortem evidence file, and after the presentation mention in the proposal. Left documentation/number_audit.md as it was, since it records what the title page said when that audit ran.
 **Files changed:** documentation/postmortem.md, documentation/postmortem_check.md, documentation/postmortem_evidence.md, documentation/proposal.md, documentation/prompt_log.md
 
+### 2026-12-09: Save the recompiled report without the presentation line
+**Prompt:** "here is the updated pdf"
+**What I did:** Checked that Austin's recompiled PDF no longer contains the word "Recorded" (the previous PDF did) and still links to the renamed repository and site, then saved it as report/Final Report.pdf.
+**Files changed:** report/Final Report.pdf, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
