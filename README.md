@@ -10,8 +10,6 @@ This repository is the replication package for the project: the raw data, every 
 | --- | --- |
 | Static report (PDF) | [report/Final Report.pdf](report/Final%20Report.pdf) |
 | Interactive report | <https://awm04.github.io/BUAN314-370-Project-Moree/> |
-| Recorded presentation | [TO ADD in Part 12] |
-| Slides (PDF) | [TO ADD in Part 12, in presentation/] |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 
 ## Problem statements
@@ -79,7 +77,6 @@ The project answers the descriptive statement in full and makes a first pass at 
 | `documentation/sources` | The 2024 HMDA Filing Instructions Guide (the publisher's rulebook used to explain codes) |
 | `report/static` | LaTeX source for Overleaf (Part 10): `main.tex`, one file per section in `sections`, the bibliography, and the `tables`, `text` and `figures` folders written by `scripts/16_report_tables.R`. `report/overleaf_upload.zip` is the same project packed for upload to Overleaf |
 | `docs` | `index.html`, the interactive report, served by GitHub Pages (Part 11) |
-| `presentation` | Slides and the link to the recording (Part 12) |
 | `scratch` | Quick trials; not on GitHub |
 
 ## Script table
