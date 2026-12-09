@@ -18,6 +18,8 @@ Counts taken from the record only, for Austin to use when he writes `documentati
 - Three Claude Code entries dated 2026-12-07 ("Question about the number of columns", "Agree to wait on a slimmer analysis file", "Readiness for Part 6") sit in the log between entries dated 2026-12-06. They are counted under the dates written on them.
 - Part 12 (the presentation) has not been started, so "Preparing the presentation" has no record.
 
+**Austin's check (2026-12-09).** Austin checked three counts against the prompt log and found the entries behind each: task 5 "asked again" = 2, task 9 "errors of the assistant I caught" = 5, task 14 "checkpoints failed on the first try" = 1. In his words: "they look good i found these in the prompt log".
+
 ## A. Summary table
 
 | # | Task | Prompts | Asked again or corrected | Checkpoints failed on the first try | Errors of the assistant I caught | Sent back to an earlier part | Dates of the entries behind the counts |

@@ -636,6 +636,11 @@
 **What I did:** Merged the Part 13 branch (evidence tally, postmortem with Austin's ratings and answers, 13.2 check, Part 6 review note, disclosure label) into main and pushed main to GitHub.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-09: Check three evidence counts myself
+**Prompt:** "return to me figures to check and for now we are leaving the presentation row" / "they look good i found these in the prompt log"
+**What I did:** Gave Austin three counts from the evidence file with the log quotes to search for (task 5 asked again = 2, task 9 errors caught = 5, task 14 checkpoints failed = 1). He found all of them in the prompt log; recorded his check at the top of documentation/postmortem_evidence.md. The presentation row stays blank.
+**Files changed:** documentation/postmortem_evidence.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
