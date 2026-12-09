@@ -4,27 +4,48 @@
 
 | Task | Rating | Evidence from the prompt log | What I had to supply or catch |
 | --- | --- | --- | --- |
-| Brainstorming research questions | | | |
-| Refining the problem statements | | | |
-| Searching for data | | | |
-| Checking data viability | | | |
-| Collecting data and recording provenance | | | |
-| Cleaning and preprocessing | | | |
-| Building the codebook | | | |
-| Exploratory analysis | | | |
-| Prototyping the visualizations | | | |
-| The interactive HTML report | | | |
-| Regression models | | | |
-| Version control and GitHub | | | |
-| The replication package | | | |
-| The static report in LaTeX | | | |
-| Preparing the presentation | | | |
+| Brainstorming research questions | left more to be desired | 2026-11-16 (chat #2 to #5): after the first idea (NBA 2K) was flagged as not published as a dataset, I asked "im looking to lean away from this topic. What else could you recommend?" It suggested four topics; the two I picked (NFL fourth downs, NFL Combine) both failed the correlation screen the same day, and I wrote "I don't like the combine one. I think we should lean away from sports it does not seem to be panning out" before it recommended HMDA mortgage data. | I decided to drop sports and move to a different kind of data; the Loops back table records 4 sources tried and dropped on 2026-11-16. |
+| Refining the problem statements | strong partner | 2026-11-30 (chat #17, #19, #20): I sent my descriptive statement; it listed 8 problems, then 3 on my rewrite, and after I asked to "add to mine that they would use this data to change their pricing" it listed 0. The predictive and prescriptive statements went the same way (4, 3, 0 and 7, 0 problems). | I wrote each statement myself, added the purpose (changing pricing and approval guidelines), and chose the risk definition for the prescriptive statement (#27: "do you think 50% is the correct amount?"). |
+| Searching for data | strong partner | 2026-11-16 (chat #3 and #6): I wrote "I am liking number 1 and number 3"; it checked both sources and screened four seasons of NFL play-by-play the same day (yards gained failed the 0.2 bar). When I wrote "lets try the mortgage" it gave the steps to download San Diego County data from the HMDA Data Browser. | I chose which topics to try and when to stop; I chose one year of data (#7: "should I take more than 1 year or only 1 year?"). |
+| Checking data viability | useful with supervision | 2026-11-16 (chat #11): I passed on my professor's advice, "He recommended that you build out a correlation matrix ... I should only keep columns that return correlations greater than a magnitude of .1"; it then built the matrix and screened every column against both targets. | The 0.1 correlation rule came from my instructor, and I asked for at least one numeric and one categorical predictor. The first screen was in Python (#8); the R check in Prompt 6.4 (2026-12-07) found 2 variables that changed by more than 0.05. |
+| Collecting data and recording provenance | strong partner | 2026-12-04: I answered "yes (to: write the download script and look up the publisher's row count)"; it wrote and ran a script that re-downloads the data to a temporary folder and compares checksums (identical, data/raw untouched) and found the publisher's count of 92,854 records, matching the file code by code. | I supplied the download date and edition and corrected the date from November 18 to November 16. My first run of the scripts failed ("Error: The file does not exist", 2026-12-04), which led to the .Rproj file and a working-folder check. |
+| Cleaning and preprocessing | useful with supervision | 2026-12-05: I wrote "I am leaning toward C, espcially since the % change is so low what do you think about that?" It showed that option C drops rows unevenly (VA 33.6%, refinancing 38.4%, business purpose 49.8%) and suggested A with a complete_case flag; I chose "okay lets do A with the complete case flag". | I approved each of the 21 cleaning steps myself and asked for a logged reason behind every decision ("again i will need reasons for each decsion we made logged"). |
+| Building the codebook | strong partner | 2026-12-05: I wrote "okay we will need to document all numbers like this, such as action take, loan purpose, occupancy type, etc"; it wrote a script that adds a full code list for all 71 coded columns, each code with its meaning, its page in the filing guide and its row count. | I asked for the code lists and checked the result (2026-12-06: "there is nothing in the codebook that reads undocumented correct?"), which found one label still UNDOCUMENTED; I chose its wording ("use yours"). |
+| Exploratory analysis | useful with supervision | 2026-12-06: for the Prompt 6.2 check I said "okay lets do Q2b and Q9" and "i will run it in R not excel"; it gave R lines, and my own run matched ("no i mean i got the same output as you": 50,300 of 66,815 = 75.3%; 417 of 5,208 = 8.0%). | I wrote the expectations for all 12 sub-questions, recomputed two cells in R, and noticed the "What I found" lines seemed missing (2026-12-07), which turned out to be an out-of-date copy it had sent. |
+| Prototyping the visualizations | useful with supervision | 2026-12-07: I wrote "for the trial explorer we need an x axis name"; while adding it, it found the chart had been showing only the 36-49 debt-to-income groups because plotly read the group names as numbers, and fixed it so all 19 groups show. | I caught the covered title on the rate-split trial, the missing axis name, USDA/FSA in the explorer menu, and that the first interactive picks showed too little; I corrected its misreading of my message about a static denial-reasons figure ("no i want a new static"). |
+| The interactive HTML report | strong partner | 2026-12-08: I wrote "okay i want you to finish 11"; it ran the five Prompt 11.5 checks and all passed on the first run (24 of 24 figures, 0 of 319 numbers mismatched, nothing loaded from outside, works copied alone, every control works at phone width). | I asked for the model figures to be interactive ("i believe the models need to be interactice"), which the Part 7 plan had not covered, and I turned on GitHub Pages myself. |
+| Regression models | strong partner | 2026-12-07: I wrote "lets use race but keep a disclosure and i agree to use logic"; it fitted both models on all complete-case rows (rate 40,715; approval 55,919) and checked three rows of each model by hand against lm (they matched). | I approved the predictor lists, decided race in and then out of the approval model, picked cases A, C and E, and asked for the color figures and the 200-loan view. |
+| Version control and GitHub | strong partner | 2026-12-02: I sent the repository address ("https://github.com/AWM04/BAUN-314-Final-Project"); it set up git in the project folder, linked it to GitHub, made the first commit and pushed. After that, main was changed only when I wrote "merge". | I created and renamed the repository on GitHub, and decided when each part was merged into main. |
+| The replication package | useful with supervision | 2026-12-08: after its own fresh-copy test passed, my own run stopped at step 2 ("this is what i got / i got this"); it found that renv::restore() had run outside the project's library and made run_all.R install missing packages itself. | I followed the README myself as the outside tester, which found the failure its own test had missed, and confirmed my rerun passed (42 s, 120 files). |
+| The static report in LaTeX | strong partner | 2026-12-08: I wrote "lets run the audit"; it traced all 600 numbers in the report to their sources and found 5 that did not match and 23 with no source. After "fix both" the audit showed 0 and 0. | I compiled the report in Overleaf, caught the missing appendix heading ("i do not see a heading for the appendix"), and chose to shorten the body to 22 pages without moving any finding. |
+| Preparing the presentation | not rated yet: my professor said this part may not be required | | |
+
+*I gave the ratings. The assistant filled in the Evidence and "What I had to supply or catch" columns from documentation/prompt_log.md at my request (2026-12-09), for me to review and edit.*
 
 ## Six answers
 
-1. Where was the assistant the strongest partner, and what about that task made it so?
-2. Where did it leave the most to be desired, and what did that cost me?
-3. One mistake I caught and how; one I nearly missed.
-4. One early prompt and one late prompt for similar tasks: what changed in how I ask?
-5. Which part could I now do without an assistant? Which part could I not?
-6. In three sentences, what would I tell a student starting this project next term?
+Written by me. The assistant fixed typos and checked facts against the prompt log; every change was shown to me and approved.
+
+**1. Where was the assistant the strongest partner, and what about that task made it so?**
+
+I found that the assistant was the biggest help in the code writing and github uploading. I would not have been able to write the code necessary to complete this project. From the LaTeX coding to the R I would have struggled significantly. The assistant allowed me to reach beyond the scope of my skills and create something much more in depth and impactful. The speed and efficiency of the assistant made it a very smooth process that allowed me to focus on the bigger picture.
+
+**2. Where did it leave the most to be desired, and what did that cost me?**
+
+I think it left the most to be desired in the brainstorming area. I found it particularly challenging to write prompts that conveyed my interests so the assistant could come up with useable ideas that could be backed up by data. I felt that I spent more time focusing on ideas that the assistant presented rather than looking for things that were actually important and interesting to me. It cost me extra time when I think I would have had more success just brainstorming on my own and then pointing the AI in a certain predetermined direction. I had to drop four other topics because I could not see making them work for the entire project.
+
+**3. One mistake I caught and how; one I nearly missed.**
+
+One mistake I caught was making sure the project ran smoothly during the replication package. The assistant had confirmed everything was in place but when I tried to recreate from scratch the run stopped at step two. I only caught this error because I ran the script myself independently. One mistake that I nearly missed was an improper title on figure two. I approved the work but a later check found that the title was incorrect.
+
+**4. One early prompt and one late prompt for similar tasks: what changed in how I ask?**
+
+For me personally there were times where I was a little stuck and looking for a fix from the assistant. In the beginning I used many screenshots and asked for fixes because I was lost, such as "still getting this [screenshot]" (December 2). However, toward the end I was more focused and understood the problems better so I was mostly able to ask for more specific fixes, such as "for the rate split the title is covered lets fix it" (December 7).
+
+**5. Which part could I now do without an assistant? Which part could I not?**
+
+I think now I could do the problem framing and finding viable data without the assistant. I feel more confident in seeing the problems I would want to address and finding data that could help give me insight into those problems. I could definitely not do the coding and cleaning without the assistant. It was vital in being able to change the raw data into something useable for my project. I would still have much to learn before I could do these things on my own.
+
+**6. In three sentences, what would I tell a student starting this project next term?**
+
+The best advice I could give to a student taking this class next term is to start early. Coming up with a good idea is crucial to being invested in the project. I believe that if you have an idea that is truly interesting to you it makes this project significantly better and something that you can be proud of when you finish.

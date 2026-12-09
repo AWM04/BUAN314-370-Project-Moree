@@ -80,7 +80,7 @@ Correlations from a first read-only screen, run in Python before the project fol
 
 Below 0.1 for both targets: income, property value, race (0.08), ethnicity (0.08), and all census-tract columns. Race stays a candidate predictor with Dr. Levkoff's approval although it does not meet the cutoff; this is noted wherever race is used. Excluded because they are recorded at or after the decision: rate spread, HOEPA status, purchaser type, loan costs, discount points, denial reason.
 
-**Disclosure (draft, to rewrite in my words).** This analysis includes applicant sex and race to describe patterns in public data for a course project. It is not a lending tool. U.S. fair-lending law prohibits lenders from using these characteristics in credit decisions, and any differences shown here are associations that may reflect variables the data do not contain, such as credit score.
+**Disclosure.** This analysis includes applicant sex and race to describe patterns in public data for a course project. It is not a lending tool. U.S. fair-lending law prohibits lenders from using these characteristics in credit decisions, and any differences shown here are associations that may reflect variables the data do not contain, such as credit score. *(Reviewed by Austin on 2026-12-09 and kept as written. Neither final model uses sex or race; race appears only in the separate side look, report section 5.4, which carries this disclosure.)*
 
 ## Room to grow
 

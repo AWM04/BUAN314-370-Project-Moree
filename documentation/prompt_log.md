@@ -596,6 +596,46 @@
 **What I did:** Merged the working branch (README address of the live page, 11.6 results in page_audit.md) into main and pushed main to GitHub.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-09: Part 13 evidence tally (Prompt 13.1)
+**Prompt:** "lets finish the part 13"
+**What I did:** Ran Prompt 13.1, the only Part 13 step the assistant does: counted from the prompt log, the wrangling log and the commit history, for each of the 15 postmortem tasks, the prompts, the times Austin asked again or corrected, checkpoints that failed on the first try, errors of the assistant Austin caught (each quoted with its date) and times a task sent work back to an earlier part. Saved as documentation/postmortem_evidence.md. No ratings and no postmortem text; documentation/postmortem.md is left for Austin to write.
+**Files changed:** documentation/postmortem_evidence.md (new), documentation/prompt_log.md
+
+### 2026-12-09: Fill the postmortem evidence columns from my ratings
+**Prompt:** "i am looking for you to fill the evidence and what i supplied or caught while i give the rating" / "then i will edit the things you put in" / "1. left more to be desired, 2. strong partner, 3. strong partner, 4. useful with supervision, 5. strong partner, 6. useful with supervision, 7. strong partner, 8. useful with supervision, 9. useful with supervision, 10. strong partner, 11. strong partner, 12. strong partner, 13.useful with supervision, 14. strong partner, 15. leave blank for now professor said we might not do this part"
+**What I did:** Put Austin's 14 ratings in the task table of documentation/postmortem.md (task 15 marked not rated yet) and, at his request, filled the Evidence and "What I had to supply or catch" columns from dated prompt-log entries only, with a note under the table saying so. The six answers are left blank for Austin.
+**Files changed:** documentation/postmortem.md, documentation/prompt_log.md
+
+### 2026-12-09: Save my six postmortem answers
+**Prompt:** "okay now for the answers I am going to write in here and use your help to refine." / "no this writing will be mine" (then my six answers, one at a time, plus small changes I approved)
+**What I did:** Checked each of Austin's answers for typos and against the prompt log only, showed every change, and saved the six answers in documentation/postmortem.md in his words (513 words). Changes Austin approved: typo fixes, "costs" to "cost", "had given confirmed" to "had confirmed", "mostly" and two quoted example prompts added to answer 4. At his request I also listed example moments from the log for him to choose from for answers 3 and 4.
+**Files changed:** documentation/postmortem.md, documentation/prompt_log.md
+
+### 2026-12-09: Check my postmortem against the record (Prompt 13.2)
+**Prompt:** "go"
+**What I did:** For each of Austin's 14 ratings, listed the dated, quoted log entries that support it and those that point the other way, and listed every claim in his six answers with nothing in the record behind it (10, mostly opinions the record cannot confirm). Saved in documentation/postmortem_check.md. The postmortem itself was not changed.
+**Files changed:** documentation/postmortem_check.md (new), documentation/prompt_log.md
+
+### 2026-12-09: Remove "that I was interested in" from answer 2
+**Prompt:** "yah lets change the interest in" / "yes that is great"
+**What I did:** Changed the last sentence of answer 2 to "I had to drop four other topics because I could not see making them work for the entire project.", the wording Austin approved, after the 13.2 check found the log does not record interest in all four topics.
+**Files changed:** documentation/postmortem.md, documentation/prompt_log.md
+
+### 2026-12-09: Note my review of the Part 6 findings
+**Prompt:** "okay i think this is fine just note that i reviewed them"
+**What I did:** Added a note to documentation/eda_plan.md that Austin reviewed the 12 "What I found" sentences on 2026-12-09 and kept them as written. No wording or numbers changed.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
+### 2026-12-09: Keep the sex and race disclosure
+**Prompt:** "and then because we didnt use sex or race just mark it" / "okay then keep the disclosure"
+**What I did:** Pointed out that race is still used in the side look (report section 5.4) and that sex and race appear in the Part 6 and 8 screens, so the disclosure is still needed. Removed the "(draft, to rewrite in my words)" label from the disclosure in documentation/proposal.md and added a note that Austin reviewed it on 2026-12-09 and kept it as written. No outputs read this line, so nothing else changed.
+**Files changed:** documentation/proposal.md, documentation/prompt_log.md
+
+### 2026-12-09: Merge Part 13 into main
+**Prompt:** "merge"
+**What I did:** Merged the Part 13 branch (evidence tally, postmortem with Austin's ratings and answers, 13.2 check, Part 6 review note, disclosure label) into main and pushed main to GitHub.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

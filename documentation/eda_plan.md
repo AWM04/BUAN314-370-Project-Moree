@@ -1,6 +1,6 @@
 # Exploration plan (Part 6)
 
-Drafted 2026-12-06 for Prompt 6.1. No analysis has been run yet. The last two columns are for you: fill in "What I expect" before Prompt 6.2, and "What I found" after it. The "What I found" sentences were drafted by Claude from the tables in output/tables and approved by Austin on 2026-12-06 ("okay l;ets use").
+Drafted 2026-12-06 for Prompt 6.1. No analysis has been run yet. The last two columns are for you: fill in "What I expect" before Prompt 6.2, and "What I found" after it. The "What I found" sentences were drafted by Claude from the tables in output/tables and approved by Austin on 2026-12-06 ("okay l;ets use"). Austin reviewed them again on 2026-12-09 and kept them as written ("okay i think this is fine just note that i reviewed them").
 
 **Descriptive problem statement (from documentation/proposal.md):** The credit manager of a San Diego County mortgage lender wants to see how approval rates (% of decided applications) and interest rates (percent) differed by loan type, loan purpose, lien position, loan amount, and debt-to-income ratio across the county's 2024 mortgage applications. This is done to learn how loans are priced and which applications get approved, so they can change their pricing and their approval guidelines.
 
