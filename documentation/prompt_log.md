@@ -621,6 +621,11 @@
 **What I did:** Changed the last sentence of answer 2 to "I had to drop four other topics because I could not see making them work for the entire project.", the wording Austin approved, after the 13.2 check found the log does not record interest in all four topics.
 **Files changed:** documentation/postmortem.md, documentation/prompt_log.md
 
+### 2026-12-09: Note my review of the Part 6 findings
+**Prompt:** "okay i think this is fine just note that i reviewed them"
+**What I did:** Added a note to documentation/eda_plan.md that Austin reviewed the 12 "What I found" sentences on 2026-12-09 and kept them as written. No wording or numbers changed.
+**Files changed:** documentation/eda_plan.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
