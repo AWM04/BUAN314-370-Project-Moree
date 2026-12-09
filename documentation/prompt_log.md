@@ -646,6 +646,11 @@
 **What I did:** Found that the title page still had the old lowercase address. After the repository was renamed, the site moved to https://awm04.github.io/BUAN314-370-Project-Moree/ (200, working; GitHub Pages is still on, main branch, /docs folder), and the old lowercase address gives 404 because GitHub Pages addresses are case-sensitive and are not forwarded. Changed both addresses on the title page to the new capitalised name and updated that file in report/overleaf_upload.zip. The PDF must be recompiled in Overleaf. Nothing changed on GitHub.
 **Files changed:** report/static/sections/00_title.tex, report/overleaf_upload.zip, documentation/prompt_log.md
 
+### 2026-12-09: Save the recompiled report and merge the link fix
+**Prompt:** "okay here is the new report and the links seem to be working" / "yes merge"
+**What I did:** Saved Austin's recompiled Overleaf PDF as report/Final Report.pdf (its title page links to https://github.com/AWM04/BUAN314-370-Project-Moree and https://awm04.github.io/BUAN314-370-Project-Moree/), then merged the link-fix branch into main and pushed. The same PDF also sits in the folder as report/BUAN_314_Final_Report.pdf; it was left out of git.
+**Files changed:** report/Final Report.pdf, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
