@@ -24,9 +24,28 @@
 
 ## Six answers
 
-1. Where was the assistant the strongest partner, and what about that task made it so?
-2. Where did it leave the most to be desired, and what did that cost me?
-3. One mistake I caught and how; one I nearly missed.
-4. One early prompt and one late prompt for similar tasks: what changed in how I ask?
-5. Which part could I now do without an assistant? Which part could I not?
-6. In three sentences, what would I tell a student starting this project next term?
+Written by me. The assistant fixed typos and checked facts against the prompt log; every change was shown to me and approved.
+
+**1. Where was the assistant the strongest partner, and what about that task made it so?**
+
+I found that the assistant was the biggest help in the code writing and github uploading. I would not have been able to write the code necessary to complete this project. From the LaTeX coding to the R I would have struggled significantly. The assistant allowed me to reach beyond the scope of my skills and create something much more in depth and impactful. The speed and efficiency of the assistant made it a very smooth process that allowed me to focus on the bigger picture.
+
+**2. Where did it leave the most to be desired, and what did that cost me?**
+
+I think it left the most to be desired in the brainstorming area. I found it particularly challenging to write prompts that conveyed my interests so the assistant could come up with useable ideas that could be backed up by data. I felt that I spent more time focusing on ideas that the assistant presented rather than looking for things that were actually important and interesting to me. It cost me extra time when I think I would have had more success just brainstorming on my own and then pointing the AI in a certain predetermined direction. I had to drop four other topics that I was interested in but could not see making them work for the entire project.
+
+**3. One mistake I caught and how; one I nearly missed.**
+
+One mistake I caught was making sure the project ran smoothly during the replication package. The assistant had confirmed everything was in place but when I tried to recreate from scratch the run stopped at step two. I only caught this error because I ran the script myself independently. One mistake that I nearly missed was an improper title on figure two. I approved the work but a later check found that the title was incorrect.
+
+**4. One early prompt and one late prompt for similar tasks: what changed in how I ask?**
+
+For me personally there were times where I was a little stuck and looking for a fix from the assistant. In the beginning I used many screenshots and asked for fixes because I was lost, such as "still getting this [screenshot]" (December 2). However, toward the end I was more focused and understood the problems better so I was mostly able to ask for more specific fixes, such as "for the rate split the title is covered lets fix it" (December 7).
+
+**5. Which part could I now do without an assistant? Which part could I not?**
+
+I think now I could do the problem framing and finding viable data without the assistant. I feel more confident in seeing the problems I would want to address and finding data that could help give me insight into those problems. I could definitely not do the coding and cleaning without the assistant. It was vital in being able to change the raw data into something useable for my project. I would still have much to learn before I could do these things on my own.
+
+**6. In three sentences, what would I tell a student starting this project next term?**
+
+The best advice I could give to a student taking this class next term is to start early. Coming up with a good idea is crucial to being invested in the project. I believe that if you have an idea that is truly interesting to you it makes this project significantly better and something that you can be proud of when you finish.

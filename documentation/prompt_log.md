@@ -606,6 +606,11 @@
 **What I did:** Put Austin's 14 ratings in the task table of documentation/postmortem.md (task 15 marked not rated yet) and, at his request, filled the Evidence and "What I had to supply or catch" columns from dated prompt-log entries only, with a note under the table saying so. The six answers are left blank for Austin.
 **Files changed:** documentation/postmortem.md, documentation/prompt_log.md
 
+### 2026-12-09: Save my six postmortem answers
+**Prompt:** "okay now for the answers I am going to write in here and use your help to refine." / "no this writing will be mine" (then my six answers, one at a time, plus small changes I approved)
+**What I did:** Checked each of Austin's answers for typos and against the prompt log only, showed every change, and saved the six answers in documentation/postmortem.md in his words (513 words). Changes Austin approved: typo fixes, "costs" to "cost", "had given confirmed" to "had confirmed", "mostly" and two quoted example prompts added to answer 4. Austin also gave pairs of example moments from the log to choose from for answers 3 and 4.
+**Files changed:** documentation/postmortem.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
