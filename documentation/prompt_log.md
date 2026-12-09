@@ -596,6 +596,11 @@
 **What I did:** Merged the working branch (README address of the live page, 11.6 results in page_audit.md) into main and pushed main to GitHub.
 **Files changed:** documentation/prompt_log.md
 
+### 2026-12-09: Part 13 evidence tally (Prompt 13.1)
+**Prompt:** "lets finish the part 13"
+**What I did:** Ran Prompt 13.1, the only Part 13 step the assistant does: counted from the prompt log, the wrangling log and the commit history, for each of the 15 postmortem tasks, the prompts, the times Austin asked again or corrected, checkpoints that failed on the first try, errors of the assistant Austin caught (each quoted with its date) and times a task sent work back to an earlier part. Saved as documentation/postmortem_evidence.md. No ratings and no postmortem text; documentation/postmortem.md is left for Austin to write.
+**Files changed:** documentation/postmortem_evidence.md (new), documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
