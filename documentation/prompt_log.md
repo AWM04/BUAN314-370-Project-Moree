@@ -671,6 +671,11 @@
 **What I did:** Checked that Austin's recompiled PDF no longer contains the word "Recorded" (the previous PDF did) and still links to the renamed repository and site, then saved it as report/Final Report.pdf.
 **Files changed:** report/Final Report.pdf, documentation/prompt_log.md
 
+### 2026-12-09: Merge the presentation removal into main
+**Prompt:** "merge and update my files to only have the corrected pdf"
+**What I did:** Merged the branch (new PDF, README, postmortem and proposal wording) into main and pushed. In the project folder report/Final Report.pdf is the only copy of the final report. Two downloads sit outside the project in Downloads: BUAN_314_Final_Project (1).pdf (same as the corrected PDF) and BUAN_314_Final_Project.pdf (the earlier build that still had the presentation line); asked Austin before deleting either.
+**Files changed:** documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |
