@@ -701,6 +701,11 @@
 **What I did:** Checked that no project script compiles LaTeX (run_all.R and scripts/ only write .tex files; the PDF is built in Overleaf). Moved ~/Library/TinyTeX (255 MB) to the Trash. It had no links in ~/bin or /usr/local/bin and no line in the shell profile, and the tinytex R package was not installed.
 **Files changed:** documentation/prompt_log.md (TinyTeX itself was outside the project)
 
+### 2026-12-10: Final check before submission; fix the README script count
+**Prompt:** "yes final check" and then "fix the readme and log this check and push them. One thing i notice when i am looking at the pdf report through github is the links donot work why is theis?"
+**What I did:** Read-only final check: the repository is public and opens signed out; main on the Mac matches GitHub with nothing uncommitted; the report PDF and the interactive site on GitHub are byte-for-byte the same as the local files; every README file link works; no file is over 50 MB or holds a password, key or personal e-mail (the GitHub-made "Initial commit" of 2026-12-02 carries Austin's e-mail in its history, left as is because removing it would rewrite history). Then fixed the README, which said 18 scripts and "00 to 17" although there are 20 (00 to 19), and added a note that GitHub's PDF preview does not make the PDF's links clickable (they work in the downloaded file).
+**Files changed:** README.md, documentation/prompt_log.md
+
 ## Loops back from Part 2
 
 | Date | Tried | Why it failed | What I changed |

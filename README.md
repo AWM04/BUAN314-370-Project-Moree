@@ -8,7 +8,7 @@ This repository is the replication package for the project: the raw data, every 
 
 | Deliverable | Link |
 | --- | --- |
-| Static report (PDF) | [report/Final Report.pdf](report/Final%20Report.pdf) |
+| Static report (PDF) | [report/Final Report.pdf](report/Final%20Report.pdf) (GitHub's preview does not make the links inside the PDF clickable; use the Download button and open the file to follow them) |
 | Interactive report | <https://awm04.github.io/BUAN314-370-Project-Moree/> |
 | Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 
@@ -53,7 +53,7 @@ The project answers the descriptive statement in full and makes a first pass at 
 1. **Download the project.** On this repository's GitHub page, click the green **Code** button, then **Download ZIP**, and unzip it anywhere on your computer.
 2. **Open it in RStudio.** Double-click `buan314-370-project-moree.Rproj` in the unzipped folder (or in RStudio choose File > Open Project). This sets R to work in the project folder, which every script needs, and switches on the project's own package library. Please open the project this way rather than typing `setwd()`; if you already used `setwd()`, choose Session > Restart R before step 3.
 3. **Install the same package versions.** In the RStudio Console, run `renv::restore()` and answer `y` when asked. This installs the exact versions listed in `renv.lock`. If R says renv is not installed, run `install.packages("renv")` first. If R shows a menu asking whether to activate the project, type `1` and press Enter.
-4. **Run the master script.** In the Console, run `source("run_all.R")`. It first checks that the project's package library is complete and, if not, runs `renv::restore()` itself. Then it runs the 18 numbered scripts in order, each in a fresh R session, prints a line as each one finishes, and stops with a message if one fails.
+4. **Run the master script.** In the Console, run `source("run_all.R")`. It first checks that the project's package library is complete and, if not, runs `renv::restore()` itself. Then it runs the 20 numbered scripts (00 to 19) in order, each in a fresh R session, prints a line as each one finishes, and stops with a message if one fails.
 5. **Check the results.** When it ends it prints the total time and the list of files it wrote. The processed data are in `data/processed`, the tables in `output/tables`, the figures in `output/figures`, and what each step printed in `output/run_logs`.
 
 **Expected run time:** about 35 to 45 seconds for `run_all.R` on a 2026 Mac laptop, plus a few minutes the first time for `renv::restore()` to install packages.
@@ -69,7 +69,7 @@ The project answers the descriptive statement in full and makes a first pass at 
 | `record_software_versions.R` | Writes the plain-text copy of the package record, `documentation/software_versions.txt` |
 | `data/raw` | The raw data and the saved data dictionary, exactly as downloaded; never edited |
 | `data/processed` | Analysis-ready files written by the scripts (`hmda_clean.rds`, `hmda_model.rds`, a 300-row preview CSV). The full CSV copy, `hmda_clean.csv` (139 MB), is too big for GitHub and is rebuilt by `scripts/05_clean_data.R` |
-| `scripts` | The 18 numbered R scripts, run in order by `run_all.R` |
+| `scripts` | The 20 numbered R scripts (00 to 19), run in order by `run_all.R` |
 | `output/tables` | Summary tables (CSV and Markdown) and model results |
 | `output/figures` | Every figure, as PNG and PDF |
 | `output/run_logs` | What each step printed during the last run (made by `run_all.R`; not on GitHub) |
@@ -105,7 +105,7 @@ Every script reads only files inside this folder and changes nothing in `data/ra
 | 17 | `17_audit_report_numbers.R` | Number audit of the report (Prompt 10.2): finds every number in the report text and the table cell it comes from; lists numbers that do not match or have no source. Changes nothing in the report or data | `report/static/sections`, `report/static/text`, `output/tables/*.csv`, `documentation/wrangling_log.md` and other documentation | `documentation/number_audit.md`, `documentation/number_audit.csv` | none (base R) |
 | 18 | `18_page_data.R` | Data for the interactive report (Prompt 11.1): reruns the figure code of scripts 08, 10, 11 and 14 with file writing switched off to take each figure's titles and plotted data, builds the extra summaries the page needs (explorer, switchable rate chart, denial-reason filters, heat-map click-through sample of 5,000 rows with seed 314, model-plot sample of 5,000 loans), checks one number per view against `output/tables`, and writes it all into the page | `data/processed/hmda_clean.rds`, `data/processed/hmda_model.rds`, `output/tables/*.csv`, `documentation/plot_labels.csv` | `output/page_data.json`, the data block of `docs/index.html` | data.table, ggplot2, jsonlite |
 | 19 | `19_page_checks.R` | Checks of the interactive report (Prompts 11.3 and 11.4): computes values to read off the interactive figures and the explorer straight from the processed data and compares them with the page's data | `data/processed/hmda_clean.rds`, `docs/index.html` | `documentation/page_checks.md` | data.table, jsonlite |
-| — | `run_all.R` (top folder) | Runs scripts 00 to 17 in this order, each in a fresh R session; reports each step, the total time and the files written | The scripts | `output/run_logs/*.log` | none (base R) |
+| — | `run_all.R` (top folder) | Runs scripts 00 to 19 in this order, each in a fresh R session; reports each step, the total time and the files written | The scripts | `output/run_logs/*.log` | none (base R) |
 | — | `record_software_versions.R` (top folder, not part of the run) | Writes a plain-text copy of `renv.lock` and checks that every package the scripts load is in it | `renv.lock`, the scripts | `documentation/software_versions.txt` | jsonlite |
 
 Figures are saved as `.png` and `.pdf`. All PNG figures are saved through ggplot2, which uses the ragg package for them.
